@@ -72,6 +72,7 @@
     "LICENSE"
   ],
   "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
     "@types/marked": "^5.0.2",
     "@types/mime-types": "^3.0.1",
     "@types/minimatch": "^5.1.2",
@@ -111,6 +112,7 @@
   },
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
+    "better-sqlite3": "^12.4.6",
     "simple-git": "^3.28.0"
   },
   "optionalDependencies": {

@@ -127,6 +127,15 @@ export interface SummarizeToolOutputSettings {
   tokenBudget?: number;
 }
 
+export interface RagSettings {
+  chunkSize?: number;
+  overlapSize?: number;
+  maxFileSize?: number; // in KB
+  enableChangeDetection?: boolean;
+  excludePatterns?: string[];
+  includePatterns?: string[];
+}
+
 export interface TelemetrySettings {
   enabled?: boolean;
   target?: TelemetryTarget;
@@ -290,6 +299,7 @@ export interface ConfigParameters {
   eventEmitter?: EventEmitter;
   useSmartEdit?: boolean;
   output?: OutputSettings;
+  rag?: RagSettings;
   skipStartupContext?: boolean;
   inputFormat?: InputFormat;
   outputFormat?: OutputFormat;
@@ -413,6 +423,7 @@ export class Config {
   private readonly enableToolOutputTruncation: boolean;
   private readonly eventEmitter?: EventEmitter;
   private readonly useSmartEdit: boolean;
+  private readonly ragSettings: RagSettings;
 
   constructor(params: ConfigParameters) {
     this.sessionId = params.sessionId;
@@ -528,6 +539,14 @@ export class Config {
     this.inputFormat = params.inputFormat ?? InputFormat.TEXT;
     this.fileExclusions = new FileExclusions(this);
     this.eventEmitter = params.eventEmitter;
+    this.ragSettings = {
+      chunkSize: params.rag?.chunkSize ?? 512,
+      overlapSize: params.rag?.overlapSize ?? 50,
+      maxFileSize: params.rag?.maxFileSize ?? 100 * 1024, // 100KB in bytes
+      enableChangeDetection: params.rag?.enableChangeDetection ?? true,
+      excludePatterns: params.rag?.excludePatterns ?? [],
+      includePatterns: params.rag?.includePatterns ?? [],
+    };
     if (params.contextFileName) {
       setGeminiMdFilename(params.contextFileName);
     }
@@ -699,6 +718,10 @@ export class Config {
 
   getEmbeddingModel(): string {
     return this.embeddingModel;
+  }
+
+  getRagSettings(): RagSettings {
+    return this.ragSettings;
   }
 
   getSandbox(): SandboxConfig | undefined {

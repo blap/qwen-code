@@ -19,6 +19,7 @@ export * from './core/prompts.js';
 export * from './core/tokenLimits.js';
 export * from './core/turn.js';
 export * from './core/geminiRequest.js';
+export * from './core/baseLlmClient.js';
 export * from './core/coreToolScheduler.js';
 export * from './core/nonInteractiveToolExecutor.js';
 
@@ -64,6 +65,7 @@ export * from './services/fileDiscoveryService.js';
 export * from './services/gitService.js';
 export * from './services/chatRecordingService.js';
 export * from './services/fileSystemService.js';
+export * from './services/loopDetectionService.js';
 
 // Export IDE specific logic
 export * from './ide/ide-client.js';
@@ -104,6 +106,8 @@ export * from './tools/mcp-client.js';
 export * from './tools/mcp-tool.js';
 export * from './tools/task.js';
 export * from './tools/todoWrite.js';
+export * from './tools/exitPlanMode.js';
+export * from './tools/smart-edit.js';
 
 // MCP OAuth
 export { MCPOAuthProvider } from './mcp/oauth-provider.js';
@@ -129,3 +133,24 @@ export { Storage } from './config/storage.js';
 
 // Export test utils
 export * from './test-utils/index.js';
+
+// Export RAG (Memori) components
+export { MemoriDatabase } from './rag/database.js';
+export { MemoriService } from './rag/memoriService.js';
+export { FileIndexer } from './rag/fileIndexer.js';
+export { 
+  MemoriQueryTool, 
+  MemoriIndexTool 
+} from './rag/tools.js';
+export { createMemoriCommand } from './rag/cli.js';
+export type { 
+  FileMetadata, 
+  EmbeddingChunk, 
+  IndexJob 
+} from './rag/database.js';
+export type { 
+  MemoriServiceConfig 
+} from './rag/memoriService.js';
+export type { 
+  IndexResult 
+} from './rag/fileIndexer.js';

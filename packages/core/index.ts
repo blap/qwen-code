@@ -16,6 +16,19 @@ export {
   DEFAULT_GEMINI_EMBEDDING_MODEL,
 } from './src/config/models.js';
 export {
+  MemoriDatabase,
+  MemoriService,
+  FileIndexer,
+  MemoriQueryTool,
+  MemoriIndexTool,
+  createMemoriCommand,
+  type FileMetadata,
+  type EmbeddingChunk,
+  type IndexJob,
+  type MemoriServiceConfig,
+  type IndexResult,
+} from './src/index.js';
+export {
   serializeTerminalToObject,
   type AnsiOutput,
   type AnsiLine,
