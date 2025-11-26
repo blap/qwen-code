@@ -144,7 +144,7 @@ describe('FileIndexer - Comprehensive Tests', () => {
       fs.writeFileSync(testFile, 'Initial content');
 
       // First indexing - should process the file
-      const result1 = await indexer.indexDirectory(tempDir, {
+      await indexer.indexDirectory(tempDir, {
         include: ['*.txt'],
         recursive: false,
       });
@@ -183,7 +183,7 @@ describe('FileIndexer - Comprehensive Tests', () => {
       const testFile = path.join(tempDir, 'test.txt');
       fs.writeFileSync(testFile, 'Test content');
 
-      const result = await indexer.indexDirectory(tempDir, {
+      await indexer.indexDirectory(tempDir, {
         include: ['*.txt'],
         recursive: false,
       }, jobId);

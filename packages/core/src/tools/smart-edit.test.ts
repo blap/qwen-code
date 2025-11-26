@@ -43,7 +43,7 @@ import {
 } from 'vitest';
 import {
   SmartEditTool,
-  type EditToolParams,
+  type SmartEditToolParams,
   calculateReplacement,
 } from './smart-edit.js';
 import { applyReplacement } from './edit.js';
@@ -268,7 +268,7 @@ describe('SmartEditTool', () => {
       const testFile = 'unique.txt';
       fs.writeFileSync(path.join(rootDir, testFile), 'content');
 
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: testFile,
         instruction: 'An instruction',
         old_string: 'old',
@@ -289,7 +289,7 @@ describe('SmartEditTool', () => {
       const fullPath = path.join(subDir, testFile);
       fs.writeFileSync(fullPath, 'content');
 
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: partialPath,
         instruction: 'An instruction',
         old_string: 'old',
@@ -303,7 +303,7 @@ describe('SmartEditTool', () => {
     });
 
     it('should return an error for a relative path that does not exist', () => {
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: 'test.txt',
         instruction: 'An instruction',
         old_string: 'old',
@@ -323,7 +323,7 @@ describe('SmartEditTool', () => {
       fs.writeFileSync(path.join(subDir1, ambiguousFile), 'content 1');
       fs.writeFileSync(path.join(subDir2, ambiguousFile), 'content 2');
 
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: ambiguousFile,
         instruction: 'An instruction',
         old_string: 'old',
@@ -337,7 +337,7 @@ describe('SmartEditTool', () => {
 
   describe('validateToolParams', () => {
     it('should return null for valid params', () => {
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: path.join(rootDir, 'test.txt'),
         instruction: 'An instruction',
         old_string: 'old',
@@ -347,7 +347,7 @@ describe('SmartEditTool', () => {
     });
 
     it('should return an error if path is outside the workspace', () => {
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: path.join(os.tmpdir(), 'outside.txt'),
         instruction: 'An instruction',
         old_string: 'old',
@@ -368,7 +368,7 @@ describe('SmartEditTool', () => {
     });
 
     it('should reject when calculateEdit fails after an abort signal', async () => {
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: path.join(rootDir, 'abort-execute.txt'),
         instruction: 'Abort during execute',
         old_string: 'old',
@@ -401,7 +401,7 @@ describe('SmartEditTool', () => {
       const initialContent = 'This is some old text.';
       const newContent = 'This is some new text.';
       fs.writeFileSync(filePath, initialContent, 'utf8');
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: filePath,
         instruction: 'Replace old with new',
         old_string: 'old',
@@ -421,7 +421,7 @@ describe('SmartEditTool', () => {
 
     it('should return error if old_string is not found in file', async () => {
       fs.writeFileSync(filePath, 'Some content.', 'utf8');
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: filePath,
         instruction: 'Replace non-existent text',
         old_string: 'nonexistent',
@@ -440,7 +440,7 @@ describe('SmartEditTool', () => {
       const initialContent = 'This is some original text.';
       const finalContent = 'This is some brand new text.';
       fs.writeFileSync(filePath, initialContent, 'utf8');
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: filePath,
         instruction: 'Replace original with brand new',
         old_string: 'original text that is slightly wrong', // This will fail first
@@ -466,7 +466,7 @@ describe('SmartEditTool', () => {
     it('should return NO_CHANGE if FixLLMEditWithInstruction determines no changes are needed', async () => {
       const initialContent = 'The price is $100.';
       fs.writeFileSync(filePath, initialContent, 'utf8');
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: filePath,
         instruction: 'Ensure the price is $100',
         old_string: 'price is $50', // Incorrect old string
@@ -496,7 +496,7 @@ describe('SmartEditTool', () => {
       const initialContent = 'line one\r\nline two\r\n';
       const newContent = 'line one\r\nline three\r\n';
       fs.writeFileSync(filePath, initialContent, 'utf8');
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: filePath,
         instruction: 'Replace two with three',
         old_string: 'line two',
@@ -512,7 +512,7 @@ describe('SmartEditTool', () => {
 
     it('should create a new file with CRLF line endings if new_string has them', async () => {
       const newContentWithCRLF = 'new line one\r\nnew line two\r\n';
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: filePath,
         instruction: 'Create a new file',
         old_string: '',
@@ -536,7 +536,7 @@ describe('SmartEditTool', () => {
     });
 
     it('should return FILE_NOT_FOUND error', async () => {
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: filePath,
         instruction: 'test',
         old_string: 'any',
@@ -549,7 +549,7 @@ describe('SmartEditTool', () => {
 
     it('should return ATTEMPT_TO_CREATE_EXISTING_FILE error', async () => {
       fs.writeFileSync(filePath, 'existing content', 'utf8');
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: filePath,
         instruction: 'test',
         old_string: '',
@@ -564,7 +564,7 @@ describe('SmartEditTool', () => {
 
     it('should return NO_OCCURRENCE_FOUND error', async () => {
       fs.writeFileSync(filePath, 'content', 'utf8');
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: filePath,
         instruction: 'test',
         old_string: 'not-found',
@@ -577,7 +577,7 @@ describe('SmartEditTool', () => {
 
     it('should return EXPECTED_OCCURRENCE_MISMATCH error', async () => {
       fs.writeFileSync(filePath, 'one one two', 'utf8');
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: filePath,
         instruction: 'test',
         old_string: 'one',
@@ -611,7 +611,7 @@ describe('SmartEditTool', () => {
       const newContent = 'some new content here';
       const modifiedContent = 'some modified content here';
       fs.writeFileSync(filePath, initialContent);
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: filePath,
         instruction: 'test',
         old_string: 'old',
@@ -642,7 +642,7 @@ describe('SmartEditTool', () => {
   describe('shouldConfirmExecute', () => {
     it('should rethrow calculateEdit errors when the abort signal is triggered', async () => {
       const filePath = path.join(rootDir, 'abort-confirmation.txt');
-      const params: EditToolParams = {
+      const params: SmartEditToolParams = {
         file_path: filePath,
         instruction: 'Abort during confirmation',
         old_string: 'old',

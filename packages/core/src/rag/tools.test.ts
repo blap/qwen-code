@@ -41,8 +41,8 @@ describe('MemoriQueryTool', () => {
     
     vi.mocked(memoriService.query).mockResolvedValue(mockResults);
 
-    const invocation = queryTool.createInvocation({ query: 'test query' });
-    const result = await invocation.execute();
+    const invocation = queryTool.build({ query: 'test query' });
+    const result = await invocation.execute(new AbortController().signal);
 
     expect(memoriService.query).toHaveBeenCalledWith('test query', 10);
     expect(result.llmContent).toContain('Test content');
@@ -52,8 +52,8 @@ describe('MemoriQueryTool', () => {
     const mockResults: EmbeddingChunk[] = [];
     vi.mocked(memoriService.query).mockResolvedValue(mockResults);
 
-    const invocation = queryTool.createInvocation({ query: 'test query', limit: 5 });
-    const result = await invocation.execute();
+    const invocation = queryTool.build({ query: 'test query', limit: 5 });
+    await invocation.execute(new AbortController().signal);
 
     expect(memoriService.query).toHaveBeenCalledWith('test query', 5);
   });
@@ -61,8 +61,8 @@ describe('MemoriQueryTool', () => {
   it('should handle query errors', async () => {
     vi.mocked(memoriService.query).mockRejectedValue(new Error('Query failed'));
 
-    const invocation = queryTool.createInvocation({ query: 'test query' });
-    const result = await invocation.execute();
+    const invocation = queryTool.build({ query: 'test query' });
+    const result = await invocation.execute(new AbortController().signal);
 
     expect(result.error).toBeDefined();
     expect(result.error?.message).toContain('Query failed');
@@ -97,8 +97,8 @@ describe('MemoriIndexTool', () => {
       errorMessage: undefined,
     });
 
-    const invocation = indexTool.createInvocation({ path: '/test/path' });
-    const result = await invocation.execute();
+    const invocation = indexTool.build({ path: '/test/path' });
+    const result = await invocation.execute(new AbortController().signal);
 
     expect(memoriService.indexDirectory).toHaveBeenCalledWith('/test/path', {
       include: undefined,
@@ -117,13 +117,13 @@ describe('MemoriIndexTool', () => {
       errorMessage: undefined,
     });
 
-    const invocation = indexTool.createInvocation({
+    const invocation = indexTool.build({
       path: '/test/path',
       include: ['**/*.ts'],
       exclude: ['**/node_modules/**'],
       recursive: false,
     });
-    const result = await invocation.execute();
+    await invocation.execute(new AbortController().signal);
 
     expect(memoriService.indexDirectory).toHaveBeenCalledWith('/test/path', {
       include: ['**/*.ts'],
@@ -135,8 +135,8 @@ describe('MemoriIndexTool', () => {
   it('should handle indexing errors', async () => {
     vi.mocked(memoriService.indexDirectory).mockRejectedValue(new Error('Indexing failed'));
 
-    const invocation = indexTool.createInvocation({ path: '/test/path' });
-    const result = await invocation.execute();
+    const invocation = indexTool.build({ path: '/test/path' });
+    const result = await invocation.execute(new AbortController().signal);
 
     expect(result.error).toBeDefined();
     expect(result.error?.message).toContain('Indexing failed');

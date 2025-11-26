@@ -7,7 +7,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
-import * as path from 'node:path';
 import { MemoriDatabase } from './database.js';
 import type { Config } from '../config/config.js';
 
@@ -28,7 +27,7 @@ describe('MemoriDatabase - Comprehensive Tests', () => {
   beforeEach(() => {
     config = createMockConfig();
     db = new MemoriDatabase(config);
-    tempDbPath = (db as any).dbPath;
+    tempDbPath = db.getDatabasePath();
   });
 
   afterEach(() => {

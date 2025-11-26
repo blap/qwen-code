@@ -7,8 +7,6 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
 import { createMemoriCommand } from './cli.js';
 import type { Config } from '../config/config.js';
-import type { MemoriService } from './memoriService.js';
-import type { FileDiscoveryService } from '../services/fileDiscoveryService.js';
 import type { BaseLlmClient } from '../core/baseLlmClient.js';
 
 // Mock config for testing

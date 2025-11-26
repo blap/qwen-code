@@ -4,10 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import * as fs from 'node:fs';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import * as os from 'node:os';
-import * as path from 'node:path';
 import { FileIndexer } from './fileIndexer.js';
 import type { Config } from '../config/config.js';
 import type { FileDiscoveryService } from '../services/fileDiscoveryService.js';

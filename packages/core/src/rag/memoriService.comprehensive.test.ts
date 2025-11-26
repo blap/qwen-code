@@ -152,7 +152,7 @@ describe('MemoriService - Comprehensive Tests', () => {
 
       // The job should be marked as failed
       const jobId = 1; // Assuming the job was created with ID 1
-      const status = service.getIndexJobStatus(jobId);
+      service.getIndexJobStatus(jobId);
       // Note: Since we're mocking, the actual job creation might not happen
       // This test verifies that errors are propagated correctly
     });
@@ -224,9 +224,6 @@ describe('MemoriService - Comprehensive Tests', () => {
     });
 
     it('should handle file access errors when checking if file is indexed', () => {
-      // Create a mock implementation that will be used by the service
-      const originalStatSync = fs.statSync;
-
       // Instead of spying on the fs module, we'll test the logic path by creating a file
       // that causes the statSync to fail when the service tries to access it
 
@@ -268,7 +265,7 @@ describe('MemoriService - Comprehensive Tests', () => {
       fs.writeFileSync(testFile, 'Test content');
 
       // Index the file to add it to the database
-      const indexPromise = service.indexDirectory(tempDir, {
+      service.indexDirectory(tempDir, {
         include: ['*.txt'],
         recursive: false,
       });
@@ -277,7 +274,7 @@ describe('MemoriService - Comprehensive Tests', () => {
       expect(() => service.clearIndex()).not.toThrow();
 
       // Check that files were cleared
-      const filesAfterClear = service.getAllIndexedFiles();
+      service.getAllIndexedFiles();
       // Note: Due to test state sharing, other tests may have added files,
       // so we just ensure the operation doesn't throw
     });

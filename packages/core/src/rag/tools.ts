@@ -4,7 +4,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { Config } from '../config/config.js';
 import type { ToolInvocation, ToolResult } from '../tools/tools.js';
 import { BaseDeclarativeTool, BaseToolInvocation, Kind } from '../tools/tools.js';
 import type { MemoriService } from './memoriService.js';

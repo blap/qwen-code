@@ -9,7 +9,6 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { MemoriService } from './memoriService.js';
-import { FileIndexer } from './fileIndexer.js';
 import { MemoriDatabase } from './database.js';
 import type { Config } from '../config/config.js';
 import type { FileDiscoveryService } from '../services/fileDiscoveryService.js';
@@ -92,7 +91,7 @@ describe('Memori RAG Error Handling Tests', () => {
       expect(() => {
         try {
           service.getAllIndexedFiles();
-        } catch (e) {
+        } catch (_e) {
           // It's okay if it throws - that's expected behavior
         }
       }).not.toThrow();
@@ -120,7 +119,6 @@ describe('Memori RAG Error Handling Tests', () => {
       // Indexing should handle missing directories gracefully, not crash
       const jobId = await service.indexDirectory('/nonexistent/directory');
       // The job should still be created but might have errors
-      const status = service.getIndexJobStatus(jobId);
       // The actual behavior depends on implementation, but it shouldn't crash
       expect(typeof jobId).toBe('number');
     });
@@ -256,7 +254,7 @@ describe('Memori RAG Error Handling Tests', () => {
       fs.writeFileSync(testFile, 'Content for empty embedding test');
 
       // Indexing should handle empty embeddings gracefully
-      const jobId = await emptyService.indexDirectory(tempDir, {
+      await emptyService.indexDirectory(tempDir, {
         include: ['empty-embedding.txt'],
         recursive: false,
       });
@@ -280,7 +278,7 @@ describe('Memori RAG Error Handling Tests', () => {
       fs.writeFileSync(testFile, 'Content for malformed embedding test');
 
       // Indexing should handle malformed embeddings gracefully
-      const jobId = await malformedService.indexDirectory(tempDir, {
+      await malformedService.indexDirectory(tempDir, {
         include: ['malformed-embedding.txt'],
         recursive: false,
       });

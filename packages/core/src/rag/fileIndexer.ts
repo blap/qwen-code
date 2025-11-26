@@ -10,6 +10,7 @@ import { MemoriDatabase } from './database.js';
 import type { MemoriServiceConfig } from './memoriService.js';
 import * as path from 'node:path';
 import * as fs from 'node:fs';
+import * as crypto from 'node:crypto';
 
 export interface IndexResult {
   totalFiles: number;
@@ -21,18 +22,16 @@ export interface IndexResult {
 export class FileIndexer {
   private config: Config;
   private database: MemoriDatabase;
-  private fileDiscoveryService: FileDiscoveryService;
   private serviceConfig: MemoriServiceConfig;
 
   constructor(
     config: Config,
     database: MemoriDatabase,
-    fileDiscoveryService: FileDiscoveryService,
+    _fileDiscoveryService: FileDiscoveryService,
     serviceConfig: MemoriServiceConfig
   ) {
     this.config = config;
     this.database = database;
-    this.fileDiscoveryService = fileDiscoveryService;
     this.serviceConfig = serviceConfig;
   }
 
@@ -177,13 +176,15 @@ export class FileIndexer {
 
     // Use the file discovery service to find files
     // Note: Using a more direct approach since findFiles might not exist on the service
-    const fileService = this.config.getFileService();
 
     // For now, we'll use glob to find files since the FileDiscoveryService might not have findFiles method
     // In a real implementation, you might need to use glob or another file discovery method
     // Use the native glob module to find files
     const { glob } = await import('glob');
-    const patterns = include.length > 0 ? include : ['**/*'];
+    // If not recursive, filter out patterns containing '**' to avoid recursive matching
+    const patterns = include.length > 0 ?
+      (recursive ? include : include.map(p => p.replace(/\*\*/g, '*'))) :
+      recursive ? ['**/*'] : ['*'];
     const allFiles: string[] = [];
 
     for (const pattern of patterns) {
@@ -371,7 +372,6 @@ export class FileIndexer {
       // If we're not at the end and we have overlap, try to break at a word boundary
       if (end < content.length && overlapSize > 0) {
         // Look for a good breaking point (whitespace, punctuation)
-        const searchStart = Math.min(end, content.length - 1);
         let breakPoint = content.lastIndexOf('\n', Math.min(end + 50, content.length - 1)); // Prefer line breaks
         if (breakPoint === -1 || breakPoint <= start) {
           breakPoint = content.lastIndexOf(' ', Math.min(end + 50, content.length - 1)); // Then spaces
@@ -419,7 +419,6 @@ export class FileIndexer {
    * Calculate a hash for file content
    */
   private calculateFileHash(content: string): string {
-    const crypto = require('node:crypto');
     return crypto.createHash('md5').update(content).digest('hex');
   }
 

@@ -35,7 +35,7 @@ import { applyReplacement } from './edit.js';
 import { safeLiteralReplace } from '../utils/textUtils.js';
 
 interface ReplacementContext {
-  params: EditToolParams;
+  params: SmartEditToolParams;
   currentContent: string;
   abortSignal: AbortSignal;
 }
@@ -270,7 +270,7 @@ export async function calculateReplacement(
 }
 
 export function getErrorReplaceResult(
-  params: EditToolParams,
+  params: SmartEditToolParams,
   occurrences: number,
   expectedReplacements: number,
   finalOldString: string,
@@ -304,9 +304,9 @@ export function getErrorReplaceResult(
 }
 
 /**
- * Parameters for the Edit tool
+ * Parameters for the Smart Edit tool
  */
-export interface EditToolParams {
+export interface SmartEditToolParams {
   /**
    * The absolute path to the file to modify
    */
@@ -347,10 +347,10 @@ interface CalculatedEdit {
   originalLineEnding: '\r\n' | '\n';
 }
 
-class EditToolInvocation implements ToolInvocation<EditToolParams, ToolResult> {
+class EditToolInvocation implements ToolInvocation<SmartEditToolParams, ToolResult> {
   constructor(
     private readonly config: Config,
-    public params: EditToolParams,
+    public params: SmartEditToolParams,
   ) {}
 
   toolLocations(): ToolLocation[] {
@@ -358,7 +358,7 @@ class EditToolInvocation implements ToolInvocation<EditToolParams, ToolResult> {
   }
 
   private async attemptSelfCorrection(
-    params: EditToolParams,
+    params: SmartEditToolParams,
     currentContent: string,
     initialError: { display: string; raw: string; type: ToolErrorType },
     abortSignal: AbortSignal,
@@ -436,7 +436,7 @@ class EditToolInvocation implements ToolInvocation<EditToolParams, ToolResult> {
    * @throws File system errors if reading the file fails unexpectedly (e.g., permissions)
    */
   private async calculateEdit(
-    params: EditToolParams,
+    params: SmartEditToolParams,
     abortSignal: AbortSignal,
   ): Promise<CalculatedEdit> {
     const expectedReplacements = 1;
@@ -767,8 +767,8 @@ class EditToolInvocation implements ToolInvocation<EditToolParams, ToolResult> {
  * Implementation of the Edit tool logic
  */
 export class SmartEditTool
-  extends BaseDeclarativeTool<EditToolParams, ToolResult>
-  implements ModifiableDeclarativeTool<EditToolParams>
+  extends BaseDeclarativeTool<SmartEditToolParams, ToolResult>
+  implements ModifiableDeclarativeTool<SmartEditToolParams>
 {
   static readonly Name = ToolNames.EDIT;
 
@@ -860,7 +860,7 @@ A good instruction should concisely answer:
    * @param params The tool parameters containing the file_path to correct.
    * @returns An error message string if correction fails, otherwise null.
    */
-  private correctPath(params: EditToolParams): string | null {
+  private correctPath(params: SmartEditToolParams): string | null {
     const directPath = this.findDirectPath(params.file_path);
     if (directPath) {
       params.file_path = directPath;
@@ -890,7 +890,7 @@ A good instruction should concisely answer:
    * @returns Error message string or null if valid
    */
   protected override validateToolParamValues(
-    params: EditToolParams,
+    params: SmartEditToolParams,
   ): string | null {
     if (!params.file_path) {
       return "The 'file_path' parameter must be non-empty.";
@@ -912,15 +912,15 @@ A good instruction should concisely answer:
   }
 
   protected createInvocation(
-    params: EditToolParams,
-  ): ToolInvocation<EditToolParams, ToolResult> {
+    params: SmartEditToolParams,
+  ): ToolInvocation<SmartEditToolParams, ToolResult> {
     return new EditToolInvocation(this.config, params);
   }
 
-  getModifyContext(_: AbortSignal): ModifyContext<EditToolParams> {
+  getModifyContext(_: AbortSignal): ModifyContext<SmartEditToolParams> {
     return {
-      getFilePath: (params: EditToolParams) => params.file_path,
-      getCurrentContent: async (params: EditToolParams): Promise<string> => {
+      getFilePath: (params: SmartEditToolParams) => params.file_path,
+      getCurrentContent: async (params: SmartEditToolParams): Promise<string> => {
         try {
           return this.config
             .getFileSystemService()
@@ -930,7 +930,7 @@ A good instruction should concisely answer:
           return '';
         }
       },
-      getProposedContent: async (params: EditToolParams): Promise<string> => {
+      getProposedContent: async (params: SmartEditToolParams): Promise<string> => {
         try {
           const currentContent = await this.config
             .getFileSystemService()
@@ -949,8 +949,8 @@ A good instruction should concisely answer:
       createUpdatedParams: (
         oldContent: string,
         modifiedProposedContent: string,
-        originalParams: EditToolParams,
-      ): EditToolParams => {
+        originalParams: SmartEditToolParams,
+      ): SmartEditToolParams => {
         const content = originalParams.new_string;
         return {
           ...originalParams,
