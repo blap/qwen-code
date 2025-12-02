@@ -8,14 +8,14 @@ import type React from 'react';
 import { useState } from 'react';
 import { AuthType } from '@qwen-code/qwen-code-core';
 import { Box, Text } from 'ink';
-import { SettingScope } from '../../config/settings.js';
-import { Colors } from '../colors.js';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { RadioButtonSelect } from '../components/shared/RadioButtonSelect.js';
-import { useUIState } from '../contexts/UIStateContext.js';
-import { useUIActions } from '../contexts/UIActionsContext.js';
-import { useSettings } from '../contexts/SettingsContext.js';
-import { t } from '../../i18n/index.js';
+import { SettingScope } from '../../config/settings.ts';
+import { Colors } from '../colors.ts';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { RadioButtonSelect } from '../components/shared/RadioButtonSelect.tsx';
+import { useUIState } from '../contexts/UIStateContext.tsx';
+import { useUIActions } from '../contexts/UIActionsContext.tsx';
+import { useSettings } from '../contexts/SettingsContext.tsx';
+import { t } from '../../i18n/index.ts';
 
 function parseDefaultAuthType(
   defaultAuthType: string | undefined,

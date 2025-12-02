@@ -4,30 +4,30 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { ToolInvocation, ToolResult } from './tools.js';
-import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.js';
-import { ToolNames, ToolDisplayNames } from './tool-names.js';
-import { getErrorMessage } from '../utils/errors.js';
+import type { ToolInvocation, ToolResult } from './tools.ts';
+import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.ts';
+import { ToolNames, ToolDisplayNames } from './tool-names.ts';
+import { getErrorMessage } from '../utils/errors.ts';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { glob, escape } from 'glob';
-import type { ProcessedFileReadResult } from '../utils/fileUtils.js';
+import type { ProcessedFileReadResult } from '../utils/fileUtils.ts';
 import {
   detectFileType,
   processSingleFileContent,
   DEFAULT_ENCODING,
   getSpecificMimeType,
-} from '../utils/fileUtils.js';
+} from '../utils/fileUtils.ts';
 import type { PartListUnion } from '@google/genai';
 import {
   type Config,
   DEFAULT_FILE_FILTERING_OPTIONS,
-} from '../config/config.js';
-import { FileOperation } from '../telemetry/metrics.js';
-import { getProgrammingLanguage } from '../telemetry/telemetry-utils.js';
-import { logFileOperation } from '../telemetry/loggers.js';
-import { FileOperationEvent } from '../telemetry/types.js';
-import { ToolErrorType } from './tool-error.js';
+} from '../config/config.ts';
+import { FileOperation } from '../telemetry/metrics.ts';
+import { getProgrammingLanguage } from '../telemetry/telemetry-utils.ts';
+import { logFileOperation } from '../telemetry/loggers.ts';
+import { FileOperationEvent } from '../telemetry/types.ts';
+import { ToolErrorType } from './tool-error.ts';
 
 /**
  * Parameters for the ReadManyFilesTool.

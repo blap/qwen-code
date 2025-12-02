@@ -5,10 +5,10 @@
  */
 
 import { Box, Text } from 'ink';
-import type { RadioSelectItem } from './shared/RadioButtonSelect.js';
-import { RadioButtonSelect } from './shared/RadioButtonSelect.js';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { theme } from '../semantic-colors.js';
+import type { RadioSelectItem } from './shared/RadioButtonSelect.tsx';
+import { RadioButtonSelect } from './shared/RadioButtonSelect.tsx';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { theme } from '../semantic-colors.ts';
 
 export type LoopDetectionConfirmationResult = {
   userSelection: 'disable' | 'keep';

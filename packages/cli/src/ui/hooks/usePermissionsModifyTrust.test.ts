@@ -16,10 +16,10 @@ import {
   type Mock,
 } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { usePermissionsModifyTrust } from './usePermissionsModifyTrust.js';
-import { TrustLevel } from '../../config/trustedFolders.js';
-import type { LoadedSettings } from '../../config/settings.js';
-import type { LoadedTrustedFolders } from '../../config/trustedFolders.js';
+import { usePermissionsModifyTrust } from './usePermissionsModifyTrust.ts';
+import { TrustLevel } from '../../config/trustedFolders.ts';
+import type { LoadedSettings } from '../../config/settings.ts';
+import type { LoadedTrustedFolders } from '../../config/trustedFolders.ts';
 
 // Hoist mocks
 const mockedCwd = vi.hoisted(() => vi.fn());

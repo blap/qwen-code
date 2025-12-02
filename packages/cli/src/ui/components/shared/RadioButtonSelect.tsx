@@ -6,9 +6,9 @@
 
 import type React from 'react';
 import { Text } from 'ink';
-import { theme } from '../../semantic-colors.js';
-import { BaseSelectionList } from './BaseSelectionList.js';
-import type { SelectionListItem } from '../../hooks/useSelectionList.js';
+import { theme } from '../../semantic-colors.ts';
+import { BaseSelectionList } from './BaseSelectionList.tsx';
+import type { SelectionListItem } from '../../hooks/useSelectionList.ts';
 
 /**
  * Represents a single option for the RadioButtonSelect.

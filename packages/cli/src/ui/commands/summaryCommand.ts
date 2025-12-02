@@ -10,10 +10,10 @@ import {
   type SlashCommand,
   CommandKind,
   type SlashCommandActionReturn,
-} from './types.js';
+} from './types.ts';
 import { getProjectSummaryPrompt } from '@qwen-code/qwen-code-core';
-import type { HistoryItemSummary } from '../types.js';
-import { t } from '../../i18n/index.js';
+import type { HistoryItemSummary } from '../types.ts';
+import { t } from '../../i18n/index.ts';
 
 export const summaryCommand: SlashCommand = {
   name: 'summary',

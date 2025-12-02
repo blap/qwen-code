@@ -24,11 +24,11 @@ import type {
   Usage,
   PermissionMode,
   CLISystemMessage,
-} from '../nonInteractive/types.js';
-import { CommandService } from '../services/CommandService.js';
-import { BuiltinCommandLoader } from '../services/BuiltinCommandLoader.js';
-import type { JsonOutputAdapterInterface } from '../nonInteractive/io/BaseJsonOutputAdapter.js';
-import { computeSessionStats } from '../ui/utils/computeStats.js';
+} from '../nonInteractive/types.ts';
+import { CommandService } from '../services/CommandService.ts';
+import { BuiltinCommandLoader } from '../services/BuiltinCommandLoader.ts';
+import type { JsonOutputAdapterInterface } from '../nonInteractive/io/BaseJsonOutputAdapter.ts';
+import { computeSessionStats } from '../ui/utils/computeStats.ts';
 
 /**
  * Normalizes various part list formats into a consistent Part[] array.

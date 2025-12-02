@@ -6,7 +6,7 @@
 
 import { useStdin, useStdout } from 'ink';
 import { useEffect, useState } from 'react';
-import { useKeypress } from './useKeypress.js';
+import { useKeypress } from './useKeypress.ts';
 
 // ANSI escape codes to enable/disable terminal focus reporting
 export const ENABLE_FOCUS_REPORTING = '\x1b[?1004h';

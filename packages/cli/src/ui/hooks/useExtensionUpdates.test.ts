@@ -12,18 +12,18 @@ import {
   ExtensionStorage,
   annotateActiveExtensions,
   loadExtension,
-} from '../../config/extension.js';
-import { createExtension } from '../../test-utils/createExtension.js';
-import { useExtensionUpdates } from './useExtensionUpdates.js';
+} from '../../config/extension.ts';
+import { createExtension } from '../../test-utils/createExtension.ts';
+import { useExtensionUpdates } from './useExtensionUpdates.ts';
 import { QWEN_DIR, type GeminiCLIExtension } from '@qwen-code/qwen-code-core';
 import { renderHook, waitFor } from '@testing-library/react';
-import { MessageType } from '../types.js';
-import { ExtensionEnablementManager } from '../../config/extensions/extensionEnablement.js';
+import { MessageType } from '../types.ts';
+import { ExtensionEnablementManager } from '../../config/extensions/extensionEnablement.ts';
 import {
   checkForAllExtensionUpdates,
   updateExtension,
-} from '../../config/extensions/update.js';
-import { ExtensionUpdateState } from '../state/extensions.js';
+} from '../../config/extensions/update.ts';
+import { ExtensionUpdateState } from '../state/extensions.ts';
 
 vi.mock('os', async (importOriginal) => {
   const mockedOs = await importOriginal<typeof os>();

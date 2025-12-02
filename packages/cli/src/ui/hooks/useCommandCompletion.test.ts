@@ -8,16 +8,16 @@
 
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
-import { useCommandCompletion } from './useCommandCompletion.js';
-import type { CommandContext } from '../commands/types.js';
+import { useCommandCompletion } from './useCommandCompletion.tsx';
+import type { CommandContext } from '../commands/types.ts';
 import type { Config } from '@qwen-code/qwen-code-core';
-import { useTextBuffer } from '../components/shared/text-buffer.js';
+import { useTextBuffer } from '../components/shared/text-buffer.ts';
 import { useEffect } from 'react';
-import type { Suggestion } from '../components/SuggestionsDisplay.js';
-import type { UseAtCompletionProps } from './useAtCompletion.js';
-import { useAtCompletion } from './useAtCompletion.js';
-import type { UseSlashCompletionProps } from './useSlashCompletion.js';
-import { useSlashCompletion } from './useSlashCompletion.js';
+import type { Suggestion } from '../components/SuggestionsDisplay.tsx';
+import type { UseAtCompletionProps } from './useAtCompletion.ts';
+import { useAtCompletion } from './useAtCompletion.ts';
+import type { UseSlashCompletionProps } from './useSlashCompletion.ts';
+import { useSlashCompletion } from './useSlashCompletion.ts';
 
 vi.mock('./useAtCompletion', () => ({
   useAtCompletion: vi.fn(),

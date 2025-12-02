@@ -20,7 +20,7 @@ import {
   allowEditorTypeInSandbox,
   isEditorAvailable,
   type EditorType,
-} from './editor.js';
+} from './editor.ts';
 import { execSync, spawn, spawnSync } from 'node:child_process';
 
 vi.mock('child_process', () => ({

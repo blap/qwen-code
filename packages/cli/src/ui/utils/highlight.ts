@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { cpLen, cpSlice } from './textUtils.js';
+import { cpLen, cpSlice } from './textUtils.ts';
 
 export type HighlightToken = {
   text: string;

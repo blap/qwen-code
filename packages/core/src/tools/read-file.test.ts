@@ -5,18 +5,18 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import type { ReadFileToolParams } from './read-file.js';
-import { ReadFileTool } from './read-file.js';
-import { ToolErrorType } from './tool-error.js';
+import type { ReadFileToolParams } from './read-file.ts';
+import { ReadFileTool } from './read-file.ts';
+import { ToolErrorType } from './tool-error.ts';
 import path from 'node:path';
 import os from 'node:os';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
-import type { Config } from '../config/config.js';
-import { FileDiscoveryService } from '../services/fileDiscoveryService.js';
-import { StandardFileSystemService } from '../services/fileSystemService.js';
-import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.js';
-import type { ToolInvocation, ToolResult } from './tools.js';
+import type { Config } from '../config/config.ts';
+import { FileDiscoveryService } from '../services/fileDiscoveryService.ts';
+import { StandardFileSystemService } from '../services/fileSystemService.ts';
+import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.ts';
+import type { ToolInvocation, ToolResult } from './tools.ts';
 
 vi.mock('../telemetry/loggers.js', () => ({
   logFileOperation: vi.fn(),

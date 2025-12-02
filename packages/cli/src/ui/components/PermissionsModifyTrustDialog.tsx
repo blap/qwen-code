@@ -6,13 +6,13 @@
 
 import { Box, Text } from 'ink';
 import type React from 'react';
-import { TrustLevel } from '../../config/trustedFolders.js';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { usePermissionsModifyTrust } from '../hooks/usePermissionsModifyTrust.js';
-import { theme } from '../semantic-colors.js';
-import { RadioButtonSelect } from './shared/RadioButtonSelect.js';
-import { relaunchApp } from '../../utils/processUtils.js';
-import { type UseHistoryManagerReturn } from '../hooks/useHistoryManager.js';
+import { TrustLevel } from '../../config/trustedFolders.ts';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { usePermissionsModifyTrust } from '../hooks/usePermissionsModifyTrust.ts';
+import { theme } from '../semantic-colors.ts';
+import { RadioButtonSelect } from './shared/RadioButtonSelect.tsx';
+import { relaunchApp } from '../../utils/processUtils.ts';
+import { type UseHistoryManagerReturn } from '../hooks/useHistoryManager.ts';
 
 interface PermissionsModifyTrustDialogProps {
   onExit: () => void;

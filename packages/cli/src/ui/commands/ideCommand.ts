@@ -23,10 +23,10 @@ import type {
   CommandContext,
   SlashCommand,
   SlashCommandActionReturn,
-} from './types.js';
-import { CommandKind } from './types.js';
-import { SettingScope } from '../../config/settings.js';
-import { t } from '../../i18n/index.js';
+} from './types.ts';
+import { CommandKind } from './types.ts';
+import { SettingScope } from '../../config/settings.ts';
+import { t } from '../../i18n/index.ts';
 
 function getIdeStatusMessage(ideClient: IdeClient): {
   messageType: 'info' | 'error';

@@ -5,10 +5,10 @@
  */
 
 // Creation Wizard
-export { AgentCreationWizard } from './create/AgentCreationWizard.js';
+export { AgentCreationWizard } from './create/AgentCreationWizard.tsx';
 
 // Management Dialog
-export { AgentsManagerDialog } from './manage/AgentsManagerDialog.js';
+export { AgentsManagerDialog } from './manage/AgentsManagerDialog.tsx';
 
 // Execution Display
-export { AgentExecutionDisplay } from './runtime/AgentExecutionDisplay.js';
+export { AgentExecutionDisplay } from './runtime/AgentExecutionDisplay.tsx';

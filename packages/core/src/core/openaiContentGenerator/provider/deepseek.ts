@@ -5,9 +5,9 @@
  */
 
 import type OpenAI from 'openai';
-import type { Config } from '../../../config/config.js';
-import type { ContentGeneratorConfig } from '../../contentGenerator.js';
-import { DefaultOpenAICompatibleProvider } from './default.js';
+import type { Config } from '../../../config/config.ts';
+import type { ContentGeneratorConfig } from '../../contentGenerator.ts';
+import { DefaultOpenAICompatibleProvider } from './default.ts';
 
 export class DeepSeekOpenAICompatibleProvider extends DefaultOpenAICompatibleProvider {
   constructor(

@@ -14,13 +14,13 @@ import {
   INSTALL_METADATA_FILENAME,
   annotateActiveExtensions,
   loadExtension,
-} from '../extension.js';
-import { checkForAllExtensionUpdates, updateExtension } from './update.js';
+} from '../extension.ts';
+import { checkForAllExtensionUpdates, updateExtension } from './update.ts';
 import { QWEN_DIR } from '@qwen-code/qwen-code-core';
-import { isWorkspaceTrusted } from '../trustedFolders.js';
-import { ExtensionUpdateState } from '../../ui/state/extensions.js';
-import { createExtension } from '../../test-utils/createExtension.js';
-import { ExtensionEnablementManager } from './extensionEnablement.js';
+import { isWorkspaceTrusted } from '../trustedFolders.ts';
+import { ExtensionUpdateState } from '../../ui/state/extensions.ts';
+import { createExtension } from '../../test-utils/createExtension.ts';
+import { ExtensionEnablementManager } from './extensionEnablement.ts';
 
 const mockGit = {
   clone: vi.fn(),

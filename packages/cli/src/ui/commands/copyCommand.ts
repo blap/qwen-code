@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { copyToClipboard } from '../utils/commandUtils.js';
-import type { SlashCommand, SlashCommandActionReturn } from './types.js';
-import { CommandKind } from './types.js';
-import { t } from '../../i18n/index.js';
+import { copyToClipboard } from '../utils/commandUtils.ts';
+import type { SlashCommand, SlashCommandActionReturn } from './types.ts';
+import { CommandKind } from './types.ts';
+import { t } from '../../i18n/index.ts';
 
 export const copyCommand: SlashCommand = {
   name: 'copy',

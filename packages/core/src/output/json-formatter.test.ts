@@ -5,9 +5,9 @@
  */
 
 import { expect, describe, it } from 'vitest';
-import type { SessionMetrics } from '../telemetry/uiTelemetry.js';
-import { JsonFormatter } from './json-formatter.js';
-import type { JsonError } from './types.js';
+import type { SessionMetrics } from '../telemetry/uiTelemetry.ts';
+import { JsonFormatter } from './json-formatter.ts';
+import type { JsonError } from './types.ts';
 
 describe('JsonFormatter', () => {
   it('should format the response as JSON', () => {

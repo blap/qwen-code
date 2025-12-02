@@ -5,14 +5,14 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { approvalModeCommand } from './approvalModeCommand.js';
+import { approvalModeCommand } from './approvalModeCommand.ts';
 import {
   type CommandContext,
   CommandKind,
   type OpenDialogActionReturn,
-} from './types.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import type { LoadedSettings } from '../../config/settings.js';
+} from './types.ts';
+import { createMockCommandContext } from '../../test-utils/mockCommandContext.ts';
+import type { LoadedSettings } from '../../config/settings.ts';
 
 describe('approvalModeCommand', () => {
   let mockContext: CommandContext;

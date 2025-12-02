@@ -14,7 +14,7 @@ import {
   copyToClipboard,
   getUrlOpenCommand,
   CodePage,
-} from './commandUtils.js';
+} from './commandUtils.ts';
 
 // Mock child_process
 vi.mock('child_process');

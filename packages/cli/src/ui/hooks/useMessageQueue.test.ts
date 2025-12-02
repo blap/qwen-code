@@ -6,11 +6,11 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useMessageQueue } from './useMessageQueue.js';
-import { StreamingState } from '../types.js';
+import { useMessageQueue } from './useMessageQueue.ts';
+import { StreamingState } from '../types.ts';
 
 describe('useMessageQueue', () => {
-  let mockSubmitQuery: ReturnType<typeof vi.fn>;
+  let mockSubmitQuery: (query: string) => void;
 
   beforeEach(() => {
     mockSubmitQuery = vi.fn();

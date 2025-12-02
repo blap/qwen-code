@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { type CreationWizardState, type WizardAction } from './types.js';
-import { WIZARD_STEPS } from './constants.js';
-import { getStepKind, getTotalSteps } from './utils.js';
+import { type CreationWizardState, type WizardAction } from './types.ts';
+import { WIZARD_STEPS } from './constants.ts';
+import { getStepKind, getTotalSteps } from './utils.ts';
 
 /**
  * Initial state for the creation wizard.

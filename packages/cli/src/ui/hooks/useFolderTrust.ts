@@ -5,13 +5,13 @@
  */
 
 import { useState, useCallback, useEffect } from 'react';
-import type { LoadedSettings } from '../../config/settings.js';
-import { FolderTrustChoice } from '../components/FolderTrustDialog.js';
+import type { LoadedSettings } from '../../config/settings.ts';
+import { FolderTrustChoice } from '../components/FolderTrustDialog.tsx';
 import {
   loadTrustedFolders,
   TrustLevel,
   isWorkspaceTrusted,
-} from '../../config/trustedFolders.js';
+} from '../../config/trustedFolders.ts';
 import * as process from 'node:process';
 
 export const useFolderTrust = (

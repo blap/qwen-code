@@ -5,7 +5,7 @@
  */
 
 import { type PartListUnion } from '@google/genai';
-import { partToString } from '../utils/partUtils.js';
+import { partToString } from '../utils/partUtils.ts';
 
 /**
  * Represents a request to be sent to the Gemini API.

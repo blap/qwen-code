@@ -5,12 +5,12 @@
  */
 
 import type { Config } from '@qwen-code/qwen-code-core';
-import type { CLIAssistantMessage, CLIMessage } from '../types.js';
+import type { CLIAssistantMessage, CLIMessage } from '../types.ts';
 import {
   BaseJsonOutputAdapter,
   type JsonOutputAdapterInterface,
   type ResultOptions,
-} from './BaseJsonOutputAdapter.js';
+} from './BaseJsonOutputAdapter.ts';
 
 /**
  * JSON output adapter that collects all messages and emits them

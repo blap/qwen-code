@@ -6,8 +6,8 @@
 
 import { render } from 'ink-testing-library';
 import { describe, it, expect } from 'vitest';
-import { ToolsList } from './ToolsList.js';
-import { type ToolDefinition } from '../../types.js';
+import { ToolsList } from './ToolsList.tsx';
+import { type ToolDefinition } from '../../types.ts';
 
 const mockTools: ToolDefinition[] = [
   {

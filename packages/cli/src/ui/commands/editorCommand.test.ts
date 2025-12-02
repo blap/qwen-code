@@ -5,9 +5,9 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { editorCommand } from './editorCommand.js';
+import { editorCommand } from './editorCommand.ts';
 // 1. Import the mock context utility
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
+import { createMockCommandContext } from '../../../test-utils/mockCommandContext.ts';
 
 describe('editorCommand', () => {
   it('should return a dialog action to open the editor dialog', () => {

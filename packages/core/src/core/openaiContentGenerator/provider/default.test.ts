@@ -13,10 +13,10 @@ import {
   type MockedFunction,
 } from 'vitest';
 import OpenAI from 'openai';
-import { DefaultOpenAICompatibleProvider } from './default.js';
-import type { Config } from '../../../config/config.js';
-import type { ContentGeneratorConfig } from '../../contentGenerator.js';
-import { DEFAULT_TIMEOUT, DEFAULT_MAX_RETRIES } from '../constants.js';
+import { DefaultOpenAICompatibleProvider } from './default.ts';
+import type { Config } from '../../../config/config.ts';
+import type { ContentGeneratorConfig } from '../../contentGenerator.ts';
+import { DEFAULT_TIMEOUT, DEFAULT_MAX_RETRIES } from '../constants.ts';
 
 // Mock OpenAI
 vi.mock('openai', () => ({

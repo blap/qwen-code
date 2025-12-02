@@ -9,16 +9,16 @@ import path from 'node:path';
 import { EOL } from 'node:os';
 import { spawn } from 'node:child_process';
 import { globStream } from 'glob';
-import type { ToolInvocation, ToolResult } from './tools.js';
-import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.js';
-import { ToolNames, ToolDisplayNames } from './tool-names.js';
-import { resolveAndValidatePath } from '../utils/paths.js';
-import { getErrorMessage, isNodeError } from '../utils/errors.js';
-import { isGitRepository } from '../utils/gitUtils.js';
+import type { ToolInvocation, ToolResult } from './tools.ts';
+import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.ts';
+import { ToolNames, ToolDisplayNames } from './tool-names.ts';
+import { resolveAndValidatePath } from '../utils/paths.ts';
+import { getErrorMessage, isNodeError } from '../utils/errors.ts';
+import { isGitRepository } from '../utils/gitUtils.ts';
 import type { Config } from '../config/config.js';
-import type { FileExclusions } from '../utils/ignorePatterns.js';
-import { ToolErrorType } from './tool-error.js';
-import { isCommandAvailable } from '../utils/shell-utils.js';
+import type { FileExclusions } from '../utils/ignorePatterns.ts';
+import { ToolErrorType } from './tool-error.ts';
+import { isCommandAvailable } from '../utils/shell-utils.ts';
 
 // --- Interfaces ---
 

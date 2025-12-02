@@ -5,9 +5,9 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { TestRig, printDebugInfo, validateModelOutput } from './test-helper.js';
+import { TestRig, printDebugInfo, validateModelOutput } from './test-helper.ts';
 
-describe.skip('stdin context', () => {
+describe.todo('stdin context', () => {
   it('should be able to use stdin as context for a prompt', async () => {
     const rig = new TestRig();
     await rig.setup('should be able to use stdin as context for a prompt');
@@ -22,7 +22,9 @@ describe.skip('stdin context', () => {
     const lastRequest = rig.readLastApiRequest();
     expect(lastRequest).not.toBeNull();
 
-    const historyString = lastRequest.attributes.request_text;
+    const historyString = (
+      lastRequest as { attributes: Record<string, unknown> }
+    ).attributes['request_text'] as string;
 
     // TODO: This test currently fails in sandbox mode (Docker/Podman) because
     // stdin content is not properly forwarded to the container when used

@@ -8,7 +8,7 @@ import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act } from 'react';
 import { renderHook, waitFor } from '@testing-library/react';
-import { useGitBranchName } from './useGitBranchName.js';
+import { useGitBranchName } from './useGitBranchName.ts';
 import { fs, vol } from 'memfs'; // For mocking fs
 import { isCommandAvailable, execCommand } from '@qwen-code/qwen-code-core';
 

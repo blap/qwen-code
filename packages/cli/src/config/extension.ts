@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/// <reference types="node" />
+
 import type {
   MCPServerConfig,
   GeminiCLIExtension,
@@ -122,7 +124,7 @@ export async function performWorkspaceExtensionMigration(
         type: 'local',
       };
       await installExtension(installMetadata, requestConsent);
-    } catch (_) {
+    } catch {
       failedInstallNames.push(extension.config.name);
     }
   }
@@ -296,7 +298,7 @@ export function loadInstallMetadata(
     const configContent = fs.readFileSync(metadataFilePath, 'utf-8');
     const metadata = JSON.parse(configContent) as ExtensionInstallMetadata;
     return metadata;
-  } catch (_e) {
+  } catch {
     return undefined;
   }
 }
@@ -460,7 +462,7 @@ export async function installExtension(
         );
         installMetadata.type = result.type;
         installMetadata.releaseTag = result.tagName;
-      } catch (_error) {
+      } catch {
         await cloneFromGit(installMetadata, tempDir);
         installMetadata.type = 'git';
       }

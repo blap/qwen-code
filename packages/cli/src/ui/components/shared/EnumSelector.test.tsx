@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { renderWithProviders } from '../../../test-utils/render.js';
-import { EnumSelector } from './EnumSelector.js';
-import type { SettingEnumOption } from '../../../config/settingsSchema.js';
+import { renderWithProviders } from '../../../test-utils/render.tsx';
+import { EnumSelector } from './EnumSelector.tsx';
+import type { SettingEnumOption } from '../../../config/settingsSchema.ts';
 import { describe, it, expect } from 'vitest';
 
 const LANGUAGE_OPTIONS: readonly SettingEnumOption[] = [

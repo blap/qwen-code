@@ -4,28 +4,28 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AyuDark } from './ayu.js';
-import { AyuLight } from './ayu-light.js';
-import { AtomOneDark } from './atom-one-dark.js';
-import { Dracula } from './dracula.js';
-import { GitHubDark } from './github-dark.js';
-import { GitHubLight } from './github-light.js';
-import { GoogleCode } from './googlecode.js';
-import { DefaultLight } from './default-light.js';
-import { DefaultDark } from './default.js';
-import { ShadesOfPurple } from './shades-of-purple.js';
-import { XCode } from './xcode.js';
-import { QwenLight } from './qwen-light.js';
-import { QwenDark } from './qwen-dark.js';
+import { AyuDark } from './ayu.ts';
+import { AyuLight } from './ayu-light.ts';
+import { AtomOneDark } from './atom-one-dark.ts';
+import { Dracula } from './dracula.ts';
+import { GitHubDark } from './github-dark.ts';
+import { GitHubLight } from './github-light.ts';
+import { GoogleCode } from './googlecode.ts';
+import { DefaultLight } from './default-light.ts';
+import { DefaultDark } from './default.ts';
+import { ShadesOfPurple } from './shades-of-purple.ts';
+import { XCode } from './xcode.ts';
+import { QwenLight } from './qwen-light.ts';
+import { QwenDark } from './qwen-dark.ts';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as os from 'node:os';
-import type { Theme, ThemeType, CustomTheme } from './theme.js';
-import { createCustomTheme, validateCustomTheme } from './theme.js';
-import type { SemanticColors } from './semantic-tokens.js';
-import { ANSI } from './ansi.js';
-import { ANSILight } from './ansi-light.js';
-import { NoColorTheme } from './no-color.js';
+import type { Theme, ThemeType, CustomTheme } from './theme.ts';
+import { createCustomTheme, validateCustomTheme } from './theme.ts';
+import type { SemanticColors } from './semantic-tokens.ts';
+import { ANSI } from './ansi.ts';
+import { ANSILight } from './ansi-light.ts';
+import { NoColorTheme } from './no-color.ts';
 import process from 'node:process';
 
 export interface ThemeDisplay {

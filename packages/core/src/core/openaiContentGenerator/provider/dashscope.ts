@@ -1,24 +1,22 @@
 import OpenAI from 'openai';
-import type { Config } from '../../../config/config.js';
-import type { ContentGeneratorConfig } from '../../contentGenerator.js';
-import { AuthType } from '../../contentGenerator.js';
+import type { Config } from '../../../config/config.ts';
+import type { ContentGeneratorConfig } from '../../contentGenerator.ts';
+import { AuthType } from '../../contentGenerator.ts';
 import {
   DEFAULT_TIMEOUT,
   DEFAULT_MAX_RETRIES,
   DEFAULT_DASHSCOPE_BASE_URL,
-} from '../constants.js';
-import { tokenLimit } from '../../tokenLimits.js';
+} from '../constants.ts';
+import { tokenLimit } from '../../tokenLimits.ts';
 import type {
   OpenAICompatibleProvider,
   DashScopeRequestMetadata,
   ChatCompletionContentPartTextWithCache,
   ChatCompletionContentPartWithCache,
   ChatCompletionToolWithCache,
-} from './types.js';
+} from './types.ts';
 
-export class DashScopeOpenAICompatibleProvider
-  implements OpenAICompatibleProvider
-{
+export class DashScopeOpenAICompatibleProvider implements OpenAICompatibleProvider {
   private contentGeneratorConfig: ContentGeneratorConfig;
   private cliConfig: Config;
 
@@ -159,7 +157,7 @@ export class DashScopeOpenAICompatibleProvider
         : messages.map((message, index) => {
             const shouldAddCacheControl = Boolean(
               (index === systemIndex && systemIndex !== -1) ||
-                (index === lastIndex && cacheControl === 'all'),
+              (index === lastIndex && cacheControl === 'all'),
             );
 
             if (

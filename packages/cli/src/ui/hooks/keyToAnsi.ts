@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { Key } from '../contexts/KeypressContext.js';
+import type { Key } from '../contexts/KeypressContext.tsx';
 
 export type { Key };
 

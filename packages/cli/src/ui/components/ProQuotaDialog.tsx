@@ -6,9 +6,9 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { RadioButtonSelect } from './shared/RadioButtonSelect.js';
-import { theme } from '../semantic-colors.js';
-import { t } from '../../i18n/index.js';
+import { RadioButtonSelect } from './shared/RadioButtonSelect.tsx';
+import { theme } from '../semantic-colors.ts';
+import { t } from '../../i18n/index.ts';
 
 interface ProQuotaDialogProps {
   failedModel: string;

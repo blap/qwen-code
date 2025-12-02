@@ -23,7 +23,7 @@ export {
   resolveTelemetrySettings,
   parseBooleanEnvFlag,
   parseTelemetryTargetValue,
-} from './config.js';
+} from './config.ts';
 export {
   logCliConfiguration,
   logUserPrompt,
@@ -44,8 +44,8 @@ export {
   logRipgrepFallback,
   logNextSpeakerCheck,
   logAuth,
-} from './loggers.js';
-export type { SlashCommandEvent, ChatCompressionEvent } from './types.js';
+} from './loggers.ts';
+export type { SlashCommandEvent, ChatCompressionEvent } from './types.ts';
 export {
   SlashCommandStatus,
   EndSessionEvent,
@@ -63,12 +63,12 @@ export {
   RipgrepFallbackEvent,
   NextSpeakerCheckEvent,
   AuthEvent,
-} from './types.js';
-export { makeSlashCommandEvent, makeChatCompressionEvent } from './types.js';
-export type { TelemetryEvent } from './types.js';
+} from './types.ts';
+export { makeSlashCommandEvent, makeChatCompressionEvent } from './types.ts';
+export type { TelemetryEvent } from './types.ts';
 export { SpanStatusCode, ValueType } from '@opentelemetry/api';
 export { SemanticAttributes } from '@opentelemetry/semantic-conventions';
-export * from './uiTelemetry.js';
+export * from './uiTelemetry.ts';
 export {
   // Core metrics functions
   recordToolCallMetrics,
@@ -97,5 +97,5 @@ export {
   ToolExecutionPhase,
   ApiRequestPhase,
   FileOperation,
-} from './metrics.js';
-export { QwenLogger } from './qwen-logger/qwen-logger.js';
+} from './metrics.ts';
+export { QwenLogger } from './qwen-logger/qwen-logger.ts';

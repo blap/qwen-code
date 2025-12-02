@@ -5,7 +5,7 @@
  */
 
 import { useState, useEffect, useRef, useMemo } from 'react';
-import { t } from '../../i18n/index.js';
+import { t } from '../../i18n/index.ts';
 
 export const WITTY_LOADING_PHRASES = [
   "I'm Feeling Lucky",

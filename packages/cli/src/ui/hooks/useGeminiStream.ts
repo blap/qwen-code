@@ -42,16 +42,16 @@ import type {
   HistoryItemWithoutId,
   HistoryItemToolGroup,
   SlashCommandProcessorResult,
-} from '../types.js';
-import { StreamingState, MessageType, ToolCallStatus } from '../types.js';
-import { isAtCommand, isSlashCommand } from '../utils/commandUtils.js';
-import { useShellCommandProcessor } from './shellCommandProcessor.js';
-import { useVisionAutoSwitch } from './useVisionAutoSwitch.js';
-import { handleAtCommand } from './atCommandProcessor.js';
-import { findLastSafeSplitPoint } from '../utils/markdownUtilities.js';
-import { useStateAndRef } from './useStateAndRef.js';
-import type { UseHistoryManagerReturn } from './useHistoryManager.js';
-import { useLogger } from './useLogger.js';
+} from '../types.ts';
+import { StreamingState, MessageType, ToolCallStatus } from '../types.ts';
+import { isAtCommand, isSlashCommand } from '../utils/commandUtils.ts';
+import { useShellCommandProcessor } from './shellCommandProcessor.ts';
+import { useVisionAutoSwitch } from './useVisionAutoSwitch.ts';
+import { handleAtCommand } from './atCommandProcessor.ts';
+import { findLastSafeSplitPoint } from '../utils/markdownUtilities.ts';
+import { useStateAndRef } from './useStateAndRef.ts';
+import type { UseHistoryManagerReturn } from './useHistoryManager.ts';
+import { useLogger } from './useLogger.ts';
 import {
   useReactToolScheduler,
   mapToDisplay as mapTrackedToolCallsToDisplay,
@@ -59,12 +59,12 @@ import {
   type TrackedCompletedToolCall,
   type TrackedCancelledToolCall,
   type TrackedWaitingToolCall,
-} from './useReactToolScheduler.js';
+} from './useReactToolScheduler.ts';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import { useSessionStats } from '../contexts/SessionContext.js';
-import { useKeypress } from './useKeypress.js';
-import type { LoadedSettings } from '../../config/settings.js';
+import { useSessionStats } from '../contexts/SessionContext.tsx';
+import { useKeypress } from './useKeypress.ts';
+import type { LoadedSettings } from '../../config/settings.ts';
 
 enum StreamProcessingStatus {
   Completed,
@@ -595,6 +595,9 @@ export const useGeminiStream = (
           'Response stopped due to image safety violations.',
         [FinishReason.UNEXPECTED_TOOL_CALL]:
           'Response stopped due to unexpected tool call.',
+        [FinishReason.IMAGE_PROHIBITED_CONTENT]:
+          'Response stopped due to prohibited content in image.',
+        [FinishReason.NO_IMAGE]: 'Response stopped due to lack of image input.',
       };
 
       const message = finishReasonMessages[finishReason];

@@ -8,11 +8,11 @@ import { Box, Text } from 'ink';
 import {
   type Extension,
   performWorkspaceExtensionMigration,
-} from '../../config/extension.js';
-import { RadioButtonSelect } from './shared/RadioButtonSelect.js';
-import { theme } from '../semantic-colors.js';
+} from '../../config/extension.ts';
+import { RadioButtonSelect } from './shared/RadioButtonSelect.tsx';
+import { theme } from '../semantic-colors.ts';
 import { useState } from 'react';
-import { useKeypress } from '../hooks/useKeypress.js';
+import { useKeypress } from '../hooks/useKeypress.ts';
 
 export function WorkspaceMigrationDialog(props: {
   workspaceExtensions: Extension[];

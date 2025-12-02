@@ -59,11 +59,11 @@ vi.mock('vscode', () => ({
     Development: 1,
     Production: 2,
   },
-  EventEmitter: vi.fn(() => ({
-    event: vi.fn(),
-    fire: vi.fn(),
-    dispose: vi.fn(),
-  })),
+  EventEmitter: class {
+    event = vi.fn();
+    fire = vi.fn();
+    dispose = vi.fn();
+  },
   extensions: {
     getExtension: vi.fn(),
   },
@@ -76,13 +76,16 @@ describe('activate', () => {
     vi.mocked(vscode.window.showInformationMessage).mockResolvedValue(
       undefined,
     );
+
+    // Set up context with a global state that has a default mock for get
+    const mockGlobalStateGet = vi.fn();
     context = {
       subscriptions: [],
       environmentVariableCollection: {
         replace: vi.fn(),
       },
       globalState: {
-        get: vi.fn(),
+        get: mockGlobalStateGet,
         update: vi.fn(),
       },
       extensionUri: {
@@ -115,7 +118,33 @@ describe('activate', () => {
   });
 
   it('should not show the info message on subsequent activations', async () => {
-    vi.mocked(context.globalState.get).mockReturnValue(true);
+    // Mock fetch to return the same version so checkForUpdates doesn't trigger notifications
+    vi.spyOn(global, 'fetch').mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        results: [
+          {
+            extensions: [
+              {
+                versions: [{ version: '1.1.0' }],
+              },
+            ],
+          },
+        ],
+      }),
+    } as Response);
+
+    // Clear any previous mocks and set a new implementation that returns true for the installation key
+    vi.clearAllMocks();
+    const mockGlobalStateGet = context.globalState
+      .get as import('vitest').MockedFunction<(key: string) => unknown>;
+    mockGlobalStateGet.mockImplementation((key: string) => {
+      if (key === 'qwenCodeInfoMessageShown') {
+        return true; // Simulate that the message was already shown
+      }
+      return undefined;
+    });
+
     vi.mocked(vscode.extensions.getExtension).mockReturnValue({
       packageJSON: { version: '1.1.0' },
     } as vscode.Extension<unknown>);
@@ -192,6 +221,17 @@ describe('activate', () => {
         }),
       } as Response);
 
+      // Clear any previous mocks and set a new implementation
+      vi.clearAllMocks();
+      const mockGlobalStateGet = context.globalState
+        .get as import('vitest').MockedFunction<(key: string) => unknown>;
+      mockGlobalStateGet.mockImplementation((key: string) => {
+        if (key === 'qwenCodeInfoMessageShown') {
+          return true; // Simulate that the initial message was already shown
+        }
+        return undefined;
+      });
+
       const showInformationMessageMock = vi.mocked(
         vscode.window.showInformationMessage,
       );
@@ -207,8 +247,33 @@ describe('activate', () => {
       },
       { ide: IDE_DEFINITIONS.firebasestudio },
     ])('does not show the notification for $ide.name', async ({ ide }) => {
+      // Mock fetch to return the same version so checkForUpdates doesn't trigger notifications
+      vi.spyOn(global, 'fetch').mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          results: [
+            {
+              extensions: [
+                {
+                  versions: [{ version: '1.1.0' }],
+                },
+              ],
+            },
+          ],
+        }),
+      } as Response);
+
       vi.mocked(detectIdeFromEnv).mockReturnValue(ide);
-      vi.mocked(context.globalState.get).mockReturnValue(undefined);
+      // Clear any previous mocks and set a new implementation
+      vi.clearAllMocks();
+      const mockGlobalStateGet = context.globalState
+        .get as import('vitest').MockedFunction<(key: string) => unknown>;
+      mockGlobalStateGet.mockImplementation((key: string) => {
+        if (key === 'qwenCodeInfoMessageShown') {
+          return true; // Simulate that the initial message was already shown
+        }
+        return undefined;
+      });
       const showInformationMessageMock = vi.mocked(
         vscode.window.showInformationMessage,
       );
@@ -233,6 +298,17 @@ describe('activate', () => {
           ],
         }),
       } as Response);
+
+      // Clear any previous mocks and set a new implementation
+      vi.clearAllMocks();
+      const mockGlobalStateGet = context.globalState
+        .get as import('vitest').MockedFunction<(key: string) => unknown>;
+      mockGlobalStateGet.mockImplementation((key: string) => {
+        if (key === 'qwenCodeInfoMessageShown') {
+          return true; // Simulate that the initial message was already shown
+        }
+        return undefined;
+      });
 
       const showInformationMessageMock = vi.mocked(
         vscode.window.showInformationMessage,
@@ -279,6 +355,17 @@ describe('activate', () => {
         ok: false,
         statusText: 'Internal Server Error',
       } as Response);
+
+      // Clear any previous mocks and set a new implementation
+      vi.clearAllMocks();
+      const mockGlobalStateGet = context.globalState
+        .get as import('vitest').MockedFunction<(key: string) => unknown>;
+      mockGlobalStateGet.mockImplementation((key: string) => {
+        if (key === 'qwenCodeInfoMessageShown') {
+          return true; // Simulate that the initial message was already shown
+        }
+        return undefined;
+      });
 
       const showInformationMessageMock = vi.mocked(
         vscode.window.showInformationMessage,

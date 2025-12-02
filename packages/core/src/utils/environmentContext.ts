@@ -6,7 +6,7 @@
 
 import type { Content, Part } from '@google/genai';
 import type { Config } from '../config/config.js';
-import { getFolderStructure } from './getFolderStructure.js';
+import { getFolderStructure } from './getFolderStructure.ts';
 
 /**
  * Generates a string describing the current workspace directories and their structures.

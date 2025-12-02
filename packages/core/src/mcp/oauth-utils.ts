@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { MCPOAuthConfig } from './oauth-provider.js';
-import { getErrorMessage } from '../utils/errors.js';
+import type { MCPOAuthConfig } from './oauth-provider.ts';
+import { getErrorMessage } from '../utils/errors.ts';
 
 /**
  * OAuth authorization server metadata as per RFC 8414.

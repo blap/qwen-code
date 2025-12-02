@@ -5,10 +5,10 @@
  */
 
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { relaunchApp } from '../../utils/processUtils.js';
-import { type RestartReason } from '../hooks/useIdeTrustListener.js';
+import { theme } from '../semantic-colors.ts';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { relaunchApp } from '../../utils/processUtils.ts';
+import { type RestartReason } from '../hooks/useIdeTrustListener.ts';
 
 interface IdeTrustChangeDialogProps {
   reason: RestartReason;

@@ -14,10 +14,10 @@ import {
   ideContextStore,
   type IDEConnectionState,
 } from '@qwen-code/qwen-code-core';
-import { useIdeTrustListener } from './useIdeTrustListener.js';
-import * as trustedFolders from '../../config/trustedFolders.js';
-import { useSettings } from '../contexts/SettingsContext.js';
-import type { LoadedSettings } from '../../config/settings.js';
+import { useIdeTrustListener } from './useIdeTrustListener.ts';
+import * as trustedFolders from '../../config/trustedFolders.ts';
+import { useSettings } from '../contexts/SettingsContext.tsx';
+import type { LoadedSettings } from '../../config/settings.ts';
 
 // Mock dependencies
 vi.mock('@qwen-code/qwen-code-core', async (importOriginal) => {

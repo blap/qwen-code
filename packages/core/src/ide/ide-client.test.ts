@@ -14,13 +14,13 @@ import {
   type Mocked,
   type Mock,
 } from 'vitest';
-import { IdeClient, IDEConnectionStatus } from './ide-client.js';
+import { IdeClient, IDEConnectionStatus } from './ide-client.ts';
 import * as fs from 'node:fs';
-import { getIdeProcessInfo } from './process-utils.js';
+import { getIdeProcessInfo } from './process-utils.ts';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
-import { detectIde, IDE_DEFINITIONS } from './detect-ide.js';
+import { detectIde, IDE_DEFINITIONS } from './detect-ide.ts';
 import * as os from 'node:os';
 import * as path from 'node:path';
 
@@ -84,9 +84,9 @@ describe('IdeClient', () => {
       close: vi.fn(),
     } as unknown as Mocked<StdioClientTransport>;
 
-    vi.mocked(Client).mockReturnValue(mockClient);
-    vi.mocked(StreamableHTTPClientTransport).mockReturnValue(mockHttpTransport);
-    vi.mocked(StdioClientTransport).mockReturnValue(mockStdioTransport);
+    (Client as Mock).mockReturnValue(mockClient);
+    (StreamableHTTPClientTransport as Mock).mockReturnValue(mockHttpTransport);
+    (StdioClientTransport as Mock).mockReturnValue(mockStdioTransport);
 
     await IdeClient.getInstance();
   });
@@ -99,11 +99,7 @@ describe('IdeClient', () => {
     it('should connect using HTTP when port is provided in config file', async () => {
       const config = { port: '8080' };
       vi.mocked(fs.promises.readFile).mockResolvedValue(JSON.stringify(config));
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([]);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([]);
 
       const ideClient = await IdeClient.getInstance();
       await ideClient.connect();
@@ -125,11 +121,7 @@ describe('IdeClient', () => {
     it('should connect using stdio when stdio config is provided in file', async () => {
       const config = { stdio: { command: 'test-cmd', args: ['--foo'] } };
       vi.mocked(fs.promises.readFile).mockResolvedValue(JSON.stringify(config));
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([]);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([]);
 
       const ideClient = await IdeClient.getInstance();
       await ideClient.connect();
@@ -150,11 +142,7 @@ describe('IdeClient', () => {
         stdio: { command: 'test-cmd', args: ['--foo'] },
       };
       vi.mocked(fs.promises.readFile).mockResolvedValue(JSON.stringify(config));
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([]);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([]);
 
       const ideClient = await IdeClient.getInstance();
       await ideClient.connect();
@@ -170,11 +158,7 @@ describe('IdeClient', () => {
       vi.mocked(fs.promises.readFile).mockRejectedValue(
         new Error('File not found'),
       );
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([]);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([]);
       process.env['QWEN_CODE_IDE_SERVER_PORT'] = '9090';
 
       const ideClient = await IdeClient.getInstance();
@@ -195,11 +179,7 @@ describe('IdeClient', () => {
         new Error('File not found'),
       );
 
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([]);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([]);
       process.env['QWEN_CODE_IDE_SERVER_STDIO_COMMAND'] = 'env-cmd';
       process.env['QWEN_CODE_IDE_SERVER_STDIO_ARGS'] = '["--bar"]';
 
@@ -219,11 +199,7 @@ describe('IdeClient', () => {
     it('should prioritize file config over environment variables', async () => {
       const config = { port: '8080' };
       vi.mocked(fs.promises.readFile).mockResolvedValue(JSON.stringify(config));
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([]);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([]);
       process.env['QWEN_CODE_IDE_SERVER_PORT'] = '9090';
 
       const ideClient = await IdeClient.getInstance();
@@ -242,11 +218,7 @@ describe('IdeClient', () => {
       vi.mocked(fs.promises.readFile).mockRejectedValue(
         new Error('File not found'),
       );
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([]);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([]);
 
       const ideClient = await IdeClient.getInstance();
       await ideClient.connect();
@@ -284,11 +256,7 @@ describe('IdeClient', () => {
 
     it('should return undefined if no config files are found', async () => {
       vi.mocked(fs.promises.readFile).mockRejectedValue(new Error('not found'));
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([]);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([]);
 
       const ideClient = await IdeClient.getInstance();
       const result = await (
@@ -305,11 +273,9 @@ describe('IdeClient', () => {
       vi.mocked(fs.promises.readFile).mockRejectedValueOnce(
         new Error('not found'),
       ); // For old path
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue(['qwen-code-ide-server-12345-123.json']);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([
+        'qwen-code-ide-server-12345-123.json',
+      ]);
       vi.mocked(fs.promises.readFile).mockResolvedValue(JSON.stringify(config));
       vi.spyOn(IdeClient, 'validateWorkspacePath').mockReturnValue({
         isValid: true,
@@ -341,11 +307,7 @@ describe('IdeClient', () => {
       vi.mocked(fs.promises.readFile).mockRejectedValueOnce(
         new Error('not found'),
       );
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([
         'qwen-code-ide-server-12345-111.json',
         'qwen-code-ide-server-12345-222.json',
       ]);
@@ -382,11 +344,7 @@ describe('IdeClient', () => {
       vi.mocked(fs.promises.readFile).mockRejectedValueOnce(
         new Error('not found'),
       );
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([
         'qwen-code-ide-server-12345-111.json',
         'qwen-code-ide-server-12345-222.json',
       ]);
@@ -414,11 +372,7 @@ describe('IdeClient', () => {
       vi.mocked(fs.promises.readFile).mockRejectedValueOnce(
         new Error('not found'),
       );
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([
         'qwen-code-ide-server-12345-111.json',
         'qwen-code-ide-server-12345-222.json',
       ]);
@@ -445,11 +399,7 @@ describe('IdeClient', () => {
       vi.mocked(fs.promises.readFile).mockRejectedValueOnce(
         new Error('not found'),
       );
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([
         'qwen-code-ide-server-12345-111.json',
         'qwen-code-ide-server-12345-222.json',
       ]);
@@ -493,11 +443,7 @@ describe('IdeClient', () => {
       vi.mocked(fs.promises.readFile).mockRejectedValueOnce(
         new Error('not found'),
       );
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([
         'qwen-code-ide-server-12345-111.json', // valid
         'not-a-config-file.txt', // invalid
         'qwen-code-ide-server-asdf.json', // invalid
@@ -534,11 +480,7 @@ describe('IdeClient', () => {
       vi.mocked(fs.promises.readFile).mockRejectedValueOnce(
         new Error('not found'),
       );
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([
         'qwen-code-ide-server-12345-111.json',
         'qwen-code-ide-server-12345-222.json',
       ]);
@@ -570,11 +512,7 @@ describe('IdeClient', () => {
     it('should return false if tool discovery fails', async () => {
       const config = { port: '8080' };
       vi.mocked(fs.promises.readFile).mockResolvedValue(JSON.stringify(config));
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([]);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([]);
       mockClient.request.mockRejectedValue(new Error('Method not found'));
 
       const ideClient = await IdeClient.getInstance();
@@ -589,11 +527,7 @@ describe('IdeClient', () => {
     it('should return false if diffing tools are not available', async () => {
       const config = { port: '8080' };
       vi.mocked(fs.promises.readFile).mockResolvedValue(JSON.stringify(config));
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([]);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([]);
       mockClient.request.mockResolvedValue({
         tools: [{ name: 'someOtherTool' }],
       });
@@ -610,11 +544,7 @@ describe('IdeClient', () => {
     it('should return false if only openDiff tool is available', async () => {
       const config = { port: '8080' };
       vi.mocked(fs.promises.readFile).mockResolvedValue(JSON.stringify(config));
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([]);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([]);
       mockClient.request.mockResolvedValue({
         tools: [{ name: 'openDiff' }],
       });
@@ -631,11 +561,7 @@ describe('IdeClient', () => {
     it('should return true if connected and diffing tools are available', async () => {
       const config = { port: '8080' };
       vi.mocked(fs.promises.readFile).mockResolvedValue(JSON.stringify(config));
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([]);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([]);
       mockClient.request.mockResolvedValue({
         tools: [{ name: 'openDiff' }, { name: 'closeDiff' }],
       });
@@ -655,11 +581,7 @@ describe('IdeClient', () => {
       const authToken = 'test-auth-token';
       const config = { port: '8080', authToken };
       vi.mocked(fs.promises.readFile).mockResolvedValue(JSON.stringify(config));
-      (
-        vi.mocked(fs.promises.readdir) as Mock<
-          (path: fs.PathLike) => Promise<string[]>
-        >
-      ).mockResolvedValue([]);
+      (vi.mocked(fs.promises.readdir) as Mock).mockResolvedValue([]);
 
       const ideClient = await IdeClient.getInstance();
       await ideClient.connect();

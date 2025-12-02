@@ -31,16 +31,16 @@ import type { FunctionDeclaration } from '@google/genai';
 import { mcpToTool } from '@google/genai';
 import { basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { MCPOAuthProvider } from '../mcp/oauth-provider.js';
-import { MCPOAuthTokenStorage } from '../mcp/oauth-token-storage.js';
-import { OAuthUtils } from '../mcp/oauth-utils.js';
-import type { PromptRegistry } from '../prompts/prompt-registry.js';
-import { getErrorMessage } from '../utils/errors.js';
+import { MCPOAuthProvider } from '../mcp/oauth-provider.ts';
+import { MCPOAuthTokenStorage } from '../mcp/oauth-token-storage.ts';
+import { OAuthUtils } from '../mcp/oauth-utils.ts';
+import type { PromptRegistry } from '../prompts/prompt-registry.ts';
+import { getErrorMessage } from '../utils/errors.ts';
 import type {
   Unsubscribe,
   WorkspaceContext,
-} from '../utils/workspaceContext.js';
-import type { ToolRegistry } from './tool-registry.js';
+} from '../utils/workspaceContext.ts';
+import type { ToolRegistry } from './tool-registry.ts';
 
 export const MCP_DEFAULT_TIMEOUT_MSEC = 10 * 60 * 1000; // default to 10 minutes
 

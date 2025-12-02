@@ -6,7 +6,7 @@
 
 import type { Mock } from 'vitest';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { handleAtCommand } from './atCommandProcessor.js';
+import { handleAtCommand } from './atCommandProcessor.ts';
 import type { Config } from '@qwen-code/qwen-code-core';
 import {
   FileDiscoveryService,
@@ -18,8 +18,8 @@ import {
   // DEFAULT_FILE_EXCLUDES,
 } from '@qwen-code/qwen-code-core';
 import * as os from 'node:os';
-import { ToolCallStatus } from '../types.js';
-import type { UseHistoryManagerReturn } from './useHistoryManager.js';
+import { ToolCallStatus } from '../types.ts';
+import type { UseHistoryManagerReturn } from './useHistoryManager.ts';
 import * as fsPromises from 'node:fs/promises';
 import * as path from 'node:path';
 

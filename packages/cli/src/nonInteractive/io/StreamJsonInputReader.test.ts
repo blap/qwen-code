@@ -10,7 +10,7 @@ import {
   StreamJsonInputReader,
   StreamJsonParseError,
   type StreamJsonInputMessage,
-} from './StreamJsonInputReader.js';
+} from './StreamJsonInputReader.ts';
 
 describe('StreamJsonInputReader', () => {
   afterEach(() => {

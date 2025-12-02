@@ -6,10 +6,10 @@
 
 import { renderHook, act } from '@testing-library/react';
 import { EventEmitter } from 'node:events';
-import { useFocus } from './useFocus.js';
+import { useFocus } from './useFocus.ts';
 import { vi } from 'vitest';
 import { useStdin, useStdout } from 'ink';
-import { KeypressProvider } from '../contexts/KeypressContext.js';
+import { KeypressProvider } from '../contexts/KeypressContext.tsx';
 import React from 'react';
 
 // Mock the ink hooks

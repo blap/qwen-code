@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { safeJsonParse } from '../../utils/safeJsonParse.js';
+import { safeJsonParse } from '../../utils/safeJsonParse.ts';
 
 /**
  * Type definition for the result of parsing a JSON chunk in tool calls

@@ -5,9 +5,9 @@
  */
 
 import { type Credentials } from 'google-auth-library';
-import { HybridTokenStorage } from '../mcp/token-storage/hybrid-token-storage.js';
-import { OAUTH_FILE } from '../config/storage.js';
-import type { OAuthCredentials } from '../mcp/token-storage/types.js';
+import { HybridTokenStorage } from '../mcp/token-storage/hybrid-token-storage.ts';
+import { OAUTH_FILE } from '../config/storage.ts';
+import type { OAuthCredentials } from '../mcp/token-storage/types.ts';
 import * as path from 'node:path';
 import * as os from 'node:os';
 import { promises as fs } from 'node:fs';

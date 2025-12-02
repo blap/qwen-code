@@ -11,13 +11,13 @@ import {
   getNpmVersion,
   getSandboxEnv,
   getIdeClientName,
-} from './systemInfo.js';
-import type { CommandContext } from '../ui/commands/types.js';
-import { createMockCommandContext } from '../test-utils/mockCommandContext.js';
+} from './systemInfo.ts';
+import type { CommandContext } from '../ui/commands/types.ts';
+import { createMockCommandContext } from '../test-utils/mockCommandContext.ts';
 import * as child_process from 'node:child_process';
 import os from 'node:os';
 import { IdeClient } from '@qwen-code/qwen-code-core';
-import * as versionUtils from './version.js';
+import * as versionUtils from './version.ts';
 import type { ExecSyncOptions } from 'node:child_process';
 
 vi.mock('node:child_process');

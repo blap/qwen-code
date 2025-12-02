@@ -5,10 +5,10 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { TestRig, printDebugInfo, validateModelOutput } from './test-helper.js';
+import { TestRig, printDebugInfo, validateModelOutput } from './test-helper.ts';
 
 describe('read_many_files', () => {
-  it.skip('should be able to read multiple files', async () => {
+  it.todo('should be able to read multiple files', async () => {
     const rig = new TestRig();
     await rig.setup('should be able to read multiple files');
     rig.createFile('file1.txt', 'file 1 content');

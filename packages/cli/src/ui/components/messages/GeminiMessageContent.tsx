@@ -6,7 +6,7 @@
 
 import type React from 'react';
 import { Box } from 'ink';
-import { MarkdownDisplay } from '../../utils/MarkdownDisplay.js';
+import { MarkdownDisplay } from '../../utils/MarkdownDisplay.tsx';
 
 interface GeminiMessageContentProps {
   text: string;

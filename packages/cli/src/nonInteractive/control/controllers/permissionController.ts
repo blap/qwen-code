@@ -28,8 +28,8 @@ import type {
   ControlRequestPayload,
   PermissionMode,
   PermissionSuggestion,
-} from '../../types.js';
-import { BaseController } from './baseController.js';
+} from '../../types.ts';
+import { BaseController } from './baseController.ts';
 
 // Import ToolCallConfirmationDetails types for type alignment
 type ToolConfirmationType = 'edit' | 'exec' | 'mcp' | 'info' | 'plan';

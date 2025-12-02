@@ -24,10 +24,10 @@ import {
   logApiError,
   logApiRequest,
   logApiResponse,
-} from '../telemetry/loggers.js';
-import type { ContentGenerator } from './contentGenerator.js';
-import { toContents } from '../code_assist/converter.js';
-import { isStructuredError } from '../utils/quotaErrorDetection.js';
+} from '../telemetry/loggers.ts';
+import type { ContentGenerator } from './contentGenerator.ts';
+import { toContents } from '../code_assist/converter.ts';
+import { isStructuredError } from '../utils/quotaErrorDetection.ts';
 
 interface StructuredError {
   status: number;

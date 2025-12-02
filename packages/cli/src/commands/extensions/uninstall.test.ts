@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { uninstallCommand } from './uninstall.js';
+import { uninstallCommand } from './uninstall.ts';
 import yargs from 'yargs';
 
 describe('extensions uninstall command', () => {

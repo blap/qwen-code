@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { renderWithProviders } from '../../test-utils/render.js';
+import { renderWithProviders } from '../../test-utils/render.tsx';
 import { describe, it, expect, vi } from 'vitest';
-import { LoopDetectionConfirmation } from './LoopDetectionConfirmation.js';
+import { LoopDetectionConfirmation } from './LoopDetectionConfirmation.tsx';
 
 describe('LoopDetectionConfirmation', () => {
   const onComplete = vi.fn();

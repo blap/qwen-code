@@ -6,8 +6,8 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { MarkdownDisplay } from '../utils/MarkdownDisplay.js';
-import { Colors } from '../colors.js';
+import { MarkdownDisplay } from '../utils/MarkdownDisplay.tsx';
+import { Colors } from '../colors.ts';
 import type { PlanResultDisplay } from '@qwen-code/qwen-code-core';
 
 interface PlanSummaryDisplayProps {

@@ -8,15 +8,15 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
   ChatCompressionService,
   findCompressSplitPoint,
-} from './chatCompressionService.js';
+} from './chatCompressionService.ts';
 import type { Content, GenerateContentResponse } from '@google/genai';
-import { CompressionStatus } from '../core/turn.js';
-import { uiTelemetryService } from '../telemetry/uiTelemetry.js';
-import { tokenLimit } from '../core/tokenLimits.js';
-import type { GeminiChat } from '../core/geminiChat.js';
-import type { Config } from '../config/config.js';
-import { getInitialChatHistory } from '../utils/environmentContext.js';
-import type { ContentGenerator } from '../core/contentGenerator.js';
+import { CompressionStatus } from '../core/turn.ts';
+import { uiTelemetryService } from '../telemetry/uiTelemetry.ts';
+import { tokenLimit } from '../core/tokenLimits.ts';
+import type { GeminiChat } from '../core/geminiChat.ts';
+import type { Config } from '../config/config.ts';
+import { getInitialChatHistory } from '../utils/environmentContext.ts';
+import type { ContentGenerator } from '../core/contentGenerator.ts';
 
 vi.mock('../telemetry/uiTelemetry.js');
 vi.mock('../core/tokenLimits.js');

@@ -17,7 +17,7 @@ import type {
   ToolCallRequestInfo,
   MCPServerConfig,
 } from '@qwen-code/qwen-code-core';
-import type { PermissionSuggestion } from '../../types.js';
+import type { PermissionSuggestion } from '../../types.ts';
 
 /**
  * Permission Service API

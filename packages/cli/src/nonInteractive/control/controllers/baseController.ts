@@ -16,12 +16,12 @@
  */
 
 import { randomUUID } from 'node:crypto';
-import type { IControlContext } from '../ControlContext.js';
+import type { IControlContext } from '../ControlContext.ts';
 import type {
   ControlRequestPayload,
   ControlResponse,
   CLIControlRequest,
-} from '../../types.js';
+} from '../../types.ts';
 
 const DEFAULT_REQUEST_TIMEOUT_MS = 30000; // 30 seconds
 

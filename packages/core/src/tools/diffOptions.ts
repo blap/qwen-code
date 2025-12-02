@@ -5,12 +5,16 @@
  */
 
 import * as Diff from 'diff';
-import type { DiffStat } from './tools.js';
+import type { DiffStat } from './tools.ts';
 
-export const DEFAULT_DIFF_OPTIONS: Diff.PatchOptions = {
+// Diff v8 uses different option types
+export const DEFAULT_DIFF_OPTIONS = {
   context: 3,
   ignoreWhitespace: true,
 };
+
+// Define proper typing for the structured patch
+type PatchOptions = Parameters<typeof Diff.structuredPatch>[6];
 
 export function getDiffStat(
   fileName: string,
@@ -18,13 +22,13 @@ export function getDiffStat(
   aiStr: string,
   userStr: string,
 ): DiffStat {
-  const getStats = (patch: Diff.ParsedDiff) => {
+  const getStats = (patch: Diff.StructuredPatch) => {
     let addedLines = 0;
     let removedLines = 0;
     let addedChars = 0;
     let removedChars = 0;
 
-    patch.hunks.forEach((hunk: Diff.Hunk) => {
+    patch.hunks.forEach((hunk) => {
       hunk.lines.forEach((line: string) => {
         if (line.startsWith('+')) {
           addedLines++;
@@ -45,7 +49,8 @@ export function getDiffStat(
     aiStr,
     'Current',
     'Proposed',
-    DEFAULT_DIFF_OPTIONS,
+    // The options type in v8 is different
+    DEFAULT_DIFF_OPTIONS as PatchOptions,
   );
   const modelStats = getStats(modelPatch);
 
@@ -56,7 +61,8 @@ export function getDiffStat(
     userStr,
     'Proposed',
     'User',
-    DEFAULT_DIFF_OPTIONS,
+    // The options type in v8 is different
+    DEFAULT_DIFF_OPTIONS as PatchOptions,
   );
   const userStats = getStats(userPatch);
 

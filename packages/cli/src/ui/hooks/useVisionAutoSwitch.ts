@@ -7,13 +7,13 @@
 import { type PartListUnion, type Part } from '@google/genai';
 import { AuthType, type Config, ApprovalMode } from '@qwen-code/qwen-code-core';
 import { useCallback, useRef } from 'react';
-import { VisionSwitchOutcome } from '../components/ModelSwitchDialog.js';
+import { VisionSwitchOutcome } from '../components/ModelSwitchDialog.tsx';
 import {
   getDefaultVisionModel,
   isVisionModel,
-} from '../models/availableModels.js';
-import { MessageType } from '../types.js';
-import type { UseHistoryManagerReturn } from './useHistoryManager.js';
+} from '../models/availableModels.ts';
+import { MessageType } from '../types.ts';
+import type { UseHistoryManagerReturn } from './useHistoryManager.ts';
 import {
   isSupportedImageMimeType,
   getUnsupportedImageFormatWarning,

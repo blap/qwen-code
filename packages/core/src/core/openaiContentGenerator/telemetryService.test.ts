@@ -5,12 +5,12 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import type { RequestContext } from './telemetryService.js';
-import { DefaultTelemetryService } from './telemetryService.js';
+import type { RequestContext } from './telemetryService.ts';
+import { DefaultTelemetryService } from './telemetryService.ts';
 import type { Config } from '../../config/config.js';
-import { logApiError, logApiResponse } from '../../telemetry/loggers.js';
-import { ApiErrorEvent, ApiResponseEvent } from '../../telemetry/types.js';
-import { openaiLogger } from '../../utils/openaiLogger.js';
+import { logApiError, logApiResponse } from '../../telemetry/loggers.ts';
+import { ApiErrorEvent, ApiResponseEvent } from '../../telemetry/types.ts';
+import { openaiLogger } from '../../utils/openaiLogger.ts';
 import type { GenerateContentResponse } from '@google/genai';
 import type OpenAI from 'openai';
 

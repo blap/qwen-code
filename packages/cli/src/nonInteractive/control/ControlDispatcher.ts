@@ -23,18 +23,18 @@
  * enum in packages/sdk/typescript/src/types/controlRequests.ts
  */
 
-import type { IControlContext } from './ControlContext.js';
-import type { IPendingRequestRegistry } from './controllers/baseController.js';
-import { SystemController } from './controllers/systemController.js';
-// import { PermissionController } from './controllers/permissionController.js';
-// import { MCPController } from './controllers/mcpController.js';
-// import { HookController } from './controllers/hookController.js';
+import type { IControlContext } from './ControlContext.ts';
+import type { IPendingRequestRegistry } from './controllers/baseController.ts';
+import { SystemController } from './controllers/systemController.ts';
+// import { PermissionController } from './controllers/permissionController.ts';
+// import { MCPController } from './controllers/mcpController.ts';
+// import { HookController } from './controllers/hookController.ts';
 import type {
   CLIControlRequest,
   CLIControlResponse,
   ControlResponse,
   ControlRequestPayload,
-} from '../types.js';
+} from '../types.ts';
 
 /**
  * Tracks an incoming request from SDK awaiting CLI response

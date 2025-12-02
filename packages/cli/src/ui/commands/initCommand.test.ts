@@ -7,9 +7,9 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { initCommand } from './initCommand.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import { type CommandContext } from './types.js';
+import { initCommand } from './initCommand.ts';
+import { createMockCommandContext } from '../../../test-utils/mockCommandContext.ts';
+import { type CommandContext } from './types.ts';
 
 // Mock the 'fs' module with both named and default exports to avoid breaking default import sites
 vi.mock('fs', async (importOriginal) => {

@@ -7,9 +7,9 @@
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { Box, Text } from 'ink';
-import { DiffRenderer } from './DiffRenderer.js';
-import { RenderInline } from '../../utils/InlineMarkdownRenderer.js';
-import { MarkdownDisplay } from '../../utils/MarkdownDisplay.js';
+import { DiffRenderer } from './DiffRenderer.tsx';
+import { RenderInline } from '../../utils/InlineMarkdownRenderer.tsx';
+import { MarkdownDisplay } from '../../utils/MarkdownDisplay.tsx';
 import type {
   ToolCallConfirmationDetails,
   ToolExecuteConfirmationDetails,
@@ -18,13 +18,13 @@ import type {
   EditorType,
 } from '@qwen-code/qwen-code-core';
 import { IdeClient, ToolConfirmationOutcome } from '@qwen-code/qwen-code-core';
-import type { RadioSelectItem } from '../shared/RadioButtonSelect.js';
-import { RadioButtonSelect } from '../shared/RadioButtonSelect.js';
-import { MaxSizedBox } from '../shared/MaxSizedBox.js';
-import { useKeypress } from '../../hooks/useKeypress.js';
-import { useSettings } from '../../contexts/SettingsContext.js';
-import { theme } from '../../semantic-colors.js';
-import { t } from '../../../i18n/index.js';
+import type { RadioSelectItem } from '../shared/RadioButtonSelect.tsx';
+import { RadioButtonSelect } from '../shared/RadioButtonSelect.tsx';
+import { MaxSizedBox } from '../shared/MaxSizedBox.tsx';
+import { useKeypress } from '../../hooks/useKeypress.ts';
+import { useSettings } from '../../contexts/SettingsContext.tsx';
+import { theme } from '../../semantic-colors.ts';
+import { t } from '../../../i18n/index.ts';
 
 export interface ToolConfirmationMessageProps {
   confirmationDetails: ToolCallConfirmationDetails;

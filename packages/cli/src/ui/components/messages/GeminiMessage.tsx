@@ -6,9 +6,9 @@
 
 import type React from 'react';
 import { Text, Box } from 'ink';
-import { MarkdownDisplay } from '../../utils/MarkdownDisplay.js';
-import { theme } from '../../semantic-colors.js';
-import { SCREEN_READER_MODEL_PREFIX } from '../../textConstants.js';
+import { MarkdownDisplay } from '../../utils/MarkdownDisplay.tsx';
+import { theme } from '../../semantic-colors.ts';
+import { SCREEN_READER_MODEL_PREFIX } from '../../textConstants.ts';
 
 interface GeminiMessageProps {
   text: string;

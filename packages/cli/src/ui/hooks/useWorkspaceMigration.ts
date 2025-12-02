@@ -8,8 +8,8 @@ import { useState, useEffect } from 'react';
 import {
   type Extension,
   getWorkspaceExtensions,
-} from '../../config/extension.js';
-import { type LoadedSettings, SettingScope } from '../../config/settings.js';
+} from '../../config/extension.ts';
+import { type LoadedSettings, SettingScope } from '../../config/settings.ts';
 import process from 'node:process';
 
 export function useWorkspaceMigration(settings: LoadedSettings) {

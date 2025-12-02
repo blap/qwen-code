@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { formatDuration } from '../utils/formatters.js';
-import { CommandKind, type SlashCommand } from './types.js';
-import { t } from '../../i18n/index.js';
+import { formatDuration } from '../utils/formatters.ts';
+import { CommandKind, type SlashCommand } from './types.ts';
+import { t } from '../../i18n/index.ts';
 
 export const quitConfirmCommand: SlashCommand = {
   name: 'quit-confirm',

@@ -15,8 +15,8 @@ import {
   resolveAndValidatePath,
   unescapePath,
   isSubpath,
-} from './paths.js';
-import type { Config } from '../config/config.js';
+} from './paths.ts';
+import type { Config } from '../config/config.ts';
 
 function createConfigStub({
   targetDir,

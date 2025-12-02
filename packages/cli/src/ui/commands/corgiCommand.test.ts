@@ -5,9 +5,9 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { corgiCommand } from './corgiCommand.js';
-import { type CommandContext } from './types.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
+import { corgiCommand } from './corgiCommand.ts';
+import { type CommandContext } from './types.ts';
+import { createMockCommandContext } from '../../../test-utils/mockCommandContext.ts';
 
 describe('corgiCommand', () => {
   let mockContext: CommandContext;

@@ -14,13 +14,13 @@ import {
   SharedTokenManager,
   TokenManagerError,
   TokenError,
-} from './sharedTokenManager.js';
+} from './sharedTokenManager.ts';
 import type {
   IQwenOAuth2Client,
   QwenCredentials,
   TokenRefreshData,
   ErrorData,
-} from './qwenOAuth2.js';
+} from './qwenOAuth2.ts';
 
 // Mock external dependencies
 vi.mock('node:fs', () => ({
@@ -887,19 +887,24 @@ describe('SharedTokenManager', () => {
       mockFs.rename.mockResolvedValue(undefined);
       mockFs.unlink.mockResolvedValue(undefined);
 
+      let caughtError: unknown;
       try {
         await tokenManager.getValidCredentials(mockClient);
         expect.fail('Expected TokenManagerError to be thrown');
       } catch (error) {
-        expect(error).toBeInstanceOf(TokenManagerError);
-        expect((error as TokenManagerError).type).toBe(
-          TokenError.REFRESH_FAILED,
-        );
-        expect((error as TokenManagerError).message).toBe('Test error message');
-        expect((error as TokenManagerError).originalError).toBeInstanceOf(
-          CredentialsClearRequiredError,
-        );
+        caughtError = error;
       }
+
+      expect(caughtError).toBeInstanceOf(TokenManagerError);
+      expect((caughtError as TokenManagerError).type).toBe(
+        TokenError.REFRESH_FAILED,
+      );
+      expect((caughtError as TokenManagerError).message).toBe(
+        'Test error message',
+      );
+      expect((caughtError as TokenManagerError).originalError).toBeInstanceOf(
+        CredentialsClearRequiredError,
+      );
     });
 
     it('should properly clean up timeout when file operation completes before timeout', async () => {

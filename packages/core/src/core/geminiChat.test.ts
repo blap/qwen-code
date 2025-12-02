@@ -11,19 +11,19 @@ import type {
   GenerateContentResponse,
 } from '@google/genai';
 import { ApiError } from '@google/genai';
-import type { ContentGenerator } from '../core/contentGenerator.js';
+import type { ContentGenerator } from './contentGenerator.ts';
 import {
   GeminiChat,
   InvalidStreamError,
   StreamEventType,
   type StreamEvent,
-} from './geminiChat.js';
-import type { Config } from '../config/config.js';
-import { setSimulate429 } from '../utils/testUtils.js';
-import { DEFAULT_GEMINI_FLASH_MODEL } from '../config/models.js';
-import { AuthType } from './contentGenerator.js';
-import { type RetryOptions } from '../utils/retry.js';
-import { uiTelemetryService } from '../telemetry/uiTelemetry.js';
+} from './geminiChat.ts';
+import type { Config } from '../config/config.ts';
+import { setSimulate429 } from '../utils/testUtils.ts';
+import { DEFAULT_GEMINI_FLASH_MODEL } from '../config/models.ts';
+import { AuthType } from './contentGenerator.ts';
+import { type RetryOptions } from '../utils/retry.ts';
+import { uiTelemetryService } from '../telemetry/uiTelemetry.ts';
 
 // Mock fs module to prevent actual file system operations during tests
 const mockFileSystem = new Map<string, string>();

@@ -5,7 +5,7 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
-import { StreamingState } from '../types.js';
+import { StreamingState } from '../types.ts';
 
 export interface UseMessageQueueOptions {
   isConfigInitialized: boolean;

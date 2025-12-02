@@ -5,11 +5,11 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import type { TodoWriteParams, TodoItem } from './todoWrite.js';
-import { TodoWriteTool } from './todoWrite.js';
+import type { TodoWriteParams, TodoItem } from './todoWrite.ts';
+import { TodoWriteTool } from './todoWrite.ts';
 import * as fs from 'fs/promises';
 import * as fsSync from 'fs';
-import type { Config } from '../config/config.js';
+import type { Config } from '../config/config.ts';
 
 // Mock fs modules
 vi.mock('fs/promises');

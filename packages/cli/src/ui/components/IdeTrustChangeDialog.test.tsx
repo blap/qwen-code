@@ -5,9 +5,9 @@
  */
 
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import * as processUtils from '../../utils/processUtils.js';
-import { renderWithProviders } from '../../test-utils/render.js';
-import { IdeTrustChangeDialog } from './IdeTrustChangeDialog.js';
+import * as processUtils from '../../utils/processUtils.ts';
+import { renderWithProviders } from '../../test-utils/render.tsx';
+import { IdeTrustChangeDialog } from './IdeTrustChangeDialog.tsx';
 
 describe('IdeTrustChangeDialog', () => {
   beforeEach(() => {

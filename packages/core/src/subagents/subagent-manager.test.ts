@@ -8,15 +8,36 @@ import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import * as os from 'os';
-import { SubagentManager } from './subagent-manager.js';
-import { type SubagentConfig, SubagentError } from './types.js';
-import type { ToolRegistry } from '../tools/tool-registry.js';
-import type { Config } from '../config/config.js';
-import { makeFakeConfig } from '../test-utils/config.js';
+import { SubagentManager } from './subagent-manager.ts';
+import { type SubagentConfig, SubagentError } from './types.ts';
+import type { ToolRegistry } from '../tools/tool-registry.ts';
+import type { Config } from '../config/config.ts';
+import { makeFakeConfig } from '../test-utils/config.ts';
 
 // Mock file system operations
 vi.mock('fs/promises');
 vi.mock('os');
+
+// Helper function to create mock Dirent objects
+function createMockDirent(name: string, parentPath: string = '/test/path') {
+  // Create a mock Dirent that properly implements the fs.Dirent interface
+  // When fs.readdir is called with { withFileTypes: true }, it returns Dirent objects
+  const mockDirent = {
+    name: Buffer.from(name), // Convert string name to Buffer to match NonSharedBuffer generic
+    parentPath,
+    isFile: () => true,
+    isDirectory: () => false,
+    isBlockDevice: () => false,
+    isCharacterDevice: () => false,
+    isSymbolicLink: () => false,
+    isFIFO: () => false,
+    isSocket: () => false,
+  };
+
+  // Return with proper type - using the correct Dirent type with NonSharedBuffer generic
+  // This matches what fs.readdir returns when called with { withFileTypes: true, encoding: 'buffer' }
+  return mockDirent as import('fs').Dirent<import('buffer').NonSharedBuffer>;
+}
 
 // Mock yaml parser - use vi.hoisted for proper hoisting
 const mockParseYaml = vi.hoisted(() => vi.fn());
@@ -503,8 +524,7 @@ You are a helpful assistant.
 
   describe('loadSubagent', () => {
     it('should load subagent from project level first', async () => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      vi.mocked(fs.readdir).mockResolvedValue(['test-agent.md'] as any);
+      vi.mocked(fs.readdir).mockResolvedValue([createMockDirent('test-agent.md')]);
       vi.mocked(fs.readFile).mockResolvedValue(validMarkdown);
 
       const config = await manager.loadSubagent('test-agent');
@@ -523,8 +543,7 @@ You are a helpful assistant.
     it('should fall back to user level if project level fails', async () => {
       vi.mocked(fs.readdir)
         .mockRejectedValueOnce(new Error('Project dir not found')) // project level fails
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .mockResolvedValueOnce(['test-agent.md'] as any); // user level succeeds
+        .mockResolvedValueOnce([createMockDirent('test-agent.md')]); // user level succeeds
       vi.mocked(fs.readFile).mockResolvedValue(validMarkdown);
 
       const config = await manager.loadSubagent('test-agent');
@@ -551,10 +570,9 @@ You are a helpful assistant.
     it('should load subagent even when filename does not match name', async () => {
       // Mock readdir to return files with different names
       vi.mocked(fs.readdir).mockResolvedValue([
-        'wrong-filename.md',
-        'another-file.md',
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ] as any);
+        createMockDirent('wrong-filename.md'),
+        createMockDirent('another-file.md'),
+      ]);
 
       // Mock readFile to return content with different name
       const mismatchedMarkdown = `---
@@ -603,10 +621,8 @@ You are another assistant.`;
     it('should search user level when filename mismatch at project level', async () => {
       // Mock project level to have no matching files
       vi.mocked(fs.readdir)
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .mockResolvedValueOnce(['other-file.md'] as any) // project level
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .mockResolvedValueOnce(['user-agent.md'] as any); // user level
+        .mockResolvedValueOnce([createMockDirent('other-file.md')]) // project level
+        .mockResolvedValueOnce([createMockDirent('user-agent.md')]); // user level
 
       const projectMarkdown = `---
 name: wrong-agent
@@ -648,8 +664,7 @@ You are a helpful assistant.`;
     });
 
     it('should handle specific level search with filename mismatch', async () => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      vi.mocked(fs.readdir).mockResolvedValue(['misnamed-file.md'] as any);
+      vi.mocked(fs.readdir).mockResolvedValue([createMockDirent('misnamed-file.md')]);
 
       const levelMarkdown = `---
 name: specific-agent
@@ -677,8 +692,7 @@ You are a helpful assistant.`;
 
   describe('updateSubagent', () => {
     beforeEach(() => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      vi.mocked(fs.readdir).mockResolvedValue(['test-agent.md'] as any);
+      vi.mocked(fs.readdir).mockResolvedValue([createMockDirent('test-agent.md')]);
       vi.mocked(fs.readFile).mockResolvedValue(validMarkdown);
       vi.mocked(fs.writeFile).mockResolvedValue(undefined);
     });
@@ -722,8 +736,7 @@ You are a helpful assistant.`;
 
   describe('deleteSubagent', () => {
     it('should delete subagent from specified level', async () => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      vi.mocked(fs.readdir).mockResolvedValue(['test-agent.md'] as any);
+      vi.mocked(fs.readdir).mockResolvedValue([createMockDirent('test-agent.md')]);
       vi.mocked(fs.readFile).mockResolvedValue(validMarkdown);
       vi.mocked(fs.unlink).mockResolvedValue(undefined);
 
@@ -736,10 +749,8 @@ You are a helpful assistant.`;
 
     it('should delete from both levels if no level specified', async () => {
       vi.mocked(fs.readdir)
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .mockResolvedValueOnce(['test-agent.md'] as any) // project level
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .mockResolvedValueOnce(['test-agent.md'] as any); // user level
+        .mockResolvedValueOnce([createMockDirent('test-agent.md')]) // project level
+        .mockResolvedValueOnce([createMockDirent('test-agent.md')]); // user level
       vi.mocked(fs.readFile).mockResolvedValue(validMarkdown);
       vi.mocked(fs.unlink).mockResolvedValue(undefined);
 
@@ -769,8 +780,7 @@ You are a helpful assistant.`;
     it('should succeed if deleted from at least one level', async () => {
       vi.mocked(fs.readdir)
         .mockRejectedValueOnce(new Error('Project dir not found')) // project level fails
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .mockResolvedValueOnce(['test-agent.md'] as any); // user level succeeds
+        .mockResolvedValueOnce([createMockDirent('test-agent.md')]); // user level succeeds
       vi.mocked(fs.readFile).mockResolvedValue(validMarkdown);
       vi.mocked(fs.unlink).mockResolvedValue(undefined);
 
@@ -779,8 +789,7 @@ You are a helpful assistant.`;
 
     it('should delete subagent with mismatched filename', async () => {
       // Mock directory listing to return files with different names
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      vi.mocked(fs.readdir).mockResolvedValue(['wrong-name.md'] as any);
+      vi.mocked(fs.readdir).mockResolvedValue([createMockDirent('wrong-name.md')]);
 
       const mismatchedMarkdown = `---
 name: correct-name
@@ -808,11 +817,10 @@ You are a helpful assistant.`;
     it('should handle deletion when multiple files exist but only one matches', async () => {
       // Mock directory listing with multiple files
       vi.mocked(fs.readdir).mockResolvedValue([
-        'file1.md',
-        'file2.md',
-        'target-file.md',
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ] as any);
+        createMockDirent('file1.md'),
+        createMockDirent('file2.md'),
+        createMockDirent('target-file.md'),
+      ]);
 
       const markdowns = [
         `---
@@ -867,10 +875,8 @@ Target content`,
     beforeEach(() => {
       // Mock directory listing
       vi.mocked(fs.readdir)
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .mockResolvedValueOnce(['agent1.md', 'agent2.md', 'not-md.txt'] as any)
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .mockResolvedValueOnce(['agent3.md', 'agent1.md'] as any); // user level
+        .mockResolvedValueOnce([createMockDirent('agent1.md'), createMockDirent('agent2.md'), createMockDirent('not-md.txt')])
+        .mockResolvedValueOnce([createMockDirent('agent3.md'), createMockDirent('agent1.md')]); // user level
 
       // Mock file reading for valid agents
       vi.mocked(fs.readFile).mockImplementation((filePath) => {
@@ -938,8 +944,7 @@ System prompt 3`);
 
     it('should handle empty directories', async () => {
       // Reset all mocks for this specific test
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      vi.mocked(fs.readdir).mockResolvedValue([] as any);
+      vi.mocked(fs.readdir).mockResolvedValue([]);
       vi.mocked(fs.readFile).mockRejectedValue(new Error('No files'));
 
       const subagents = await manager.listSubagents();
@@ -964,8 +969,7 @@ System prompt 3`);
 
   describe('findSubagentByName', () => {
     it('should find existing subagent', async () => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      vi.mocked(fs.readdir).mockResolvedValue(['test-agent.md'] as any);
+      vi.mocked(fs.readdir).mockResolvedValue([createMockDirent('test-agent.md')]);
       vi.mocked(fs.readFile).mockResolvedValue(validMarkdown);
 
       const metadata = await manager.findSubagentByName('test-agent');
@@ -994,8 +998,7 @@ System prompt 3`);
     });
 
     it('should return false for existing names', async () => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      vi.mocked(fs.readdir).mockResolvedValue(['test-agent.md'] as any);
+      vi.mocked(fs.readdir).mockResolvedValue([createMockDirent('test-agent.md')]);
       vi.mocked(fs.readFile).mockResolvedValue(validMarkdown);
 
       const available = await manager.isNameAvailable('test-agent');
@@ -1008,8 +1011,7 @@ System prompt 3`);
       // First call: loads subagent (found at user level), checks if it's at project level (different) -> available
       vi.mocked(fs.readdir)
         .mockRejectedValueOnce(new Error('Project dir not found')) // project level
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .mockResolvedValueOnce(['test-agent.md'] as any); // user level - found here
+        .mockResolvedValueOnce([createMockDirent('test-agent.md')]); // user level - found here
       vi.mocked(fs.readFile).mockResolvedValue(validMarkdown);
 
       const availableAtProject = await manager.isNameAvailable(
@@ -1019,8 +1021,7 @@ System prompt 3`);
       expect(availableAtProject).toBe(true); // Available at project because found at user level
 
       // Second call: loads subagent (found at user level), checks if it's at user level (same) -> not available
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      vi.mocked(fs.readdir).mockResolvedValue(['test-agent.md'] as any); // user level - found here
+      vi.mocked(fs.readdir).mockResolvedValue([createMockDirent('test-agent.md')]); // user level - found here
       vi.mocked(fs.readFile).mockResolvedValue(validMarkdown);
 
       const availableAtUser = await manager.isNameAvailable(

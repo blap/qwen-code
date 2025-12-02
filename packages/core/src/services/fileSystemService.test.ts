@@ -6,7 +6,7 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import fs from 'node:fs/promises';
-import { StandardFileSystemService } from './fileSystemService.js';
+import { StandardFileSystemService } from './fileSystemService.ts';
 
 vi.mock('fs/promises');
 

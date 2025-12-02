@@ -6,21 +6,21 @@
 
 import { useReducer, useCallback, useMemo } from 'react';
 import { Box, Text } from 'ink';
-import { wizardReducer, initialWizardState } from '../reducers.js';
-import { LocationSelector } from './LocationSelector.js';
-import { GenerationMethodSelector } from './GenerationMethodSelector.js';
-import { DescriptionInput } from './DescriptionInput.js';
-import { ToolSelector } from './ToolSelector.js';
-import { ColorSelector } from './ColorSelector.js';
-import { CreationSummary } from './CreationSummary.js';
-import { type WizardStepProps } from '../types.js';
-import { WIZARD_STEPS } from '../constants.js';
-import { getStepKind } from '../utils.js';
+import { wizardReducer, initialWizardState } from '../reducers.tsx';
+import { LocationSelector } from './LocationSelector.tsx';
+import { GenerationMethodSelector } from './GenerationMethodSelector.tsx';
+import { DescriptionInput } from './DescriptionInput.tsx';
+import { ToolSelector } from './ToolSelector.tsx';
+import { ColorSelector } from './ColorSelector.tsx';
+import { CreationSummary } from './CreationSummary.tsx';
+import { type WizardStepProps } from '../types.ts';
+import { WIZARD_STEPS } from '../constants.ts';
+import { getStepKind } from '../utils.ts';
 import type { Config } from '@qwen-code/qwen-code-core';
-import { theme } from '../../../semantic-colors.js';
-import { TextEntryStep } from './TextEntryStep.js';
-import { useKeypress } from '../../../hooks/useKeypress.js';
-import { t } from '../../../../i18n/index.js';
+import { theme } from '../../../semantic-colors.ts';
+import { TextEntryStep } from './TextEntryStep.tsx';
+import { useKeypress } from '../../../hooks/useKeypress.ts';
+import { t } from '../../../../i18n/index.ts';
 
 interface AgentCreationWizardProps {
   onClose: () => void;

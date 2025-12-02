@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { getUserStartupWarnings } from './userStartupWarnings.js';
+import { getUserStartupWarnings } from './userStartupWarnings.ts';
 import * as os from 'node:os';
 import fs from 'node:fs/promises';
 import path from 'node:path';

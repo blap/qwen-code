@@ -28,9 +28,9 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { exec } from 'node:child_process';
 import { promisify } from 'node:util';
-import { isKittyProtocolEnabled } from './kittyProtocolDetector.js';
-import { VSCODE_SHIFT_ENTER_SEQUENCE } from './platformConstants.js';
-import { t } from '../../i18n/index.js';
+import { isKittyProtocolEnabled } from './kittyProtocolDetector.ts';
+import { VSCODE_SHIFT_ENTER_SEQUENCE } from './platformConstants.ts';
+import { t } from '../../i18n/index.ts';
 
 const execAsync = promisify(exec);
 

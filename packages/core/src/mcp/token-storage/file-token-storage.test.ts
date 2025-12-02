@@ -7,8 +7,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { promises as fs } from 'node:fs';
 import * as path from 'node:path';
-import { FileTokenStorage } from './file-token-storage.js';
-import type { OAuthCredentials } from './types.js';
+import { FileTokenStorage } from './file-token-storage.ts';
+import type { OAuthCredentials } from './types.ts';
 
 vi.mock('node:fs', () => ({
   promises: {

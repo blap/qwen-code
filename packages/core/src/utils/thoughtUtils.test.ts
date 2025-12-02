@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { parseThought } from './thoughtUtils.js';
+import { parseThought } from './thoughtUtils.ts';
 
 describe('parseThought', () => {
   it.each([

@@ -4,17 +4,17 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { GlobToolParams, GlobPath } from './glob.js';
-import { GlobTool, sortFileEntries } from './glob.js';
-import { partListUnionToString } from '../core/geminiRequest.js';
+import type { GlobToolParams, GlobPath } from './glob.ts';
+import { GlobTool, sortFileEntries } from './glob.ts';
+import { partListUnionToString } from '../core/geminiRequest.ts';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { FileDiscoveryService } from '../services/fileDiscoveryService.js';
-import type { Config } from '../config/config.js';
-import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.js';
-import { ToolErrorType } from './tool-error.js';
+import { FileDiscoveryService } from '../services/fileDiscoveryService.ts';
+import type { Config } from '../config/config.ts';
+import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.ts';
+import { ToolErrorType } from './tool-error.ts';
 import * as glob from 'glob';
 
 vi.mock('glob', { spy: true });

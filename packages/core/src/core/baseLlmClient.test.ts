@@ -15,14 +15,14 @@ import {
 } from 'vitest';
 
 import type { GenerateContentResponse } from '@google/genai';
-import { BaseLlmClient, type GenerateJsonOptions } from './baseLlmClient.js';
-import type { ContentGenerator } from './contentGenerator.js';
-import type { Config } from '../config/config.js';
-import { AuthType } from './contentGenerator.js';
-import { reportError } from '../utils/errorReporting.js';
-import { retryWithBackoff } from '../utils/retry.js';
-import { getErrorMessage } from '../utils/errors.js';
-import { getFunctionCalls } from '../utils/generateContentResponseUtilities.js';
+import { BaseLlmClient, type GenerateJsonOptions } from './baseLlmClient.ts';
+import type { ContentGenerator } from './contentGenerator.ts';
+import type { Config } from '../config/config.ts';
+import { AuthType } from './contentGenerator.ts';
+import { reportError } from '../utils/errorReporting.ts';
+import { retryWithBackoff } from '../utils/retry.ts';
+import { getErrorMessage } from '../utils/errors.ts';
+import { getFunctionCalls } from '../utils/generateContentResponseUtilities.ts';
 
 vi.mock('../utils/errorReporting.js');
 vi.mock('../utils/errors.js', async (importOriginal) => {

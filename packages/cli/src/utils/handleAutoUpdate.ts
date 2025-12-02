@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { UpdateObject } from '../ui/utils/updateCheck.js';
-import type { LoadedSettings } from '../config/settings.js';
-import { getInstallationInfo } from './installationInfo.js';
-import { updateEventEmitter } from './updateEventEmitter.js';
-import type { HistoryItem } from '../ui/types.js';
-import { MessageType } from '../ui/types.js';
-import { spawnWrapper } from './spawnWrapper.js';
+import type { UpdateObject } from '../ui/utils/updateCheck.ts';
+import type { LoadedSettings } from '../config/settings.ts';
+import { getInstallationInfo } from './installationInfo.ts';
+import { updateEventEmitter } from './updateEventEmitter.ts';
+import type { HistoryItem } from '../ui/types.ts';
+import { MessageType } from '../ui/types.ts';
+import { spawnWrapper } from './spawnWrapper.ts';
 import type { spawn } from 'node:child_process';
 
 export function handleAutoUpdate(

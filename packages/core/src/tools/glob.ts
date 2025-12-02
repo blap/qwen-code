@@ -7,18 +7,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { glob, escape } from 'glob';
-import type { ToolInvocation, ToolResult } from './tools.js';
-import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.js';
-import { ToolNames, ToolDisplayNames } from './tool-names.js';
-import { resolveAndValidatePath } from '../utils/paths.js';
+import type { ToolInvocation, ToolResult } from './tools.ts';
+import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.ts';
+import { ToolNames, ToolDisplayNames } from './tool-names.ts';
+import { resolveAndValidatePath } from '../utils/paths.ts';
 import { type Config } from '../config/config.js';
 import {
   DEFAULT_FILE_FILTERING_OPTIONS,
   type FileFilteringOptions,
-} from '../config/constants.js';
-import { ToolErrorType } from './tool-error.js';
-import { getErrorMessage } from '../utils/errors.js';
-import type { FileDiscoveryService } from '../services/fileDiscoveryService.js';
+} from '../config/constants.ts';
+import { ToolErrorType } from './tool-error.ts';
+import { getErrorMessage } from '../utils/errors.ts';
+import type { FileDiscoveryService } from '../services/fileDiscoveryService.ts';
 
 const MAX_FILE_COUNT = 100;
 

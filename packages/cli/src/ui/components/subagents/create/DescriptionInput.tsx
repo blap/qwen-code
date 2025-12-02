@@ -7,14 +7,14 @@
 import { useCallback, useRef } from 'react';
 import { Box, Text } from 'ink';
 import Spinner from 'ink-spinner';
-import type { WizardStepProps, WizardAction } from '../types.js';
-import { sanitizeInput } from '../utils.js';
+import type { WizardStepProps, WizardAction } from '../types.ts';
+import { sanitizeInput } from '../utils.ts';
 import { type Config, subagentGenerator } from '@qwen-code/qwen-code-core';
-import { useKeypress, type Key } from '../../../hooks/useKeypress.js';
-import { keyMatchers, Command } from '../../../keyMatchers.js';
-import { theme } from '../../../semantic-colors.js';
-import { TextInput } from '../../shared/TextInput.js';
-import { t } from '../../../../i18n/index.js';
+import { useKeypress, type Key } from '../../../hooks/useKeypress.ts';
+import { keyMatchers, Command } from '../../../keyMatchers.ts';
+import { theme } from '../../../semantic-colors.ts';
+import { TextInput } from '../../shared/TextInput.tsx';
+import { t } from '../../../../i18n/index.ts';
 
 /**
  * Step 3: Description input with LLM generation.

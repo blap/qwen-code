@@ -7,8 +7,8 @@
 import { useEffect, useReducer, useRef } from 'react';
 import type { Config, FileSearch } from '@qwen-code/qwen-code-core';
 import { FileSearchFactory, escapePath } from '@qwen-code/qwen-code-core';
-import type { Suggestion } from '../components/SuggestionsDisplay.js';
-import { MAX_SUGGESTIONS_TO_SHOW } from '../components/SuggestionsDisplay.js';
+import type { Suggestion } from '../components/SuggestionsDisplay.tsx';
+import { MAX_SUGGESTIONS_TO_SHOW } from '../components/SuggestionsDisplay.tsx';
 
 export enum AtCompletionStatus {
   IDLE = 'idle',

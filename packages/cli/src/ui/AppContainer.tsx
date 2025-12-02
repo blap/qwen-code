@@ -13,20 +13,20 @@ import {
   useLayoutEffect,
 } from 'react';
 import { type DOMElement, measureElement } from 'ink';
-import { App } from './App.js';
-import { AppContext } from './contexts/AppContext.js';
-import { UIStateContext, type UIState } from './contexts/UIStateContext.js';
+import { App } from './App.tsx';
+import { AppContext } from './contexts/AppContext.tsx';
+import { UIStateContext, type UIState } from './contexts/UIStateContext.tsx';
 import {
   UIActionsContext,
   type UIActions,
-} from './contexts/UIActionsContext.js';
-import { ConfigContext } from './contexts/ConfigContext.js';
+} from './contexts/UIActionsContext.tsx';
+import { ConfigContext } from './contexts/ConfigContext.tsx';
 import {
   type HistoryItem,
   ToolCallStatus,
   type HistoryItemWithoutId,
-} from './types.js';
-import { MessageType, StreamingState } from './types.js';
+} from './types.ts';
+import { MessageType, StreamingState } from './types.ts';
 import {
   type EditorType,
   type Config,
@@ -40,64 +40,64 @@ import {
   getAllGeminiMdFilenames,
   ShellExecutionService,
 } from '@qwen-code/qwen-code-core';
-import { validateAuthMethod } from '../config/auth.js';
-import { loadHierarchicalGeminiMemory } from '../config/config.js';
+import { validateAuthMethod } from '../config/auth.ts';
+import { loadHierarchicalGeminiMemory } from '../config/config.ts';
 import process from 'node:process';
-import { useHistory } from './hooks/useHistoryManager.js';
-import { useMemoryMonitor } from './hooks/useMemoryMonitor.js';
-import { useThemeCommand } from './hooks/useThemeCommand.js';
-import { useAuthCommand } from './auth/useAuth.js';
-import { useQuotaAndFallback } from './hooks/useQuotaAndFallback.js';
-import { useEditorSettings } from './hooks/useEditorSettings.js';
-import { useSettingsCommand } from './hooks/useSettingsCommand.js';
-import { useModelCommand } from './hooks/useModelCommand.js';
-import { useApprovalModeCommand } from './hooks/useApprovalModeCommand.js';
-import { useSlashCommandProcessor } from './hooks/slashCommandProcessor.js';
-import { useVimMode } from './contexts/VimModeContext.js';
-import { useConsoleMessages } from './hooks/useConsoleMessages.js';
-import { useTerminalSize } from './hooks/useTerminalSize.js';
-import { calculatePromptWidths } from './components/InputPrompt.js';
+import { useHistory } from './hooks/useHistoryManager.ts';
+import { useMemoryMonitor } from './hooks/useMemoryMonitor.ts';
+import { useThemeCommand } from './hooks/useThemeCommand.ts';
+import { useAuthCommand } from './auth/useAuth.ts';
+import { useQuotaAndFallback } from './hooks/useQuotaAndFallback.ts';
+import { useEditorSettings } from './hooks/useEditorSettings.ts';
+import { useSettingsCommand } from './hooks/useSettingsCommand.ts';
+import { useModelCommand } from './hooks/useModelCommand.ts';
+import { useApprovalModeCommand } from './hooks/useApprovalModeCommand.ts';
+import { useSlashCommandProcessor } from './hooks/slashCommandProcessor.ts';
+import { useVimMode } from './contexts/VimModeContext.tsx';
+import { useConsoleMessages } from './hooks/useConsoleMessages.ts';
+import { useTerminalSize } from './hooks/useTerminalSize.ts';
+import { calculatePromptWidths } from './components/InputPrompt.tsx';
 import { useStdin, useStdout } from 'ink';
 import ansiEscapes from 'ansi-escapes';
 import * as fs from 'node:fs';
 import { basename } from 'node:path';
-import { computeWindowTitle } from '../utils/windowTitle.js';
-import { useTextBuffer } from './components/shared/text-buffer.js';
-import { useLogger } from './hooks/useLogger.js';
-import { useGeminiStream } from './hooks/useGeminiStream.js';
-import { useVim } from './hooks/vim.js';
-import { type LoadedSettings, SettingScope } from '../config/settings.js';
-import { type InitializationResult } from '../core/initializer.js';
-import { useFocus } from './hooks/useFocus.js';
-import { useBracketedPaste } from './hooks/useBracketedPaste.js';
-import { useKeypress, type Key } from './hooks/useKeypress.js';
-import { keyMatchers, Command } from './keyMatchers.js';
-import { useLoadingIndicator } from './hooks/useLoadingIndicator.js';
-import { useFolderTrust } from './hooks/useFolderTrust.js';
-import { useIdeTrustListener } from './hooks/useIdeTrustListener.js';
-import { type IdeIntegrationNudgeResult } from './IdeIntegrationNudge.js';
-import { appEvents, AppEvent } from '../utils/events.js';
-import { type UpdateObject } from './utils/updateCheck.js';
-import { setUpdateHandler } from '../utils/handleAutoUpdate.js';
-import { ConsolePatcher } from './utils/ConsolePatcher.js';
-import { registerCleanup, runExitCleanup } from '../utils/cleanup.js';
-import { useMessageQueue } from './hooks/useMessageQueue.js';
-import { useAutoAcceptIndicator } from './hooks/useAutoAcceptIndicator.js';
-import { useWorkspaceMigration } from './hooks/useWorkspaceMigration.js';
-import { useSessionStats } from './contexts/SessionContext.js';
-import { useGitBranchName } from './hooks/useGitBranchName.js';
-import { useExtensionUpdates } from './hooks/useExtensionUpdates.js';
-import { ShellFocusContext } from './contexts/ShellFocusContext.js';
-import { useQuitConfirmation } from './hooks/useQuitConfirmation.js';
+import { computeWindowTitle } from '../utils/windowTitle.ts';
+import { useTextBuffer } from './components/shared/text-buffer.ts';
+import { useLogger } from './hooks/useLogger.ts';
+import { useGeminiStream } from './hooks/useGeminiStream.ts';
+import { useVim } from './hooks/vim.ts';
+import { type LoadedSettings, SettingScope } from '../config/settings.ts';
+import { type InitializationResult } from '../core/initializer.ts';
+import { useFocus } from './hooks/useFocus.ts';
+import { useBracketedPaste } from './hooks/useBracketedPaste.ts';
+import { useKeypress, type Key } from './hooks/useKeypress.ts';
+import { keyMatchers, Command } from './keyMatchers.ts';
+import { useLoadingIndicator } from './hooks/useLoadingIndicator.ts';
+import { useFolderTrust } from './hooks/useFolderTrust.ts';
+import { useIdeTrustListener } from './hooks/useIdeTrustListener.ts';
+import { type IdeIntegrationNudgeResult } from './IdeIntegrationNudge.tsx';
+import { appEvents, AppEvent } from '../utils/events.ts';
+import { type UpdateObject } from './utils/updateCheck.ts';
+import { setUpdateHandler } from '../utils/handleAutoUpdate.ts';
+import { ConsolePatcher } from './utils/ConsolePatcher.ts';
+import { registerCleanup, runExitCleanup } from '../utils/cleanup.ts';
+import { useMessageQueue } from './hooks/useMessageQueue.ts';
+import { useAutoAcceptIndicator } from './hooks/useAutoAcceptIndicator.ts';
+import { useWorkspaceMigration } from './hooks/useWorkspaceMigration.ts';
+import { useSessionStats } from './contexts/SessionContext.tsx';
+import { useGitBranchName } from './hooks/useGitBranchName.ts';
+import { useExtensionUpdates } from './hooks/useExtensionUpdates.ts';
+import { ShellFocusContext } from './contexts/ShellFocusContext.tsx';
+import { useQuitConfirmation } from './hooks/useQuitConfirmation.ts';
 import { t } from '../i18n/index.js';
-import { useWelcomeBack } from './hooks/useWelcomeBack.js';
-import { useDialogClose } from './hooks/useDialogClose.js';
-import { useInitializationAuthError } from './hooks/useInitializationAuthError.js';
-import { type VisionSwitchOutcome } from './components/ModelSwitchDialog.js';
-import { processVisionSwitchOutcome } from './hooks/useVisionAutoSwitch.js';
-import { useSubagentCreateDialog } from './hooks/useSubagentCreateDialog.js';
-import { useAgentsManagerDialog } from './hooks/useAgentsManagerDialog.js';
-import { useAttentionNotifications } from './hooks/useAttentionNotifications.js';
+import { useWelcomeBack } from './hooks/useWelcomeBack.ts';
+import { useDialogClose } from './hooks/useDialogClose.ts';
+import { useInitializationAuthError } from './hooks/useInitializationAuthError.ts';
+import { type VisionSwitchOutcome } from './components/ModelSwitchDialog.tsx';
+import { processVisionSwitchOutcome } from './hooks/useVisionAutoSwitch.ts';
+import { useSubagentCreateDialog } from './hooks/useSubagentCreateDialog.ts';
+import { useAgentsManagerDialog } from './hooks/useAgentsManagerDialog.ts';
+import { useAttentionNotifications } from './hooks/useAttentionNotifications.ts';
 
 const CTRL_EXIT_PROMPT_DURATION_MS = 1000;
 
@@ -834,9 +834,9 @@ export const AppContainer = (props: AppContainerProps) => {
   }, []);
   const shouldShowIdePrompt = Boolean(
     currentIDE &&
-      !config.getIdeMode() &&
-      !settings.merged.ide?.hasSeenNudge &&
-      !idePromptAnswered,
+    !config.getIdeMode() &&
+    !settings.merged.ide?.hasSeenNudge &&
+    !idePromptAnswered,
   );
 
   const [showErrorDetails, setShowErrorDetails] = useState<boolean>(false);

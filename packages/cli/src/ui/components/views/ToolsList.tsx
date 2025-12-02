@@ -6,10 +6,10 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../../semantic-colors.js';
-import { type ToolDefinition } from '../../types.js';
-import { MarkdownDisplay } from '../../utils/MarkdownDisplay.js';
-import { t } from '../../../i18n/index.js';
+import { theme } from '../../semantic-colors.ts';
+import { type ToolDefinition } from '../../types.ts';
+import { MarkdownDisplay } from '../../utils/MarkdownDisplay.tsx';
+import { t } from '../../../i18n/index.ts';
 
 interface ToolsListProps {
   tools: readonly ToolDefinition[];

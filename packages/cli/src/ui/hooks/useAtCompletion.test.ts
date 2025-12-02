@@ -8,13 +8,13 @@
 
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
 import { renderHook, waitFor, act } from '@testing-library/react';
-import { useAtCompletion } from './useAtCompletion.js';
+import { useAtCompletion } from './useAtCompletion.ts';
 import type { Config, FileSearch } from '@qwen-code/qwen-code-core';
 import { FileSearchFactory } from '@qwen-code/qwen-code-core';
 import type { FileSystemStructure } from '@qwen-code/qwen-code-test-utils';
 import { createTmpDir, cleanupTmpDir } from '@qwen-code/qwen-code-test-utils';
 import { useState } from 'react';
-import type { Suggestion } from '../components/SuggestionsDisplay.js';
+import type { Suggestion } from '../components/SuggestionsDisplay.tsx';
 
 // Test harness to capture the state from the hook's callbacks.
 function useTestHarnessForAtCompletion(

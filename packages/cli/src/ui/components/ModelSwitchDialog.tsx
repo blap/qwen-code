@@ -6,12 +6,12 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { Colors } from '../colors.js';
+import { Colors } from '../colors.ts';
 import {
   RadioButtonSelect,
   type RadioSelectItem,
-} from './shared/RadioButtonSelect.js';
-import { useKeypress } from '../hooks/useKeypress.js';
+} from './shared/RadioButtonSelect.tsx';
+import { useKeypress } from '../hooks/useKeypress.ts';
 
 export enum VisionSwitchOutcome {
   SwitchOnce = 'once',

@@ -5,21 +5,21 @@
  */
 
 import path from 'node:path';
-import { makeRelative, shortenPath } from '../utils/paths.js';
-import type { ToolInvocation, ToolLocation, ToolResult } from './tools.js';
-import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.js';
-import { ToolNames, ToolDisplayNames } from './tool-names.js';
+import { makeRelative, shortenPath } from '../utils/paths.ts';
+import type { ToolInvocation, ToolLocation, ToolResult } from './tools.ts';
+import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.ts';
+import { ToolNames, ToolDisplayNames } from './tool-names.ts';
 
 import type { PartUnion } from '@google/genai';
 import {
   processSingleFileContent,
   getSpecificMimeType,
-} from '../utils/fileUtils.js';
+} from '../utils/fileUtils.ts';
 import type { Config } from '../config/config.js';
-import { FileOperation } from '../telemetry/metrics.js';
-import { getProgrammingLanguage } from '../telemetry/telemetry-utils.js';
-import { logFileOperation } from '../telemetry/loggers.js';
-import { FileOperationEvent } from '../telemetry/types.js';
+import { FileOperation } from '../telemetry/metrics.ts';
+import { getProgrammingLanguage } from '../telemetry/telemetry-utils.ts';
+import { logFileOperation } from '../telemetry/loggers.ts';
+import { FileOperationEvent } from '../telemetry/types.ts';
 
 /**
  * Parameters for the ReadFile tool

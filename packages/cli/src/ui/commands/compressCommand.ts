@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { HistoryItemCompression } from '../types.js';
-import { MessageType } from '../types.js';
-import type { SlashCommand } from './types.js';
-import { CommandKind } from './types.js';
-import { t } from '../../i18n/index.js';
+import type { HistoryItemCompression } from '../types.ts';
+import { MessageType } from '../types.ts';
+import type { SlashCommand } from './types.ts';
+import { CommandKind } from './types.ts';
+import { t } from '../../i18n/index.ts';
 
 export const compressCommand: SlashCommand = {
   name: 'compress',

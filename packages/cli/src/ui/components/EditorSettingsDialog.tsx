@@ -7,19 +7,19 @@
 import type React from 'react';
 import { useState } from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
+import { theme } from '../semantic-colors.ts';
 import {
   EDITOR_DISPLAY_NAMES,
   editorSettingsManager,
   type EditorDisplay,
-} from '../editors/editorSettingsManager.js';
-import { RadioButtonSelect } from './shared/RadioButtonSelect.js';
-import type { LoadedSettings } from '../../config/settings.js';
-import { SettingScope } from '../../config/settings.js';
+} from '../editors/editorSettingsManager.ts';
+import { RadioButtonSelect } from './shared/RadioButtonSelect.tsx';
+import type { LoadedSettings } from '../../config/settings.ts';
+import { SettingScope } from '../../config/settings.ts';
 import type { EditorType } from '@qwen-code/qwen-code-core';
 import { isEditorAvailable } from '@qwen-code/qwen-code-core';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { t } from '../../i18n/index.js';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { t } from '../../i18n/index.ts';
 
 interface EditorDialogProps {
   onSelect: (editorType: EditorType | undefined, scope: SettingScope) => void;

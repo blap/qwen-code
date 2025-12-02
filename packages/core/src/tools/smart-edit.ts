@@ -17,22 +17,22 @@ import {
   type ToolLocation,
   type ToolResult,
   type ToolResultDisplay,
-} from './tools.js';
-import { ToolNames } from './tool-names.js';
-import { ToolErrorType } from './tool-error.js';
-import { makeRelative, shortenPath } from '../utils/paths.js';
-import { isNodeError } from '../utils/errors.js';
+} from './tools.ts';
+import { ToolNames } from './tool-names.ts';
+import { ToolErrorType } from './tool-error.ts';
+import { makeRelative, shortenPath } from '../utils/paths.ts';
+import { isNodeError } from '../utils/errors.ts';
 import { type Config, ApprovalMode } from '../config/config.js';
-import { DEFAULT_DIFF_OPTIONS, getDiffStat } from './diffOptions.js';
-import { ReadFileTool } from './read-file.js';
+import { DEFAULT_DIFF_OPTIONS, getDiffStat } from './diffOptions.ts';
+import { ReadFileTool } from './read-file.ts';
 import {
   type ModifiableDeclarativeTool,
   type ModifyContext,
-} from './modifiable-tool.js';
-import { IdeClient } from '../ide/ide-client.js';
-import { FixLLMEditWithInstruction } from '../utils/llm-edit-fixer.js';
-import { applyReplacement } from './edit.js';
-import { safeLiteralReplace } from '../utils/textUtils.js';
+} from './modifiable-tool.ts';
+import { IdeClient } from '../ide/ide-client.ts';
+import { FixLLMEditWithInstruction } from '../utils/llm-edit-fixer.ts';
+import { applyReplacement } from './edit.ts';
+import { safeLiteralReplace } from '../utils/textUtils.ts';
 
 interface ReplacementContext {
   params: EditToolParams;

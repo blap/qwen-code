@@ -13,7 +13,7 @@ import {
   beforeEach,
   type Mock,
 } from 'vitest';
-import { getIdeProcessInfo } from './process-utils.js';
+import { getIdeProcessInfo } from './process-utils.ts';
 import os from 'node:os';
 
 const mockedExec = vi.hoisted(() => vi.fn());

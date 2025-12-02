@@ -5,7 +5,7 @@
  */
 
 import { vi, describe, expect, it, beforeEach, afterEach } from 'vitest';
-import { readStdin } from './readStdin.js';
+import { readStdin } from './readStdin.ts';
 
 // Mock process.stdin
 const mockStdin = {

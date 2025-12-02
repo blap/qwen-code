@@ -1,0 +1,57 @@
+/**
+ * @license
+ * Copyright 2025 Google LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+import type { FileFilteringOptions, Config, FileDiscoveryService } from '@qwen-code/qwen-code-core';
+import type { Settings } from './settings.js';
+import type { Extension } from './extension.js';
+import type { ExtensionEnablementManager } from './extensions/extensionEnablement.js';
+export interface CliArgs {
+    query: string | undefined;
+    model: string | undefined;
+    sandbox: boolean | string | undefined;
+    sandboxImage: string | undefined;
+    debug: boolean | undefined;
+    prompt: string | undefined;
+    promptInteractive: string | undefined;
+    allFiles: boolean | undefined;
+    showMemoryUsage: boolean | undefined;
+    yolo: boolean | undefined;
+    approvalMode: string | undefined;
+    telemetry: boolean | undefined;
+    checkpointing: boolean | undefined;
+    telemetryTarget: string | undefined;
+    telemetryOtlpEndpoint: string | undefined;
+    telemetryOtlpProtocol: string | undefined;
+    telemetryLogPrompts: boolean | undefined;
+    telemetryOutfile: string | undefined;
+    allowedMcpServerNames: string[] | undefined;
+    allowedTools: string[] | undefined;
+    experimentalAcp: boolean | undefined;
+    extensions: string[] | undefined;
+    listExtensions: boolean | undefined;
+    openaiLogging: boolean | undefined;
+    openaiApiKey: string | undefined;
+    openaiBaseUrl: string | undefined;
+    openaiLoggingDir: string | undefined;
+    proxy: string | undefined;
+    includeDirectories: string[] | undefined;
+    tavilyApiKey: string | undefined;
+    googleApiKey: string | undefined;
+    googleSearchEngineId: string | undefined;
+    webSearchDefault: string | undefined;
+    screenReader: boolean | undefined;
+    vlmSwitchMode: string | undefined;
+    useSmartEdit: boolean | undefined;
+    inputFormat?: string | undefined;
+    outputFormat: string | undefined;
+    includePartialMessages?: boolean;
+}
+export declare function parseArguments(settings: Settings): Promise<CliArgs>;
+export declare function loadHierarchicalGeminiMemory(currentWorkingDirectory: string, includeDirectoriesToReadGemini: readonly string[] | undefined, debugMode: boolean, fileService: FileDiscoveryService, settings: Settings, extensionContextFilePaths: string[] | undefined, folderTrust: boolean, memoryImportFormat?: 'flat' | 'tree', fileFilteringOptions?: FileFilteringOptions): Promise<{
+    memoryContent: string;
+    fileCount: number;
+}>;
+export declare function isDebugMode(argv: CliArgs): boolean;
+export declare function loadCliConfig(settings: Settings, extensions: Extension[], extensionEnablementManager: ExtensionEnablementManager, sessionId: string, argv: CliArgs, cwd?: string): Promise<Config>;

@@ -4,27 +4,27 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { renderWithProviders } from '../../test-utils/render.js';
+import { renderWithProviders } from '../../test-utils/render.tsx';
 import { waitFor, act } from '@testing-library/react';
-import type { InputPromptProps } from './InputPrompt.js';
-import { InputPrompt } from './InputPrompt.js';
-import type { TextBuffer } from './shared/text-buffer.js';
+import type { InputPromptProps } from './InputPrompt.tsx';
+import { InputPrompt } from './InputPrompt.tsx';
+import type { TextBuffer } from './shared/text-buffer.ts';
 import type { Config } from '@qwen-code/qwen-code-core';
 import { ApprovalMode } from '@qwen-code/qwen-code-core';
 import * as path from 'node:path';
-import type { CommandContext, SlashCommand } from '../commands/types.js';
-import { CommandKind } from '../commands/types.js';
+import type { CommandContext, SlashCommand } from '../commands/types.ts';
+import { CommandKind } from '../commands/types.ts';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import type { UseShellHistoryReturn } from '../hooks/useShellHistory.js';
-import { useShellHistory } from '../hooks/useShellHistory.js';
-import type { UseCommandCompletionReturn } from '../hooks/useCommandCompletion.js';
-import { useCommandCompletion } from '../hooks/useCommandCompletion.js';
-import type { UseInputHistoryReturn } from '../hooks/useInputHistory.js';
-import { useInputHistory } from '../hooks/useInputHistory.js';
-import type { UseReverseSearchCompletionReturn } from '../hooks/useReverseSearchCompletion.js';
-import { useReverseSearchCompletion } from '../hooks/useReverseSearchCompletion.js';
-import * as clipboardUtils from '../utils/clipboardUtils.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
+import type { UseShellHistoryReturn } from '../hooks/useShellHistory.ts';
+import { useShellHistory } from '../hooks/useShellHistory.ts';
+import type { UseCommandCompletionReturn } from '../hooks/useCommandCompletion.tsx';
+import { useCommandCompletion } from '../hooks/useCommandCompletion.tsx';
+import type { UseInputHistoryReturn } from '../hooks/useInputHistory.ts';
+import { useInputHistory } from '../hooks/useInputHistory.ts';
+import type { UseReverseSearchCompletionReturn } from '../hooks/useReverseSearchCompletion.tsx';
+import { useReverseSearchCompletion } from '../hooks/useReverseSearchCompletion.tsx';
+import * as clipboardUtils from '../utils/clipboardUtils.ts';
+import { createMockCommandContext } from '../../test-utils/mockCommandContext.ts';
 import stripAnsi from 'strip-ansi';
 import chalk from 'chalk';
 
@@ -1951,44 +1951,49 @@ describe('InputPrompt', () => {
       unmount();
     });
 
-    it.skip('expands and collapses long suggestion via Right/Left arrows', async () => {
-      props.shellModeActive = false;
-      const longValue = 'l'.repeat(200);
+    it.todo(
+      'expands and collapses long suggestion via Right/Left arrows',
+      async () => {
+        props.shellModeActive = false;
+        const longValue = 'l'.repeat(200);
 
-      vi.mocked(useReverseSearchCompletion).mockReturnValue({
-        ...mockReverseSearchCompletion,
-        suggestions: [{ label: longValue, value: longValue, matchedIndex: 0 }],
-        showSuggestions: true,
-        activeSuggestionIndex: 0,
-        visibleStartIndex: 0,
-        isLoadingSuggestions: false,
-      });
+        vi.mocked(useReverseSearchCompletion).mockReturnValue({
+          ...mockReverseSearchCompletion,
+          suggestions: [
+            { label: longValue, value: longValue, matchedIndex: 0 },
+          ],
+          showSuggestions: true,
+          activeSuggestionIndex: 0,
+          visibleStartIndex: 0,
+          isLoadingSuggestions: false,
+        });
 
-      const { stdin, stdout, unmount } = renderWithProviders(
-        <InputPrompt {...props} />,
-      );
-      await wait();
+        const { stdin, stdout, unmount } = renderWithProviders(
+          <InputPrompt {...props} />,
+        );
+        await wait();
 
-      stdin.write('\x12');
-      await wait();
+        stdin.write('\x12');
+        await wait();
 
-      expect(clean(stdout.lastFrame())).toContain('→');
+        expect(clean(stdout.lastFrame())).toContain('→');
 
-      stdin.write('\u001B[C');
-      await wait(200);
-      expect(clean(stdout.lastFrame())).toContain('←');
-      expect(stdout.lastFrame()).toMatchSnapshot(
-        'command-search-expanded-match',
-      );
+        stdin.write('\u001B[C');
+        await wait(200);
+        expect(clean(stdout.lastFrame())).toContain('←');
+        expect(stdout.lastFrame()).toMatchSnapshot(
+          'command-search-expanded-match',
+        );
 
-      stdin.write('\u001B[D');
-      await wait();
-      expect(clean(stdout.lastFrame())).toContain('→');
-      expect(stdout.lastFrame()).toMatchSnapshot(
-        'command-search-collapsed-match',
-      );
-      unmount();
-    });
+        stdin.write('\u001B[D');
+        await wait();
+        expect(clean(stdout.lastFrame())).toContain('→');
+        expect(stdout.lastFrame()).toMatchSnapshot(
+          'command-search-collapsed-match',
+        );
+        unmount();
+      },
+    );
 
     it('renders match window and expanded view (snapshots)', async () => {
       props.shellModeActive = false;

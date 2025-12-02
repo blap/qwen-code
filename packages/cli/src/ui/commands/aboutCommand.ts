@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { SlashCommand } from './types.js';
-import { CommandKind } from './types.js';
-import { MessageType, type HistoryItemAbout } from '../types.js';
-import { getExtendedSystemInfo } from '../../utils/systemInfo.js';
-import { t } from '../../i18n/index.js';
+import type { SlashCommand } from './types.ts';
+import { CommandKind } from './types.ts';
+import { MessageType, type HistoryItemAbout } from '../types.ts';
+import { getExtendedSystemInfo } from '../../utils/systemInfo.ts';
+import { t } from '../../i18n/index.ts';
 
 export const aboutCommand: SlashCommand = {
   name: 'about',

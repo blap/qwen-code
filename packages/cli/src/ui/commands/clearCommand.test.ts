@@ -6,9 +6,9 @@
 
 import type { Mock } from 'vitest';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { clearCommand } from './clearCommand.js';
-import { type CommandContext } from './types.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
+import { clearCommand } from './clearCommand.ts';
+import { type CommandContext } from './types.ts';
+import { createMockCommandContext } from '../../../test-utils/mockCommandContext.ts';
 
 // Mock the telemetry service
 vi.mock('@qwen-code/qwen-code-core', async () => {

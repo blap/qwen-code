@@ -9,7 +9,7 @@ import {
   FileExclusions,
   BINARY_EXTENSIONS,
   extractExtensionsFromPatterns,
-} from './ignorePatterns.js';
+} from './ignorePatterns.ts';
 import type { Config } from '../config/config.js';
 
 // Mock the memoryTool module

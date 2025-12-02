@@ -14,21 +14,21 @@ import {
   type Mock,
 } from 'vitest';
 import { render, cleanup } from 'ink-testing-library';
-import { AppContainer } from './AppContainer.js';
+import { AppContainer } from './AppContainer.tsx';
 import {
   type Config,
   makeFakeConfig,
   type GeminiClient,
   type SubagentManager,
 } from '@qwen-code/qwen-code-core';
-import type { LoadedSettings } from '../config/settings.js';
-import type { InitializationResult } from '../core/initializer.js';
-import { useQuotaAndFallback } from './hooks/useQuotaAndFallback.js';
-import { UIStateContext, type UIState } from './contexts/UIStateContext.js';
+import type { LoadedSettings } from '../config/settings.ts';
+import type { InitializationResult } from '../core/initializer.ts';
+import { useQuotaAndFallback } from './hooks/useQuotaAndFallback.ts';
+import { UIStateContext, type UIState } from './contexts/UIStateContext.tsx';
 import {
   UIActionsContext,
   type UIActions,
-} from './contexts/UIActionsContext.js';
+} from './contexts/UIActionsContext.tsx';
 import { useContext } from 'react';
 
 // Mock useStdout to capture terminal title writes
@@ -91,29 +91,29 @@ vi.mock('../utils/handleAutoUpdate.js');
 vi.mock('./utils/ConsolePatcher.js');
 vi.mock('../utils/cleanup.js');
 
-import { useHistory } from './hooks/useHistoryManager.js';
-import { useThemeCommand } from './hooks/useThemeCommand.js';
-import { useAuthCommand } from './auth/useAuth.js';
-import { useEditorSettings } from './hooks/useEditorSettings.js';
-import { useSettingsCommand } from './hooks/useSettingsCommand.js';
-import { useModelCommand } from './hooks/useModelCommand.js';
-import { useSlashCommandProcessor } from './hooks/slashCommandProcessor.js';
-import { useConsoleMessages } from './hooks/useConsoleMessages.js';
-import { useGeminiStream } from './hooks/useGeminiStream.js';
-import { useVim } from './hooks/vim.js';
-import { useFolderTrust } from './hooks/useFolderTrust.js';
-import { useIdeTrustListener } from './hooks/useIdeTrustListener.js';
-import { useMessageQueue } from './hooks/useMessageQueue.js';
-import { useAutoAcceptIndicator } from './hooks/useAutoAcceptIndicator.js';
-import { useWorkspaceMigration } from './hooks/useWorkspaceMigration.js';
-import { useGitBranchName } from './hooks/useGitBranchName.js';
-import { useVimMode } from './contexts/VimModeContext.js';
-import { useSessionStats } from './contexts/SessionContext.js';
-import { useTextBuffer } from './components/shared/text-buffer.js';
-import { useLogger } from './hooks/useLogger.js';
-import { useLoadingIndicator } from './hooks/useLoadingIndicator.js';
+import { useHistory } from './hooks/useHistoryManager.ts';
+import { useThemeCommand } from './hooks/useThemeCommand.ts';
+import { useAuthCommand } from './auth/useAuth.ts';
+import { useEditorSettings } from './hooks/useEditorSettings.ts';
+import { useSettingsCommand } from './hooks/useSettingsCommand.ts';
+import { useModelCommand } from './hooks/useModelCommand.ts';
+import { useSlashCommandProcessor } from './hooks/slashCommandProcessor.ts';
+import { useConsoleMessages } from './hooks/useConsoleMessages.ts';
+import { useGeminiStream } from './hooks/useGeminiStream.ts';
+import { useVim } from './hooks/vim.ts';
+import { useFolderTrust } from './hooks/useFolderTrust.ts';
+import { useIdeTrustListener } from './hooks/useIdeTrustListener.ts';
+import { useMessageQueue } from './hooks/useMessageQueue.ts';
+import { useAutoAcceptIndicator } from './hooks/useAutoAcceptIndicator.ts';
+import { useWorkspaceMigration } from './hooks/useWorkspaceMigration.ts';
+import { useGitBranchName } from './hooks/useGitBranchName.ts';
+import { useVimMode } from './contexts/VimModeContext.tsx';
+import { useSessionStats } from './contexts/SessionContext.tsx';
+import { useTextBuffer } from './components/shared/text-buffer.ts';
+import { useLogger } from './hooks/useLogger.ts';
+import { useLoadingIndicator } from './hooks/useLoadingIndicator.ts';
 import { measureElement } from 'ink';
-import { useTerminalSize } from './hooks/useTerminalSize.js';
+import { useTerminalSize } from './hooks/useTerminalSize.ts';
 import { ShellExecutionService } from '@qwen-code/qwen-code-core';
 
 describe('AppContainer State Management', () => {
@@ -668,7 +668,7 @@ describe('AppContainer State Management', () => {
 
       // Assert: Check that no title-related writes occurred
       const titleWrites = mockStdout.write.mock.calls.filter((call) =>
-        call[0].includes('\x1b]2;'),
+        call[0].includes('\u001b]2;'),
       );
       expect(titleWrites).toHaveLength(0);
       unmount();
@@ -700,7 +700,7 @@ describe('AppContainer State Management', () => {
 
       // Assert: Check that no title-related writes occurred
       const titleWrites = mockStdout.write.mock.calls.filter((call) =>
-        call[0].includes('\x1b]2;'),
+        call[0].includes('\u001b]2;'),
       );
       expect(titleWrites).toHaveLength(0);
       unmount();
@@ -743,11 +743,11 @@ describe('AppContainer State Management', () => {
 
       // Assert: Check that title was updated with thought subject
       const titleWrites = mockStdout.write.mock.calls.filter((call) =>
-        call[0].includes('\x1b]2;'),
+        call[0].includes('\u001b]2;'),
       );
       expect(titleWrites).toHaveLength(1);
       expect(titleWrites[0][0]).toBe(
-        `\x1b]2;${thoughtSubject.padEnd(80, ' ')}\x07`,
+        `\u001b]2;${thoughtSubject.padEnd(80, ' ')}\u0007`,
       );
       unmount();
     });
@@ -788,11 +788,11 @@ describe('AppContainer State Management', () => {
 
       // Assert: Check that title was updated with default Idle text
       const titleWrites = mockStdout.write.mock.calls.filter((call) =>
-        call[0].includes('\x1b]2;'),
+        call[0].includes('\u001b]2;'),
       );
       expect(titleWrites).toHaveLength(1);
       expect(titleWrites[0][0]).toBe(
-        `\x1b]2;${'Gemini - workspace'.padEnd(80, ' ')}\x07`,
+        `\u001b]2;${'Gemini - workspace'.padEnd(80, ' ')}\u0007`,
       );
       unmount();
     });
@@ -834,11 +834,11 @@ describe('AppContainer State Management', () => {
 
       // Assert: Check that title was updated with confirmation text
       const titleWrites = mockStdout.write.mock.calls.filter((call) =>
-        call[0].includes('\x1b]2;'),
+        call[0].includes('\u001b]2;'),
       );
       expect(titleWrites).toHaveLength(1);
       expect(titleWrites[0][0]).toBe(
-        `\x1b]2;${thoughtSubject.padEnd(80, ' ')}\x07`,
+        `\u001b]2;${thoughtSubject.padEnd(80, ' ')}\u0007`,
       );
       unmount();
     });
@@ -880,16 +880,16 @@ describe('AppContainer State Management', () => {
 
       // Assert: Check that title is padded to exactly 80 characters
       const titleWrites = mockStdout.write.mock.calls.filter((call) =>
-        call[0].includes('\x1b]2;'),
+        call[0].includes('\u001b]2;'),
       );
       expect(titleWrites).toHaveLength(1);
       const calledWith = titleWrites[0][0];
       const expectedTitle = shortTitle.padEnd(80, ' ');
 
       expect(calledWith).toContain(shortTitle);
-      expect(calledWith).toContain('\x1b]2;');
-      expect(calledWith).toContain('\x07');
-      expect(calledWith).toBe('\x1b]2;' + expectedTitle + '\x07');
+      expect(calledWith).toContain('\u001b]2;');
+      expect(calledWith).toContain('\u0007');
+      expect(calledWith).toBe('\u001b]2;' + expectedTitle + '\u0007');
       unmount();
     });
 
@@ -930,10 +930,10 @@ describe('AppContainer State Management', () => {
 
       // Assert: Check that the correct ANSI escape sequence is used
       const titleWrites = mockStdout.write.mock.calls.filter((call) =>
-        call[0].includes('\x1b]2;'),
+        call[0].includes('\u001b]2;'),
       );
       expect(titleWrites).toHaveLength(1);
-      const expectedEscapeSequence = `\x1b]2;${title.padEnd(80, ' ')}\x07`;
+      const expectedEscapeSequence = `\u001b]2;${title.padEnd(80, ' ')}\u0007`;
       expect(titleWrites[0][0]).toBe(expectedEscapeSequence);
       unmount();
     });
@@ -977,11 +977,11 @@ describe('AppContainer State Management', () => {
 
       // Assert: Check that title was updated with CLI_TITLE value
       const titleWrites = mockStdout.write.mock.calls.filter((call) =>
-        call[0].includes('\x1b]2;'),
+        call[0].includes('\u001b]2;'),
       );
       expect(titleWrites).toHaveLength(1);
       expect(titleWrites[0][0]).toBe(
-        `\x1b]2;${'Custom Gemini Title'.padEnd(80, ' ')}\x07`,
+        `\u001b]2;${'Custom Gemini Title'.padEnd(80, ' ')}\u0007`,
       );
       unmount();
     });

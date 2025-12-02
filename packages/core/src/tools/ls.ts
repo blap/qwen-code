@@ -6,13 +6,13 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import type { ToolInvocation, ToolResult } from './tools.js';
-import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.js';
-import { makeRelative, shortenPath } from '../utils/paths.js';
+import type { ToolInvocation, ToolResult } from './tools.ts';
+import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.ts';
+import { makeRelative, shortenPath } from '../utils/paths.ts';
 import type { Config } from '../config/config.js';
-import { DEFAULT_FILE_FILTERING_OPTIONS } from '../config/constants.js';
-import { ToolErrorType } from './tool-error.js';
-import { ToolDisplayNames, ToolNames } from './tool-names.js';
+import { DEFAULT_FILE_FILTERING_OPTIONS } from '../config/constants.ts';
+import { ToolErrorType } from './tool-error.ts';
+import { ToolDisplayNames, ToolNames } from './tool-names.ts';
 
 /**
  * Parameters for the LS tool

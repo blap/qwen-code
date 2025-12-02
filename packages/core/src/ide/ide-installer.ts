@@ -9,8 +9,8 @@ import * as process from 'node:process';
 import * as path from 'node:path';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
-import { IDE_DEFINITIONS, type IdeInfo } from './detect-ide.js';
-import { QWEN_CODE_COMPANION_EXTENSION_NAME } from './constants.js';
+import { IDE_DEFINITIONS, type IdeInfo } from './detect-ide.ts';
+import { QWEN_CODE_COMPANION_EXTENSION_NAME } from './constants.ts';
 
 function getVsCodeCommand(platform: NodeJS.Platform = process.platform) {
   return platform === 'win32' ? 'code.cmd' : 'code';

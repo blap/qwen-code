@@ -4,42 +4,151 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { Credentials } from 'google-auth-library';
-import type { Mock } from 'vitest';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import type { Mock } from 'vitest';
 import {
   clearCachedCredentialFile,
-  clearOauthClientCache,
   getOauthClient,
   resetOauthClientForTesting,
-} from './oauth2.js';
-import { UserAccountManager } from '../utils/userAccountManager.js';
+} from './oauth2.ts';
+import { UserAccountManager } from '../utils/userAccountManager.ts';
 import { OAuth2Client, Compute } from 'google-auth-library';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import http from 'node:http';
+import * as http from 'node:http';
 import open from 'open';
-import crypto from 'node:crypto';
+import * as crypto from 'node:crypto';
 import * as os from 'node:os';
-import { AuthType } from '../core/contentGenerator.js';
-import type { Config } from '../config/config.js';
-import readline from 'node:readline';
-import { FORCE_ENCRYPTED_FILE_ENV_VAR } from '../mcp/token-storage/index.js';
-import { QWEN_DIR } from '../utils/paths.js';
+import { AuthType } from '../core/contentGenerator.ts';
+import type { Config } from '../config/config.ts';
+import * as readline from 'node:readline';
+import { FORCE_ENCRYPTED_FILE_ENV_VAR } from '../mcp/token-storage/index.ts';
+import { QWEN_DIR } from '../utils/paths.ts';
 
-vi.mock('os', async (importOriginal) => {
-  const os = await importOriginal<typeof import('os')>();
-  return {
-    ...os,
-    homedir: vi.fn(),
-  };
-});
+// Simple mock implementations
+class MockOAuth2Client {
+  constructor(public options?: unknown) {}
+  generateAuthUrl = vi.fn();
+  getToken = vi.fn();
+  setCredentials = vi.fn();
+  getAccessToken = vi.fn();
+  on = vi.fn();
+  credentials: unknown = null;
+  request = vi.fn();
+  revokeCredentials = vi.fn();
+  refreshAccessToken = vi.fn();
+  getFederatedSignonCerts = vi.fn();
+  getIapPublicKeys = vi.fn();
+  verifyIdToken = vi.fn();
+  verifySignedJwtWithCerts = vi.fn();
+  verifySignedJwtWithCertsAsync = vi.fn();
+  createAuthUrl = vi.fn();
+  generateCodeVerifier = vi.fn();
+  generateCodeVerifierAsync = vi.fn();
+  getTokenInfo = vi.fn();
+  hasScopes = vi.fn();
+  authorize = vi.fn();
+  obtainAccessToken = vi.fn();
+  fetchIdToken = vi.fn();
+}
 
-vi.mock('google-auth-library');
-vi.mock('http');
-vi.mock('open');
-vi.mock('crypto');
-vi.mock('node:readline');
+class MockComputeClient {
+  constructor(public options?: unknown) {}
+  getAccessToken = vi.fn();
+  credentials: unknown = null;
+  request = vi.fn();
+  revokeCredentials = vi.fn();
+  refreshAccessToken = vi.fn();
+  getFederatedSignonCerts = vi.fn();
+  getIapPublicKeys = vi.fn();
+  verifyIdToken = vi.fn();
+  verifySignedJwtWithCerts = vi.fn();
+  verifySignedJwtWithCertsAsync = vi.fn();
+  createAuthUrl = vi.fn();
+  generateCodeVerifier = vi.fn();
+  generateCodeVerifierAsync = vi.fn();
+  getTokenInfo = vi.fn();
+  hasScopes = vi.fn();
+  on = vi.fn();
+  authorize = vi.fn();
+  obtainAccessToken = vi.fn();
+  fetchIdToken = vi.fn();
+}
+
+// Mock external dependencies properly
+vi.mock('google-auth-library', () => ({
+  OAuth2Client: MockOAuth2Client,
+  Compute: MockComputeClient,
+}));
+
+vi.mock('http', () => ({
+  createServer: vi.fn(
+    (
+      options?: http.ServerOptions | http.RequestListener,
+      requestListener?: http.RequestListener,
+    ) => {
+      // Handle both signatures: createServer() and createServer(options)
+      let actualListener = requestListener;
+      if (typeof options === 'function') {
+        actualListener = options;
+        options = undefined;
+      }
+      // This will be replaced with actual mock implementation in tests
+      if (actualListener) {
+        /* Use the listener */
+      }
+      return createServerMock({
+        listen: vi.fn().mockReturnThis(),
+        close: vi.fn().mockReturnThis(),
+        address: vi.fn(),
+        setTimeout: vi.fn().mockReturnThis(),
+        addListener: vi.fn().mockReturnThis(),
+        emit: vi.fn().mockReturnValue(true),
+        on: vi.fn().mockReturnThis(),
+        once: vi.fn().mockReturnThis(),
+        prependListener: vi.fn().mockReturnThis(),
+        prependOnceListener: vi.fn().mockReturnThis(),
+        removeListener: vi.fn().mockReturnThis(),
+        off: vi.fn().mockReturnThis(),
+        removeAllListeners: vi.fn().mockReturnThis(),
+        setMaxListeners: vi.fn().mockReturnThis(),
+        getMaxListeners: vi.fn().mockReturnValue(10),
+        listeners: vi.fn().mockReturnValue([]),
+        rawListeners: vi.fn().mockReturnValue([]),
+        listenerCount: vi.fn().mockReturnValue(0),
+        eventNames: vi.fn().mockReturnValue([]),
+        maxHeadersCount: undefined as unknown as number,
+        maxRequestsPerSocket: undefined as unknown as number,
+        timeout: 120000,
+        headersTimeout: 60000,
+        requestTimeout: 300000,
+        keepAliveTimeout: 5000,
+        maxConnections: undefined as unknown as number,
+        closeAllConnections: vi.fn().mockReturnThis(),
+        closeIdleConnections: vi.fn().mockReturnThis(),
+        getConnections: vi.fn(),
+        ref: vi.fn().mockReturnThis(),
+        unref: vi.fn().mockReturnThis(),
+        connections: 0,
+        listening: false,
+        [Symbol.asyncDispose]: vi.fn(),
+      } as unknown as http.Server);
+    },
+  ),
+}));
+
+vi.mock('open', () => ({
+  default: vi.fn(),
+}));
+
+vi.mock('crypto', () => ({
+  randomBytes: vi.fn(() => Buffer.from('test-state')),
+}));
+
+vi.mock('node:readline', () => ({
+  createInterface: vi.fn(),
+}));
+
 vi.mock('../utils/browser.js', () => ({
   shouldAttemptBrowserLaunch: () => true,
 }));
@@ -52,14 +161,264 @@ vi.mock('./oauth-credential-storage.js', () => ({
   },
 }));
 
+// Helper function to create a proper Response mock
+function createResponseMock(response: {
+  ok: boolean;
+  json?: () => Promise<unknown>;
+  status?: number;
+  statusText?: string;
+  headers?: Headers;
+}) {
+  return {
+    ok: response.ok,
+    status: response.status ?? (response.ok ? 200 : 500),
+    statusText: response.statusText ?? (response.ok ? 'OK' : 'Error'),
+    headers: response.headers || new Headers(),
+    json: response.json || vi.fn().mockResolvedValue({}),
+    text: vi.fn().mockResolvedValue(''),
+    blob: vi.fn(),
+    arrayBuffer: vi.fn(),
+    formData: vi.fn(),
+    body: null,
+    bodyUsed: false,
+    redirected: false,
+    type: 'basic' as Response['type'],
+    url: '',
+    clone: vi.fn(),
+    bytes: vi.fn().mockResolvedValue(new Uint8Array()),
+    trailer: Promise.resolve(new Headers()),
+  } as unknown as Response;
+}
+
+// Helper function to create a proper Server mock
+function createServerMock(serverImplementation: Partial<http.Server>) {
+  const mockServer: http.Server = {
+    // EventEmitter methods
+    addListener: serverImplementation.addListener || vi.fn().mockReturnThis(),
+    emit: serverImplementation.emit || vi.fn().mockReturnValue(true),
+    on: serverImplementation.on || vi.fn().mockReturnThis(),
+    once: serverImplementation.once || vi.fn().mockReturnThis(),
+    prependListener:
+      serverImplementation.prependListener || vi.fn().mockReturnThis(),
+    prependOnceListener:
+      serverImplementation.prependOnceListener || vi.fn().mockReturnThis(),
+    removeListener:
+      serverImplementation.removeListener || vi.fn().mockReturnThis(),
+    off: serverImplementation.off || vi.fn().mockReturnThis(),
+    removeAllListeners:
+      serverImplementation.removeAllListeners || vi.fn().mockReturnThis(),
+    setMaxListeners:
+      serverImplementation.setMaxListeners || vi.fn().mockReturnThis(),
+    getMaxListeners:
+      serverImplementation.getMaxListeners || vi.fn().mockReturnValue(10),
+    listeners: serverImplementation.listeners || vi.fn().mockReturnValue([]),
+    rawListeners:
+      serverImplementation.rawListeners || vi.fn().mockReturnValue([]),
+    listenerCount:
+      serverImplementation.listenerCount || vi.fn().mockReturnValue(0),
+    eventNames: serverImplementation.eventNames || vi.fn().mockReturnValue([]),
+
+    // Server methods
+    listen: serverImplementation.listen || vi.fn().mockReturnThis(),
+    close: serverImplementation.close || vi.fn().mockReturnThis(),
+    address: serverImplementation.address || vi.fn(),
+    setTimeout: serverImplementation.setTimeout || vi.fn().mockReturnThis(),
+    maxHeadersCount: serverImplementation.maxHeadersCount ?? 2000,
+    maxRequestsPerSocket:
+      serverImplementation.maxRequestsPerSocket ?? undefined,
+    timeout: serverImplementation.timeout ?? 120000,
+    headersTimeout: serverImplementation.headersTimeout ?? 60000,
+    requestTimeout: serverImplementation.requestTimeout ?? 300000,
+    keepAliveTimeout: serverImplementation.keepAliveTimeout ?? 5000,
+    maxConnections: serverImplementation.maxConnections ?? undefined,
+    closeAllConnections:
+      serverImplementation.closeAllConnections || vi.fn().mockReturnThis(),
+    closeIdleConnections:
+      serverImplementation.closeIdleConnections || vi.fn().mockReturnThis(),
+    getConnections: serverImplementation.getConnections || vi.fn(),
+    ref: serverImplementation.ref || vi.fn().mockReturnThis(),
+    unref: serverImplementation.unref || vi.fn().mockReturnThis(),
+    connections: serverImplementation.connections ?? 0,
+    listening: serverImplementation.listening ?? false,
+    [Symbol.asyncDispose]: serverImplementation[Symbol.asyncDispose] || vi.fn(),
+  } as http.Server;
+
+  return mockServer;
+}
+
+// Helper function to create a proper readline.Interface mock
+function createReadlineInterfaceMock(
+  implementation: Partial<readline.Interface> = {},
+) {
+  const mockInterface: Partial<readline.Interface> = {
+    // EventEmitter methods
+    addListener: implementation.addListener || vi.fn().mockReturnThis(),
+    emit: implementation.emit || vi.fn().mockReturnValue(true),
+    on: implementation.on || vi.fn().mockReturnThis(),
+    once: implementation.once || vi.fn().mockReturnThis(),
+    prependListener: implementation.prependListener || vi.fn().mockReturnThis(),
+    prependOnceListener:
+      implementation.prependOnceListener || vi.fn().mockReturnThis(),
+    removeListener: implementation.removeListener || vi.fn().mockReturnThis(),
+    off: implementation.off || vi.fn().mockReturnThis(),
+    removeAllListeners:
+      implementation.removeAllListeners || vi.fn().mockReturnThis(),
+    setMaxListeners: implementation.setMaxListeners || vi.fn().mockReturnThis(),
+    getMaxListeners:
+      implementation.getMaxListeners || vi.fn().mockReturnValue(10),
+    listeners: implementation.listeners || vi.fn().mockReturnValue([]),
+    rawListeners: implementation.rawListeners || vi.fn().mockReturnValue([]),
+    listenerCount: implementation.listenerCount || vi.fn().mockReturnValue(0),
+    eventNames: implementation.eventNames || vi.fn().mockReturnValue([]),
+
+    // Interface methods and properties
+    question:
+      implementation.question ||
+      ((
+        query: string,
+        callbackOrOptions:
+          | ((answer: string) => void)
+          | { signal?: AbortSignal },
+        callback?: (answer: string) => void,
+      ) => {
+        if (typeof callbackOrOptions === 'function') {
+          // Signature: question(query: string, callback: (answer: string) => void): void
+          callbackOrOptions('');
+          return undefined;
+        } else if (callback && typeof callback === 'function') {
+          // Signature: question(query: string, options: Abortable, callback: (answer: string) => void): void
+          callback('');
+          return undefined;
+        }
+        return undefined;
+      }),
+    close: implementation.close || vi.fn(),
+    pause: implementation.pause || vi.fn().mockReturnThis(),
+    resume: implementation.resume || vi.fn().mockReturnThis(),
+    write: implementation.write || vi.fn().mockReturnThis(),
+
+    // Interface properties
+    terminal: implementation.terminal ?? false,
+    line: implementation.line ?? '',
+    cursor: implementation.cursor ?? 0,
+
+    // Additional Interface methods required by the type
+    setPrompt: implementation.setPrompt || vi.fn(),
+    getPrompt: implementation.getPrompt || vi.fn().mockReturnValue('> '),
+    prompt: implementation.prompt || vi.fn(),
+    getCursorPos:
+      implementation.getCursorPos ||
+      vi.fn().mockReturnValue({ rows: 0, cols: 0 }),
+
+    // Symbol methods
+    [Symbol.asyncIterator]: implementation[Symbol.asyncIterator] || vi.fn(),
+  };
+
+  // Add additional properties that are not in the base interface
+  const extendedMockInterface = mockInterface as Partial<
+    readline.Interface & {
+      getLine: () => string;
+      getHistory: () => string[];
+      setHistory: (history: string[]) => readline.Interface;
+      clearLine: (dir: -1 | 0 | 1) => boolean;
+      clearScreenDown: () => boolean;
+      addHistory: (history: string) => string | undefined;
+      moveCursor: (dx: number, dy: number) => readline.Interface;
+    }
+  >;
+
+  extendedMockInterface.getLine =
+    'getLine' in implementation
+      ? (implementation.getLine as () => string)
+      : vi.fn().mockReturnValue('');
+  extendedMockInterface.getHistory =
+    'getHistory' in implementation
+      ? (implementation.getHistory as () => string[])
+      : vi.fn().mockReturnValue([]);
+  extendedMockInterface.setHistory =
+    'setHistory' in implementation
+      ? (implementation.setHistory as (history: string[]) => readline.Interface)
+      : vi.fn().mockReturnThis();
+  extendedMockInterface.clearLine =
+    'clearLine' in implementation
+      ? (implementation.clearLine as (dir: -1 | 0 | 1) => boolean)
+      : vi.fn().mockReturnThis();
+  extendedMockInterface.clearScreenDown =
+    'clearScreenDown' in implementation
+      ? (implementation.clearScreenDown as () => boolean)
+      : vi.fn().mockReturnThis();
+  extendedMockInterface.addHistory =
+    'addHistory' in implementation
+      ? (implementation.addHistory as (history: string) => string | undefined)
+      : vi.fn();
+  extendedMockInterface.moveCursor =
+    'moveCursor' in implementation
+      ? (implementation.moveCursor as (
+          dx: number,
+          dy: number,
+        ) => readline.Interface)
+      : vi.fn().mockReturnThis();
+
+  return mockInterface as readline.Interface;
+}
+
+// Helper function to create a proper ChildProcess mock
+function createChildProcessMock(
+  implementation: import('child_process').ChildProcess,
+) {
+  return {
+    // Core ChildProcess properties
+    kill: implementation.kill || vi.fn(),
+    send: implementation.send || vi.fn().mockReturnValue(true),
+    disconnect: implementation.disconnect || vi.fn(),
+    unref: implementation.unref || vi.fn(),
+    ref: implementation.ref || vi.fn(),
+    stdin: implementation.stdin || null,
+    stdout: implementation.stdout || null,
+    stderr: implementation.stderr || null,
+    pid: implementation.pid || 1234,
+    connected: implementation.connected || false,
+    killed: implementation.killed || false,
+    signalCode: implementation.signalCode || null,
+    exitCode: implementation.exitCode || null,
+    spawnfile: implementation.spawnfile || '',
+    spawnargs: implementation.spawnargs || [],
+    stdio: implementation.stdio || [null, null, null, null, null],
+    channel: implementation.channel || undefined,
+
+    // EventEmitter methods
+    addListener: implementation.addListener || vi.fn().mockReturnThis(),
+    emit: implementation.emit || vi.fn().mockReturnValue(true),
+    on: implementation.on || vi.fn().mockReturnThis(),
+    once: implementation.once || vi.fn().mockReturnThis(),
+    prependListener: implementation.prependListener || vi.fn().mockReturnThis(),
+    prependOnceListener:
+      implementation.prependOnceListener || vi.fn().mockReturnThis(),
+    removeListener: implementation.removeListener || vi.fn().mockReturnThis(),
+    off: implementation.off || vi.fn().mockReturnThis(),
+    removeAllListeners:
+      implementation.removeAllListeners || vi.fn().mockReturnThis(),
+    setMaxListeners: implementation.setMaxListeners || vi.fn().mockReturnThis(),
+    getMaxListeners:
+      implementation.getMaxListeners || vi.fn().mockReturnValue(10),
+    listeners: implementation.listeners || vi.fn().mockReturnValue([]),
+    rawListeners: implementation.rawListeners || vi.fn().mockReturnValue([]),
+    listenerCount: implementation.listenerCount || vi.fn().mockReturnValue(0),
+    eventNames: implementation.eventNames || vi.fn().mockReturnValue([]),
+
+    // Symbol methods
+    [Symbol.dispose]: implementation[Symbol.dispose] || vi.fn(),
+  } as unknown as import('child_process').ChildProcess;
+}
+
+// Mock fetch globally
+global.fetch = vi.fn();
+
 const mockConfig = {
   getNoBrowser: () => false,
   getProxy: () => 'http://test.proxy.com:8080',
   isBrowserLaunchSuppressed: () => false,
 } as unknown as Config;
-
-// Mock fetch globally
-global.fetch = vi.fn();
 
 describe('oauth2', () => {
   describe('with encrypted flag false', () => {
@@ -70,8 +429,9 @@ describe('oauth2', () => {
       tempHomeDir = fs.mkdtempSync(
         path.join(os.tmpdir(), 'qwen-code-test-home-'),
       );
-      (os.homedir as Mock).mockReturnValue(tempHomeDir);
+      vi.spyOn(os, 'homedir').mockReturnValue(tempHomeDir);
     });
+
     afterEach(() => {
       fs.rmSync(tempHomeDir, { recursive: true, force: true });
       vi.clearAllMocks();
@@ -94,33 +454,72 @@ describe('oauth2', () => {
       const mockGetAccessToken = vi
         .fn()
         .mockResolvedValue({ token: 'mock-access-token' });
+      const mockOn = vi.fn();
+
       const mockOAuth2Client = {
         generateAuthUrl: mockGenerateAuthUrl,
         getToken: mockGetToken,
         setCredentials: mockSetCredentials,
         getAccessToken: mockGetAccessToken,
+        on: mockOn,
         credentials: mockTokens,
-        on: vi.fn(),
-      } as unknown as OAuth2Client;
-      (OAuth2Client as unknown as Mock).mockImplementation(
-        () => mockOAuth2Client,
+      };
+
+      vi.mocked(OAuth2Client).mockImplementation(() => mockOAuth2Client);
+
+      vi.mocked(crypto.randomBytes).mockImplementation(() =>
+        Buffer.from(mockState, 'utf8'),
+      );
+      vi.mocked(open).mockImplementation(
+        async () =>
+          createChildProcessMock({
+            kill: vi.fn(),
+            send: vi.fn(),
+            disconnect: vi.fn(),
+            unref: vi.fn(),
+            ref: vi.fn(),
+            stdin: null,
+            stdout: null,
+            stderr: null,
+            pid: 1234,
+            connected: true,
+            killed: false,
+            signalCode: null,
+            exitCode: null,
+            spawnfile: '',
+            spawnargs: [],
+            stdio: [null, null, null, null, null],
+            addListener: vi.fn(),
+            emit: vi.fn(),
+            on: vi.fn(),
+            once: vi.fn(),
+            prependListener: vi.fn(),
+            prependOnceListener: vi.fn(),
+            removeListener: vi.fn(),
+            off: vi.fn(),
+            removeAllListeners: vi.fn(),
+            setMaxListeners: vi.fn(),
+            getMaxListeners: vi.fn(),
+            listeners: vi.fn(),
+            rawListeners: vi.fn(),
+            listenerCount: vi.fn(),
+            eventNames: vi.fn(),
+            channel: undefined,
+            [Symbol.dispose]: vi.fn(),
+          }) as unknown as import('child_process').ChildProcess,
       );
 
-      vi.spyOn(crypto, 'randomBytes').mockReturnValue(mockState as never);
-      (open as Mock).mockImplementation(async () => ({ on: vi.fn() }) as never);
-
       // Mock the UserInfo API response
-      (global.fetch as Mock).mockResolvedValue({
-        ok: true,
-        json: vi
-          .fn()
-          .mockResolvedValue({ email: 'test-google-account@gmail.com' }),
-      } as unknown as Response);
+      vi.mocked(global.fetch).mockResolvedValue(
+        createResponseMock({
+          ok: true,
+          json: vi
+            .fn()
+            .mockResolvedValue({ email: 'test-google-account@gmail.com' }),
+        }),
+      );
 
-      let requestCallback!: http.RequestListener<
-        typeof http.IncomingMessage,
-        typeof http.ServerResponse
-      >;
+      let requestCallback: http.RequestListener = () => {};
 
       let serverListeningCallback: (value: unknown) => void;
       const serverListeningPromise = new Promise(
@@ -128,29 +527,114 @@ describe('oauth2', () => {
       );
 
       let capturedPort = 0;
-      const mockHttpServer = {
-        listen: vi.fn((port: number, _host: string, callback?: () => void) => {
-          capturedPort = port;
-          if (callback) {
-            callback();
+      const mockHttpServerImplementation = {
+        listen: vi.fn().mockImplementation(function (
+          this: http.Server,
+          portOrCallback?: number | (() => void),
+          hostnameOrCallback?: string | (() => void),
+          backlogOrCallback?: number | (() => void),
+          callback?: () => void,
+        ) {
+          // Handle different signatures for listen function
+          let actualCallback: (() => void) | undefined;
+          let actualPort: number | undefined;
+          let actualHostname: string | undefined;
+          let actualBacklog: number | undefined;
+
+          if (typeof portOrCallback === 'function') {
+            // Signature: listen(callback)
+            actualCallback = portOrCallback;
+          } else if (typeof hostnameOrCallback === 'function') {
+            // Signature: listen(port, callback)
+            actualPort = portOrCallback;
+            actualCallback = hostnameOrCallback;
+          } else if (
+            typeof hostnameOrCallback === 'number' &&
+            typeof backlogOrCallback === 'function'
+          ) {
+            // Signature: listen(port, backlog, callback) - check this before the general backlogOrCallback function check
+            actualPort = portOrCallback;
+            actualBacklog = hostnameOrCallback;
+            actualCallback = backlogOrCallback;
+          } else if (typeof backlogOrCallback === 'function') {
+            // Signature: listen(port, hostname, callback)
+            actualPort = portOrCallback;
+            actualHostname = hostnameOrCallback;
+            actualCallback = backlogOrCallback;
+          } else if (typeof callback === 'function') {
+            // Signature: listen(port, hostname, backlog, callback)
+            actualPort = portOrCallback;
+            actualHostname = hostnameOrCallback;
+            actualBacklog = backlogOrCallback;
+            actualCallback = callback;
           }
+
+          capturedPort = actualPort || 0;
+          if (actualCallback) actualCallback();
           serverListeningCallback(undefined);
-        }),
-        close: vi.fn((callback?: () => void) => {
-          if (callback) {
-            callback();
+          // Use the variables to avoid unused warnings
+          if (actualHostname !== undefined || actualBacklog !== undefined) {
+            // This is just to use the variables and avoid warnings
           }
+          return this;
         }),
-        on: vi.fn(),
-        address: () => ({ port: capturedPort }),
+        close: vi.fn().mockImplementation(function (
+          this: http.Server,
+          callback?: (err?: Error) => void,
+        ) {
+          if (callback) callback();
+          return this;
+        }),
+        address: () => ({
+          port: capturedPort,
+          address: '127.0.0.1',
+          family: 'IPv4',
+        }),
+        setTimeout: vi.fn().mockReturnThis(),
+        addListener: vi.fn().mockReturnThis(),
+        emit: vi.fn().mockReturnValue(true),
+        on: vi.fn().mockReturnThis(),
+        once: vi.fn().mockReturnThis(),
+        prependListener: vi.fn().mockReturnThis(),
+        prependOnceListener: vi.fn().mockReturnThis(),
+        removeListener: vi.fn().mockReturnThis(),
+        off: vi.fn().mockReturnThis(),
+        removeAllListeners: vi.fn().mockReturnThis(),
+        setMaxListeners: vi.fn().mockReturnThis(),
+        getMaxListeners: vi.fn().mockReturnValue(10),
+        listeners: vi.fn().mockReturnValue([]),
+        rawListeners: vi.fn().mockReturnValue([]),
+        listenerCount: vi.fn().mockReturnValue(0),
+        eventNames: vi.fn().mockReturnValue([]),
+        maxHeadersCount: undefined as unknown as number,
+        maxRequestsPerSocket: undefined as unknown as number,
+        timeout: 120000,
+        headersTimeout: 60000,
+        requestTimeout: 300000,
+        keepAliveTimeout: 5000,
+        maxConnections: undefined as unknown as number,
+        closeAllConnections: vi.fn().mockReturnThis(),
+        closeIdleConnections: vi.fn().mockReturnThis(),
+        getConnections: vi.fn(),
+        ref: vi.fn().mockReturnThis(),
+        unref: vi.fn().mockReturnThis(),
+        connections: 0,
+        listening: false,
+        [Symbol.asyncDispose]: vi.fn(),
       };
-      (http.createServer as Mock).mockImplementation((cb) => {
-        requestCallback = cb as http.RequestListener<
-          typeof http.IncomingMessage,
-          typeof http.ServerResponse
-        >;
-        return mockHttpServer as unknown as http.Server;
-      });
+      vi.mocked(http.createServer).mockImplementation(((
+        options?: http.ServerOptions | http.RequestListener,
+        cb?: http.RequestListener,
+      ) => {
+        // Handle both signatures: createServer() and createServer(options)
+        let actualListener = cb;
+        if (typeof options === 'function') {
+          actualListener = options;
+          options = undefined;
+        }
+        if (actualListener) requestCallback = actualListener;
+        return createServerMock(mockHttpServerImplementation) as http.Server;
+      }) as unknown as typeof http.createServer);
 
       const clientPromise = getOauthClient(
         AuthType.LOGIN_WITH_GOOGLE,
@@ -162,10 +646,113 @@ describe('oauth2', () => {
 
       const mockReq = {
         url: `/oauth2callback?code=${mockCode}&state=${mockState}`,
-      } as http.IncomingMessage;
+        headers: {},
+        httpVersion: '1.1',
+        method: 'GET',
+        readable: true,
+        socket: {} as import('net').Socket,
+        destroy: vi.fn(),
+        on: vi.fn().mockReturnThis(),
+        setEncoding: vi.fn(),
+        setTimeout: vi.fn(),
+        unpipe: vi.fn(),
+        addListener: vi.fn().mockReturnThis(),
+        emit: vi.fn().mockReturnValue(true),
+        once: vi.fn().mockReturnThis(),
+        prependListener: vi.fn().mockReturnThis(),
+        prependOnceListener: vi.fn().mockReturnThis(),
+        removeListener: vi.fn().mockReturnThis(),
+        off: vi.fn().mockReturnThis(),
+        removeAllListeners: vi.fn().mockReturnThis(),
+        setMaxListeners: vi.fn().mockReturnThis(),
+        getMaxListeners: vi.fn().mockReturnValue(10),
+        listeners: vi.fn().mockReturnValue([]),
+        rawListeners: vi.fn().mockReturnValue([]),
+        listenerCount: vi.fn().mockReturnValue(0),
+        eventNames: vi.fn().mockReturnValue([]),
+        aborted: false,
+        complete: true,
+        connection: {} as import('net').Socket,
+        bytesRead: 0,
+        rawHeaders: [],
+        rawTrailers: [],
+        trailers: {},
+        readableDidRead: false,
+        readableEncoding: null,
+        readableEnded: false,
+        readableFlowing: null,
+        readableHighWaterMark: 0,
+        readableLength: 0,
+        readableObjectMode: false,
+        destroyed: false,
+        pipelineClose: false,
+        pipelineAborted: false,
+        httpVersionMajor: 1,
+        httpVersionMinor: 1,
+      } as unknown as http.IncomingMessage;
       const mockRes = {
-        writeHead: vi.fn(),
-        end: vi.fn(),
+        writeHead: vi.fn().mockReturnThis(),
+        end: vi.fn().mockReturnThis(),
+        headersSent: false,
+        writable: true,
+        destroy: vi.fn().mockReturnThis(),
+        on: vi.fn().mockReturnThis(),
+        addListener: vi.fn().mockReturnThis(),
+        emit: vi.fn().mockReturnValue(true),
+        once: vi.fn().mockReturnThis(),
+        prependListener: vi.fn().mockReturnThis(),
+        prependOnceListener: vi.fn().mockReturnThis(),
+        removeListener: vi.fn().mockReturnThis(),
+        off: vi.fn().mockReturnThis(),
+        removeAllListeners: vi.fn().mockReturnThis(),
+        setMaxListeners: vi.fn().mockReturnThis(),
+        getMaxListeners: vi.fn().mockReturnValue(10),
+        listeners: vi.fn().mockReturnValue([]),
+        rawListeners: vi.fn().mockReturnValue([]),
+        listenerCount: vi.fn().mockReturnValue(0),
+        eventNames: vi.fn().mockReturnValue([]),
+        setHeader: vi.fn().mockReturnThis(),
+        getHeader: vi.fn(),
+        getHeaders: vi.fn().mockReturnValue({}),
+        getHeaderNames: vi.fn().mockReturnValue([]),
+        hasHeader: vi.fn().mockReturnValue(false),
+        removeHeader: vi.fn(),
+        addTrailers: vi.fn().mockReturnThis(),
+        flushHeaders: vi.fn(),
+        setTimeout: vi.fn().mockReturnThis(),
+        socket: {} as import('net').Socket,
+        assignSocket: vi.fn(),
+        detachSocket: vi.fn(),
+        write: vi.fn().mockReturnValue(true),
+        write100: vi.fn(),
+        writeContinue: vi.fn(),
+        writeProcessing: vi.fn(),
+        appendHeader: vi.fn().mockReturnThis(),
+        writableObjectMode: false,
+        writableEnded: false,
+        writableFinished: false,
+        writableHighWaterMark: 0,
+        writableLength: 0,
+        writableNeedDrain: false,
+        writableCorked: 0,
+        writableDestroyed: false,
+        destroyed: false,
+        cork: vi.fn(),
+        uncork: vi.fn(),
+        setDefaultEncoding: vi.fn().mockReturnThis(),
+        strictContentLength: false,
+        req: {} as unknown as http.IncomingMessage,
+        chunkedEncoding: false,
+        shouldKeepAlive: true,
+        useChunkedEncodingByDefault: true,
+        sendDate: true,
+        finished: false,
+        headers: {},
+        connection: {} as import('net').Socket,
+        _header: null,
+        _headers: null,
+        _headerNames: null,
+        _removedHeader: null,
       } as unknown as http.ServerResponse;
 
       await requestCallback(mockReq, mockRes);
@@ -231,16 +818,55 @@ describe('oauth2', () => {
         setCredentials: mockSetCredentials,
         generateCodeVerifierAsync: mockGenerateCodeVerifierAsync,
         on: vi.fn(),
-      } as unknown as OAuth2Client;
-      (OAuth2Client as unknown as Mock).mockImplementation(
-        () => mockOAuth2Client,
-      );
-
-      const mockReadline = {
-        question: vi.fn((_query, callback) => callback(mockCode)),
-        close: vi.fn(),
       };
-      (readline.createInterface as Mock).mockReturnValue(mockReadline);
+      vi.mocked(OAuth2Client).mockImplementation(() => mockOAuth2Client);
+
+      const mockReadlineImplementation = {
+        question: vi.fn(
+          (
+            query: string,
+            callbackOrOptions:
+              | ((answer: string) => void)
+              | { signal?: AbortSignal },
+            callback?: (answer: string) => void,
+          ) => {
+            if (typeof callbackOrOptions === 'function') {
+              // Signature: question(query: string, callback: (answer: string) => void): void
+              callbackOrOptions(mockCode);
+              return undefined;
+            } else if (callback && typeof callback === 'function') {
+              // Signature: question(query: string, options: Abortable, callback: (answer: string) => void): void
+              callback(mockCode);
+              return undefined;
+            }
+            return undefined;
+          },
+        ),
+        close: vi.fn(),
+        on: vi.fn().mockReturnThis(),
+        addListener: vi.fn().mockReturnThis(),
+        emit: vi.fn().mockReturnValue(true),
+        once: vi.fn().mockReturnThis(),
+        prependListener: vi.fn().mockReturnThis(),
+        prependOnceListener: vi.fn().mockReturnThis(),
+        removeListener: vi.fn().mockReturnThis(),
+        off: vi.fn().mockReturnThis(),
+        removeAllListeners: vi.fn().mockReturnThis(),
+        setMaxListeners: vi.fn().mockReturnThis(),
+        getMaxListeners: vi.fn().mockReturnValue(10),
+        listeners: vi.fn().mockReturnValue([]),
+        rawListeners: vi.fn().mockReturnValue([]),
+        listenerCount: vi.fn().mockReturnValue(0),
+        eventNames: vi.fn().mockReturnValue([]),
+        terminal: true,
+        line: '',
+        cursor: 0,
+      };
+      vi.mocked(readline.createInterface).mockReturnValue(
+        createReadlineInterfaceMock(
+          mockReadlineImplementation,
+        ) as readline.Interface,
+      );
 
       const consoleLogSpy = vi
         .spyOn(console, 'log')
@@ -259,7 +885,7 @@ describe('oauth2', () => {
       expect(consoleLogSpy).toHaveBeenCalledWith(
         expect.stringContaining(mockAuthUrl),
       );
-      expect(mockReadline.question).toHaveBeenCalledWith(
+      expect(mockReadlineImplementation.question).toHaveBeenCalledWith(
         'Enter the authorization code: ',
         expect.any(Function),
       );
@@ -274,19 +900,35 @@ describe('oauth2', () => {
     });
 
     describe('in Cloud Shell', () => {
-      const mockGetAccessToken = vi.fn();
-      let mockComputeClient: Compute;
+      let mockGetAccessToken: Mock;
+      let mockComputeClient: InstanceType<typeof MockComputeClient>;
 
       beforeEach(() => {
+        mockGetAccessToken = vi.fn();
         mockGetAccessToken.mockResolvedValue({ token: 'test-access-token' });
         mockComputeClient = {
           credentials: { refresh_token: 'test-refresh-token' },
           getAccessToken: mockGetAccessToken,
-        } as unknown as Compute;
+          request: vi.fn(),
+          revokeCredentials: vi.fn(),
+          refreshAccessToken: vi.fn(),
+          getFederatedSignonCerts: vi.fn(),
+          getIapPublicKeys: vi.fn(),
+          verifyIdToken: vi.fn(),
+          verifySignedJwtWithCerts: vi.fn(),
+          verifySignedJwtWithCertsAsync: vi.fn(),
+          createAuthUrl: vi.fn(),
+          generateCodeVerifier: vi.fn(),
+          generateCodeVerifierAsync: vi.fn(),
+          getTokenInfo: vi.fn(),
+          hasScopes: vi.fn(),
+          on: vi.fn(),
+          authorize: vi.fn(),
+          obtainAccessToken: vi.fn(),
+          fetchIdToken: vi.fn(),
+        };
 
-        (Compute as unknown as Mock).mockImplementation(
-          () => mockComputeClient,
-        );
+        vi.mocked(Compute).mockImplementation(() => mockComputeClient);
       });
 
       it('should attempt to load cached credentials first', async () => {
@@ -300,12 +942,14 @@ describe('oauth2', () => {
           getAccessToken: vi.fn().mockResolvedValue({ token: 'test-token' }),
           getTokenInfo: vi.fn().mockResolvedValue({}),
           on: vi.fn(),
+          credentials: null,
+          generateAuthUrl: vi.fn(),
+          getToken: vi.fn(),
+          generateCodeVerifierAsync: vi.fn(),
         };
 
-        // To mock the new OAuth2Client() inside the function
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockClient as unknown as OAuth2Client,
-        );
+        // Mock the new OAuth2Client() inside the function
+        vi.mocked(OAuth2Client).mockImplementation(() => mockClient);
 
         await getOauthClient(AuthType.LOGIN_WITH_GOOGLE, mockConfig);
 
@@ -379,9 +1023,7 @@ describe('oauth2', () => {
           getTokenInfo: vi.fn().mockResolvedValue({}),
           on: vi.fn(),
         };
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockClient as unknown as OAuth2Client,
-        );
+        vi.mocked(OAuth2Client).mockImplementation(() => mockClient);
 
         await getOauthClient(AuthType.LOGIN_WITH_GOOGLE, mockConfig);
 
@@ -403,9 +1045,7 @@ describe('oauth2', () => {
           getTokenInfo: vi.fn().mockResolvedValue({}),
           on: vi.fn(),
         };
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockClient as unknown as OAuth2Client,
-        );
+        vi.mocked(OAuth2Client).mockImplementation(() => mockClient);
 
         await getOauthClient(AuthType.LOGIN_WITH_GOOGLE, mockConfig);
 
@@ -427,18 +1067,23 @@ describe('oauth2', () => {
           setCredentials: mockSetCredentials,
           getAccessToken: mockGetAccessToken,
           on: vi.fn(),
-        } as unknown as OAuth2Client;
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockOAuth2Client,
-        );
+          credentials: null,
+          generateAuthUrl: vi.fn(),
+          getToken: vi.fn(),
+          generateCodeVerifierAsync: vi.fn(),
+          getTokenInfo: vi.fn(),
+        };
+        vi.mocked(OAuth2Client).mockImplementation(() => mockOAuth2Client);
 
         // Mock the UserInfo API response for fetchAndCacheUserInfo
-        (global.fetch as Mock).mockResolvedValue({
-          ok: true,
-          json: vi
-            .fn()
-            .mockResolvedValue({ email: 'test-gcp-account@gmail.com' }),
-        } as unknown as Response);
+        vi.mocked(global.fetch).mockResolvedValue(
+          createResponseMock({
+            ok: true,
+            json: vi
+              .fn()
+              .mockResolvedValue({ email: 'test-gcp-account@gmail.com' }),
+          }),
+        );
 
         const client = await getOauthClient(
           AuthType.LOGIN_WITH_GOOGLE,
@@ -487,10 +1132,12 @@ describe('oauth2', () => {
           getAccessToken: mockGetAccessToken,
           getTokenInfo: mockGetTokenInfo,
           on: vi.fn(),
-        } as unknown as OAuth2Client;
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockOAuth2Client,
-        );
+          credentials: null,
+          generateAuthUrl: vi.fn(),
+          getToken: vi.fn(),
+          generateCodeVerifierAsync: vi.fn(),
+        };
+        vi.mocked(OAuth2Client).mockImplementation(() => mockOAuth2Client);
 
         // Make it fall through to cached credentials path
         const cachedCreds = { refresh_token: 'cached-token' };
@@ -518,10 +1165,12 @@ describe('oauth2', () => {
           getAccessToken: mockGetAccessToken,
           getTokenInfo: mockGetTokenInfo,
           on: vi.fn(),
-        } as unknown as OAuth2Client;
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockOAuth2Client,
-        );
+          credentials: null,
+          generateAuthUrl: vi.fn(),
+          getToken: vi.fn(),
+          generateCodeVerifierAsync: vi.fn(),
+        };
+        vi.mocked(OAuth2Client).mockImplementation(() => mockOAuth2Client);
 
         // Make it fall through to cached credentials path
         const cachedCreds = { refresh_token: 'cached-token' };
@@ -540,15 +1189,19 @@ describe('oauth2', () => {
     describe('error handling', () => {
       it('should handle browser launch failure with FatalAuthenticationError', async () => {
         const mockError = new Error('Browser launch failed');
-        (open as Mock).mockRejectedValue(mockError);
+        vi.mocked(open).mockRejectedValue(mockError);
 
         const mockOAuth2Client = {
           generateAuthUrl: vi.fn().mockReturnValue('https://example.com/auth'),
           on: vi.fn(),
-        } as unknown as OAuth2Client;
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockOAuth2Client,
-        );
+          credentials: null,
+          getToken: vi.fn(),
+          setCredentials: vi.fn(),
+          getAccessToken: vi.fn(),
+          generateCodeVerifierAsync: vi.fn(),
+          getTokenInfo: vi.fn(),
+        };
+        vi.mocked(OAuth2Client).mockImplementation(() => mockOAuth2Client);
 
         await expect(
           getOauthClient(AuthType.LOGIN_WITH_GOOGLE, mockConfig),
@@ -560,29 +1213,77 @@ describe('oauth2', () => {
         const mockOAuth2Client = {
           generateAuthUrl: vi.fn().mockReturnValue(mockAuthUrl),
           on: vi.fn(),
-        } as unknown as OAuth2Client;
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockOAuth2Client,
+          credentials: null,
+          getToken: vi.fn(),
+          setCredentials: vi.fn(),
+          getAccessToken: vi.fn(),
+          generateCodeVerifierAsync: vi.fn(),
+          getTokenInfo: vi.fn(),
+        };
+        vi.mocked(OAuth2Client).mockImplementation(() => mockOAuth2Client);
+
+        vi.mocked(open).mockImplementation(
+          async () =>
+            ({
+              kill: vi.fn(),
+              send: vi.fn(),
+              disconnect: vi.fn(),
+              unref: vi.fn(),
+              ref: vi.fn(),
+              stdin: null,
+              stdout: null,
+              stderr: null,
+              pid: 1234,
+              connected: true,
+              killed: false,
+              signalCode: null,
+              exitCode: null,
+              spawnfile: '',
+              spawnargs: [],
+            }) as unknown as import('child_process').ChildProcess,
         );
 
-        (open as Mock).mockImplementation(
-          async () => ({ on: vi.fn() }) as never,
-        );
-
-        const mockHttpServer = {
+        const mockHttpServerImplementation: Partial<http.Server> = {
           listen: vi.fn(),
           close: vi.fn(),
-          on: vi.fn(),
-          address: () => ({ port: 3000 }),
+          address: () => ({ port: 3000, address: '127.0.0.1', family: 'IPv4' }),
+          setTimeout: vi.fn().mockReturnThis(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          on: vi.fn().mockReturnThis(),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
         };
-        (http.createServer as Mock).mockImplementation(
-          () => mockHttpServer as unknown as http.Server,
-        );
+        vi.mocked(http.createServer).mockImplementation(((
+          options?: http.ServerOptions | http.RequestListener,
+          _cb?: http.RequestListener,
+        ) => {
+          // Handle both signatures: createServer() and createServer(options)
+          let actualListener = _cb;
+          if (typeof options === 'function') {
+            actualListener = options;
+            options = undefined;
+          }
+          if (actualListener) {
+            /* Use the listener */
+          }
+          return createServerMock(mockHttpServerImplementation);
+        }) as unknown as typeof http.createServer);
 
         // Mock setTimeout to trigger timeout immediately
         const originalSetTimeout = global.setTimeout;
         global.setTimeout = vi.fn(
-          (callback) => (callback(), {} as unknown as NodeJS.Timeout),
+          (callback) => (callback(), {} as NodeJS.Timeout),
         ) as unknown as typeof setTimeout;
 
         await expect(
@@ -599,13 +1300,28 @@ describe('oauth2', () => {
         const mockOAuth2Client = {
           generateAuthUrl: vi.fn().mockReturnValue(mockAuthUrl),
           on: vi.fn(),
-        } as unknown as OAuth2Client;
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockOAuth2Client,
-        );
+        };
+        vi.mocked(OAuth2Client).mockImplementation(() => mockOAuth2Client);
 
-        (open as Mock).mockImplementation(
-          async () => ({ on: vi.fn() }) as never,
+        vi.mocked(open).mockImplementation(
+          async () =>
+            ({
+              kill: vi.fn(),
+              send: vi.fn(),
+              disconnect: vi.fn(),
+              unref: vi.fn(),
+              ref: vi.fn(),
+              stdin: null,
+              stdout: null,
+              stderr: null,
+              pid: 1234,
+              connected: true,
+              killed: false,
+              signalCode: null,
+              exitCode: null,
+              spawnfile: '',
+              spawnargs: [],
+            }) as unknown as import('child_process').ChildProcess,
         );
 
         let requestCallback!: http.RequestListener;
@@ -614,21 +1330,78 @@ describe('oauth2', () => {
           (resolve) => (serverListeningCallback = resolve),
         );
 
-        const mockHttpServer = {
-          listen: vi.fn(
-            (_port: number, _host: string, callback?: () => void) => {
-              if (callback) callback();
-              serverListeningCallback(undefined);
-            },
-          ),
+        const mockHttpServerImplementation: Partial<http.Server> = {
+          listen: vi.fn().mockImplementation(function (
+            this: http.Server,
+            port?: number,
+            hostname?: string,
+            backlogOrCallback?: number | (() => void),
+            callback?: () => void,
+          ) {
+            // Handle different signatures for listen function
+            let actualCallback: (() => void) | undefined;
+            let actualPort: number | undefined;
+            let actualHostname: string | undefined;
+
+            if (typeof port === 'function') {
+              // Signature: listen(callback)
+              actualCallback = port;
+            } else if (typeof hostname === 'function') {
+              // Signature: listen(port, callback)
+              actualPort = port;
+              actualCallback = hostname;
+            } else if (typeof backlogOrCallback === 'function') {
+              // Signature: listen(port, hostname, callback)
+              actualPort = port;
+              actualHostname = hostname;
+              actualCallback = backlogOrCallback;
+            } else if (typeof callback === 'function') {
+              // Signature: listen(port, hostname, backlog, callback)
+              actualPort = port;
+              actualHostname = hostname;
+              actualCallback = callback;
+            }
+
+            if (actualCallback) actualCallback();
+            serverListeningCallback(undefined);
+            // Use the variables to avoid unused warnings
+            if (actualPort !== undefined || actualHostname !== undefined) {
+              // This is just to use the variables and avoid warnings
+            }
+            return this;
+          }),
           close: vi.fn(),
-          on: vi.fn(),
-          address: () => ({ port: 3000 }),
+          address: () => ({ port: 3000, address: '127.0.0.1', family: 'IPv4' }),
+          setTimeout: vi.fn().mockReturnThis(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          on: vi.fn().mockReturnThis(),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
         };
-        (http.createServer as Mock).mockImplementation((cb) => {
-          requestCallback = cb;
-          return mockHttpServer as unknown as http.Server;
-        });
+        vi.mocked(http.createServer).mockImplementation(((
+          options?: http.ServerOptions | http.RequestListener,
+          cb?: http.RequestListener,
+        ) => {
+          // Handle both signatures: createServer() and createServer(options)
+          let actualListener = cb;
+          if (typeof options === 'function') {
+            actualListener = options;
+            options = undefined;
+          }
+          if (actualListener) requestCallback = actualListener;
+          return createServerMock(mockHttpServerImplementation) as http.Server;
+        }) as unknown as typeof http.createServer);
 
         const clientPromise = getOauthClient(
           AuthType.LOGIN_WITH_GOOGLE,
@@ -639,10 +1412,113 @@ describe('oauth2', () => {
         // Test OAuth error with description
         const mockReq = {
           url: '/oauth2callback?error=access_denied&error_description=User+denied+access',
-        } as http.IncomingMessage;
+          headers: {},
+          httpVersion: '1.1',
+          method: 'GET',
+          readable: true,
+          socket: {} as import('net').Socket,
+          destroy: vi.fn(),
+          on: vi.fn().mockReturnThis(),
+          setEncoding: vi.fn(),
+          setTimeout: vi.fn(),
+          unpipe: vi.fn(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
+          aborted: false,
+          complete: true,
+          connection: {} as import('net').Socket,
+          bytesRead: 0,
+          rawHeaders: [],
+          rawTrailers: [],
+          trailers: {},
+          readableDidRead: false,
+          readableEncoding: null,
+          readableEnded: false,
+          readableFlowing: null,
+          readableHighWaterMark: 0,
+          readableLength: 0,
+          readableObjectMode: false,
+          destroyed: false,
+          pipelineClose: false,
+          pipelineAborted: false,
+          httpVersionMajor: 1,
+          httpVersionMinor: 1,
+        } as unknown as http.IncomingMessage;
         const mockRes = {
-          writeHead: vi.fn(),
-          end: vi.fn(),
+          writeHead: vi.fn().mockReturnThis(),
+          end: vi.fn().mockReturnThis(),
+          headersSent: false,
+          writable: true,
+          destroy: vi.fn().mockReturnThis(),
+          on: vi.fn().mockReturnThis(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
+          setHeader: vi.fn().mockReturnThis(),
+          getHeader: vi.fn(),
+          getHeaders: vi.fn().mockReturnValue({}),
+          getHeaderNames: vi.fn().mockReturnValue([]),
+          hasHeader: vi.fn().mockReturnValue(false),
+          removeHeader: vi.fn(),
+          addTrailers: vi.fn().mockReturnThis(),
+          flushHeaders: vi.fn(),
+          setTimeout: vi.fn().mockReturnThis(),
+          socket: {} as import('net').Socket,
+          assignSocket: vi.fn(),
+          detachSocket: vi.fn(),
+          write: vi.fn().mockReturnValue(true),
+          write100: vi.fn(),
+          writeContinue: vi.fn(),
+          writeProcessing: vi.fn(),
+          appendHeader: vi.fn().mockReturnThis(),
+          writableObjectMode: false,
+          writableEnded: false,
+          writableFinished: false,
+          writableHighWaterMark: 0,
+          writableLength: 0,
+          writableNeedDrain: false,
+          writableCorked: 0,
+          writableDestroyed: false,
+          destroyed: false,
+          cork: vi.fn(),
+          uncork: vi.fn(),
+          setDefaultEncoding: vi.fn().mockReturnThis(),
+          strictContentLength: false,
+          req: {} as unknown as http.IncomingMessage,
+          chunkedEncoding: false,
+          shouldKeepAlive: true,
+          useChunkedEncodingByDefault: true,
+          sendDate: true,
+          finished: false,
+          headers: {},
+          connection: {} as import('net').Socket,
+          _header: null,
+          _headers: null,
+          _headerNames: null,
+          _removedHeader: null,
         } as unknown as http.ServerResponse;
 
         await expect(async () => {
@@ -658,13 +1534,28 @@ describe('oauth2', () => {
         const mockOAuth2Client = {
           generateAuthUrl: vi.fn().mockReturnValue(mockAuthUrl),
           on: vi.fn(),
-        } as unknown as OAuth2Client;
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockOAuth2Client,
-        );
+        };
+        vi.mocked(OAuth2Client).mockImplementation(() => mockOAuth2Client);
 
-        (open as Mock).mockImplementation(
-          async () => ({ on: vi.fn() }) as never,
+        vi.mocked(open).mockImplementation(
+          async () =>
+            ({
+              kill: vi.fn(),
+              send: vi.fn(),
+              disconnect: vi.fn(),
+              unref: vi.fn(),
+              ref: vi.fn(),
+              stdin: null,
+              stdout: null,
+              stderr: null,
+              pid: 1234,
+              connected: true,
+              killed: false,
+              signalCode: null,
+              exitCode: null,
+              spawnfile: '',
+              spawnargs: [],
+            }) as unknown as import('child_process').ChildProcess,
         );
 
         let requestCallback!: http.RequestListener;
@@ -673,21 +1564,78 @@ describe('oauth2', () => {
           (resolve) => (serverListeningCallback = resolve),
         );
 
-        const mockHttpServer = {
-          listen: vi.fn(
-            (_port: number, _host: string, callback?: () => void) => {
-              if (callback) callback();
-              serverListeningCallback(undefined);
-            },
-          ),
+        const mockHttpServerImplementation: Partial<http.Server> = {
+          listen: vi.fn().mockImplementation(function (
+            this: http.Server,
+            port?: number,
+            hostname?: string,
+            backlogOrCallback?: number | (() => void),
+            callback?: () => void,
+          ) {
+            // Handle different signatures for listen function
+            let actualCallback: (() => void) | undefined;
+            let actualPort: number | undefined;
+            let actualHostname: string | undefined;
+
+            if (typeof port === 'function') {
+              // Signature: listen(callback)
+              actualCallback = port;
+            } else if (typeof hostname === 'function') {
+              // Signature: listen(port, callback)
+              actualPort = port;
+              actualCallback = hostname;
+            } else if (typeof backlogOrCallback === 'function') {
+              // Signature: listen(port, hostname, callback)
+              actualPort = port;
+              actualHostname = hostname;
+              actualCallback = backlogOrCallback;
+            } else if (typeof callback === 'function') {
+              // Signature: listen(port, hostname, backlog, callback)
+              actualPort = port;
+              actualHostname = hostname;
+              actualCallback = callback;
+            }
+
+            if (actualCallback) actualCallback();
+            serverListeningCallback(undefined);
+            // Use the variables to avoid unused warnings
+            if (actualPort !== undefined || actualHostname !== undefined) {
+              // This is just to use the variables and avoid warnings
+            }
+            return this;
+          }),
           close: vi.fn(),
-          on: vi.fn(),
-          address: () => ({ port: 3000 }),
+          address: () => ({ port: 3000, address: '127.0.0.1', family: 'IPv4' }),
+          setTimeout: vi.fn().mockReturnThis(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          on: vi.fn().mockReturnThis(),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
         };
-        (http.createServer as Mock).mockImplementation((cb) => {
-          requestCallback = cb;
-          return mockHttpServer as unknown as http.Server;
-        });
+        vi.mocked(http.createServer).mockImplementation(((
+          options?: http.ServerOptions | http.RequestListener,
+          cb?: http.RequestListener,
+        ) => {
+          // Handle both signatures: createServer() and createServer(options)
+          let actualListener = cb;
+          if (typeof options === 'function') {
+            actualListener = options;
+            options = undefined;
+          }
+          if (actualListener) requestCallback = actualListener;
+          return createServerMock(mockHttpServerImplementation) as http.Server;
+        }) as unknown as typeof http.createServer);
 
         const clientPromise = getOauthClient(
           AuthType.LOGIN_WITH_GOOGLE,
@@ -698,10 +1646,113 @@ describe('oauth2', () => {
         // Test OAuth error without description
         const mockReq = {
           url: '/oauth2callback?error=server_error',
-        } as http.IncomingMessage;
+          headers: {},
+          httpVersion: '1.1',
+          method: 'GET',
+          readable: true,
+          socket: {} as import('net').Socket,
+          destroy: vi.fn(),
+          on: vi.fn().mockReturnThis(),
+          setEncoding: vi.fn(),
+          setTimeout: vi.fn(),
+          unpipe: vi.fn(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
+          aborted: false,
+          complete: true,
+          connection: {} as import('net').Socket,
+          bytesRead: 0,
+          rawHeaders: [],
+          rawTrailers: [],
+          trailers: {},
+          readableDidRead: false,
+          readableEncoding: null,
+          readableEnded: false,
+          readableFlowing: null,
+          readableHighWaterMark: 0,
+          readableLength: 0,
+          readableObjectMode: false,
+          destroyed: false,
+          pipelineClose: false,
+          pipelineAborted: false,
+          httpVersionMajor: 1,
+          httpVersionMinor: 1,
+        } as unknown as http.IncomingMessage;
         const mockRes = {
-          writeHead: vi.fn(),
-          end: vi.fn(),
+          writeHead: vi.fn().mockReturnThis(),
+          end: vi.fn().mockReturnThis(),
+          headersSent: false,
+          writable: true,
+          destroy: vi.fn().mockReturnThis(),
+          on: vi.fn().mockReturnThis(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
+          setHeader: vi.fn().mockReturnThis(),
+          getHeader: vi.fn(),
+          getHeaders: vi.fn().mockReturnValue({}),
+          getHeaderNames: vi.fn().mockReturnValue([]),
+          hasHeader: vi.fn().mockReturnValue(false),
+          removeHeader: vi.fn(),
+          addTrailers: vi.fn().mockReturnThis(),
+          flushHeaders: vi.fn(),
+          setTimeout: vi.fn().mockReturnThis(),
+          socket: {} as import('net').Socket,
+          assignSocket: vi.fn(),
+          detachSocket: vi.fn(),
+          write: vi.fn().mockReturnValue(true),
+          write100: vi.fn(),
+          writeContinue: vi.fn(),
+          writeProcessing: vi.fn(),
+          appendHeader: vi.fn().mockReturnThis(),
+          writableObjectMode: false,
+          writableEnded: false,
+          writableFinished: false,
+          writableHighWaterMark: 0,
+          writableLength: 0,
+          writableNeedDrain: false,
+          writableCorked: 0,
+          writableDestroyed: false,
+          destroyed: false,
+          cork: vi.fn(),
+          uncork: vi.fn(),
+          setDefaultEncoding: vi.fn().mockReturnThis(),
+          strictContentLength: false,
+          req: {} as unknown as http.IncomingMessage,
+          chunkedEncoding: false,
+          shouldKeepAlive: true,
+          useChunkedEncodingByDefault: true,
+          sendDate: true,
+          finished: false,
+          headers: {},
+          connection: {} as import('net').Socket,
+          _header: null,
+          _headers: null,
+          _headerNames: null,
+          _removedHeader: null,
         } as unknown as http.ServerResponse;
 
         await expect(async () => {
@@ -723,14 +1774,31 @@ describe('oauth2', () => {
             .fn()
             .mockRejectedValue(new Error('Token exchange failed')),
           on: vi.fn(),
-        } as unknown as OAuth2Client;
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockOAuth2Client,
-        );
+        };
+        vi.mocked(OAuth2Client).mockImplementation(() => mockOAuth2Client);
 
-        vi.spyOn(crypto, 'randomBytes').mockReturnValue(mockState as never);
-        (open as Mock).mockImplementation(
-          async () => ({ on: vi.fn() }) as never,
+        vi.mocked(crypto.randomBytes).mockImplementation(() =>
+          Buffer.from(mockState, 'utf8'),
+        );
+        vi.mocked(open).mockImplementation(
+          async () =>
+            ({
+              kill: vi.fn(),
+              send: vi.fn(),
+              disconnect: vi.fn(),
+              unref: vi.fn(),
+              ref: vi.fn(),
+              stdin: null,
+              stdout: null,
+              stderr: null,
+              pid: 1234,
+              connected: true,
+              killed: false,
+              signalCode: null,
+              exitCode: null,
+              spawnfile: '',
+              spawnargs: [],
+            }) as unknown as import('child_process').ChildProcess,
         );
 
         let requestCallback!: http.RequestListener;
@@ -739,21 +1807,78 @@ describe('oauth2', () => {
           (resolve) => (serverListeningCallback = resolve),
         );
 
-        const mockHttpServer = {
-          listen: vi.fn(
-            (_port: number, _host: string, callback?: () => void) => {
-              if (callback) callback();
-              serverListeningCallback(undefined);
-            },
-          ),
+        const mockHttpServerImplementation: Partial<http.Server> = {
+          listen: vi.fn().mockImplementation(function (
+            this: http.Server,
+            port?: number,
+            hostname?: string,
+            backlogOrCallback?: number | (() => void),
+            callback?: () => void,
+          ) {
+            // Handle different signatures for listen function
+            let actualCallback: (() => void) | undefined;
+            let actualPort: number | undefined;
+            let actualHostname: string | undefined;
+
+            if (typeof port === 'function') {
+              // Signature: listen(callback)
+              actualCallback = port;
+            } else if (typeof hostname === 'function') {
+              // Signature: listen(port, callback)
+              actualPort = port;
+              actualCallback = hostname;
+            } else if (typeof backlogOrCallback === 'function') {
+              // Signature: listen(port, hostname, callback)
+              actualPort = port;
+              actualHostname = hostname;
+              actualCallback = backlogOrCallback;
+            } else if (typeof callback === 'function') {
+              // Signature: listen(port, hostname, backlog, callback)
+              actualPort = port;
+              actualHostname = hostname;
+              actualCallback = callback;
+            }
+
+            if (actualCallback) actualCallback();
+            serverListeningCallback(undefined);
+            // Use the variables to avoid unused warnings
+            if (actualPort !== undefined || actualHostname !== undefined) {
+              // This is just to use the variables and avoid warnings
+            }
+            return this;
+          }),
           close: vi.fn(),
-          on: vi.fn(),
-          address: () => ({ port: 3000 }),
+          address: () => ({ port: 3000, address: '127.0.0.1', family: 'IPv4' }),
+          setTimeout: vi.fn().mockReturnThis(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          on: vi.fn().mockReturnThis(),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
         };
-        (http.createServer as Mock).mockImplementation((cb) => {
-          requestCallback = cb;
-          return mockHttpServer as unknown as http.Server;
-        });
+        vi.mocked(http.createServer).mockImplementation(((
+          options?: http.ServerOptions | http.RequestListener,
+          cb?: http.RequestListener,
+        ) => {
+          // Handle both signatures: createServer() and createServer(options)
+          let actualListener = cb;
+          if (typeof options === 'function') {
+            actualListener = options;
+            options = undefined;
+          }
+          if (actualListener) requestCallback = actualListener;
+          return createServerMock(mockHttpServerImplementation) as http.Server;
+        }) as unknown as typeof http.createServer);
 
         const clientPromise = getOauthClient(
           AuthType.LOGIN_WITH_GOOGLE,
@@ -763,10 +1888,113 @@ describe('oauth2', () => {
 
         const mockReq = {
           url: `/oauth2callback?code=${mockCode}&state=${mockState}`,
-        } as http.IncomingMessage;
+          headers: {},
+          httpVersion: '1.1',
+          method: 'GET',
+          readable: true,
+          socket: {} as import('net').Socket,
+          destroy: vi.fn(),
+          on: vi.fn().mockReturnThis(),
+          setEncoding: vi.fn(),
+          setTimeout: vi.fn(),
+          unpipe: vi.fn(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
+          aborted: false,
+          complete: true,
+          connection: {} as import('net').Socket,
+          bytesRead: 0,
+          rawHeaders: [],
+          rawTrailers: [],
+          trailers: {},
+          readableDidRead: false,
+          readableEncoding: null,
+          readableEnded: false,
+          readableFlowing: null,
+          readableHighWaterMark: 0,
+          readableLength: 0,
+          readableObjectMode: false,
+          destroyed: false,
+          pipelineClose: false,
+          pipelineAborted: false,
+          httpVersionMajor: 1,
+          httpVersionMinor: 1,
+        } as unknown as http.IncomingMessage;
         const mockRes = {
-          writeHead: vi.fn(),
-          end: vi.fn(),
+          writeHead: vi.fn().mockReturnThis(),
+          end: vi.fn().mockReturnThis(),
+          headersSent: false,
+          writable: true,
+          destroy: vi.fn().mockReturnThis(),
+          on: vi.fn().mockReturnThis(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
+          setHeader: vi.fn().mockReturnThis(),
+          getHeader: vi.fn(),
+          getHeaders: vi.fn().mockReturnValue({}),
+          getHeaderNames: vi.fn().mockReturnValue([]),
+          hasHeader: vi.fn().mockReturnValue(false),
+          removeHeader: vi.fn(),
+          addTrailers: vi.fn().mockReturnThis(),
+          flushHeaders: vi.fn(),
+          setTimeout: vi.fn().mockReturnThis(),
+          socket: {} as import('net').Socket,
+          assignSocket: vi.fn(),
+          detachSocket: vi.fn(),
+          write: vi.fn().mockReturnValue(true),
+          write100: vi.fn(),
+          writeContinue: vi.fn(),
+          writeProcessing: vi.fn(),
+          appendHeader: vi.fn().mockReturnThis(),
+          writableObjectMode: false,
+          writableEnded: false,
+          writableFinished: false,
+          writableHighWaterMark: 0,
+          writableLength: 0,
+          writableNeedDrain: false,
+          writableCorked: 0,
+          writableDestroyed: false,
+          destroyed: false,
+          cork: vi.fn(),
+          uncork: vi.fn(),
+          setDefaultEncoding: vi.fn().mockReturnThis(),
+          strictContentLength: false,
+          req: {} as unknown as http.IncomingMessage,
+          chunkedEncoding: false,
+          shouldKeepAlive: true,
+          useChunkedEncodingByDefault: true,
+          sendDate: true,
+          finished: false,
+          headers: {},
+          connection: {} as import('net').Socket,
+          _header: null,
+          _headers: null,
+          _headerNames: null,
+          _removedHeader: null,
         } as unknown as http.ServerResponse;
 
         await expect(async () => {
@@ -794,22 +2022,41 @@ describe('oauth2', () => {
             .fn()
             .mockResolvedValue({ token: 'test-access-token' }),
           on: vi.fn(),
-        } as unknown as OAuth2Client;
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockOAuth2Client,
-        );
+        };
+        vi.mocked(OAuth2Client).mockImplementation(() => mockOAuth2Client);
 
-        vi.spyOn(crypto, 'randomBytes').mockReturnValue(mockState as never);
-        (open as Mock).mockImplementation(
-          async () => ({ on: vi.fn() }) as never,
+        vi.mocked(crypto.randomBytes).mockImplementation(() =>
+          Buffer.from(mockState, 'utf8'),
+        );
+        vi.mocked(open).mockImplementation(
+          async () =>
+            ({
+              kill: vi.fn(),
+              send: vi.fn(),
+              disconnect: vi.fn(),
+              unref: vi.fn(),
+              ref: vi.fn(),
+              stdin: null,
+              stdout: null,
+              stderr: null,
+              pid: 1234,
+              connected: true,
+              killed: false,
+              signalCode: null,
+              exitCode: null,
+              spawnfile: '',
+              spawnargs: [],
+            }) as unknown as import('child_process').ChildProcess,
         );
 
         // Mock fetch to fail
-        (global.fetch as Mock).mockResolvedValue({
-          ok: false,
-          status: 500,
-          statusText: 'Internal Server Error',
-        } as unknown as Response);
+        vi.mocked(global.fetch).mockResolvedValue(
+          createResponseMock({
+            ok: false,
+            status: 500,
+            statusText: 'Internal Server Error',
+          }),
+        );
 
         const consoleErrorSpy = vi
           .spyOn(console, 'error')
@@ -821,21 +2068,78 @@ describe('oauth2', () => {
           (resolve) => (serverListeningCallback = resolve),
         );
 
-        const mockHttpServer = {
-          listen: vi.fn(
-            (_port: number, _host: string, callback?: () => void) => {
-              if (callback) callback();
-              serverListeningCallback(undefined);
-            },
-          ),
+        const mockHttpServerImplementation: Partial<http.Server> = {
+          listen: vi.fn().mockImplementation(function (
+            this: http.Server,
+            port?: number,
+            hostname?: string,
+            backlogOrCallback?: number | (() => void),
+            callback?: () => void,
+          ) {
+            // Handle different signatures for listen function
+            let actualCallback: (() => void) | undefined;
+            let actualPort: number | undefined;
+            let actualHostname: string | undefined;
+
+            if (typeof port === 'function') {
+              // Signature: listen(callback)
+              actualCallback = port;
+            } else if (typeof hostname === 'function') {
+              // Signature: listen(port, callback)
+              actualPort = port;
+              actualCallback = hostname;
+            } else if (typeof backlogOrCallback === 'function') {
+              // Signature: listen(port, hostname, callback)
+              actualPort = port;
+              actualHostname = hostname;
+              actualCallback = backlogOrCallback;
+            } else if (typeof callback === 'function') {
+              // Signature: listen(port, hostname, backlog, callback)
+              actualPort = port;
+              actualHostname = hostname;
+              actualCallback = callback;
+            }
+
+            if (actualCallback) actualCallback();
+            serverListeningCallback(undefined);
+            // Use the variables to avoid unused warnings
+            if (actualPort !== undefined || actualHostname !== undefined) {
+              // This is just to use the variables and avoid warnings
+            }
+            return this;
+          }),
           close: vi.fn(),
-          on: vi.fn(),
-          address: () => ({ port: 3000 }),
+          address: () => ({ port: 3000, address: '127.0.0.1', family: 'IPv4' }),
+          setTimeout: vi.fn().mockReturnThis(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          on: vi.fn().mockReturnThis(),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
         };
-        (http.createServer as Mock).mockImplementation((cb) => {
-          requestCallback = cb;
-          return mockHttpServer as unknown as http.Server;
-        });
+        vi.mocked(http.createServer).mockImplementation(((
+          options?: http.ServerOptions | http.RequestListener,
+          cb?: http.RequestListener,
+        ) => {
+          // Handle both signatures: createServer() and createServer(options)
+          let actualListener = cb;
+          if (typeof options === 'function') {
+            actualListener = options;
+            options = undefined;
+          }
+          if (actualListener) requestCallback = actualListener;
+          return createServerMock(mockHttpServerImplementation) as http.Server;
+        }) as unknown as typeof http.createServer);
 
         const clientPromise = getOauthClient(
           AuthType.LOGIN_WITH_GOOGLE,
@@ -845,10 +2149,113 @@ describe('oauth2', () => {
 
         const mockReq = {
           url: `/oauth2callback?code=${mockCode}&state=${mockState}`,
-        } as http.IncomingMessage;
+          headers: {},
+          httpVersion: '1.1',
+          method: 'GET',
+          readable: true,
+          socket: {} as import('net').Socket,
+          destroy: vi.fn(),
+          on: vi.fn().mockReturnThis(),
+          setEncoding: vi.fn(),
+          setTimeout: vi.fn(),
+          unpipe: vi.fn(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
+          aborted: false,
+          complete: true,
+          connection: {} as import('net').Socket,
+          bytesRead: 0,
+          rawHeaders: [],
+          rawTrailers: [],
+          trailers: {},
+          readableDidRead: false,
+          readableEncoding: null,
+          readableEnded: false,
+          readableFlowing: null,
+          readableHighWaterMark: 0,
+          readableLength: 0,
+          readableObjectMode: false,
+          destroyed: false,
+          pipelineClose: false,
+          pipelineAborted: false,
+          httpVersionMajor: 1,
+          httpVersionMinor: 1,
+        } as unknown as http.IncomingMessage;
         const mockRes = {
-          writeHead: vi.fn(),
-          end: vi.fn(),
+          writeHead: vi.fn().mockReturnThis(),
+          end: vi.fn().mockReturnThis(),
+          headersSent: false,
+          writable: true,
+          destroy: vi.fn().mockReturnThis(),
+          on: vi.fn().mockReturnThis(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
+          setHeader: vi.fn().mockReturnThis(),
+          getHeader: vi.fn(),
+          getHeaders: vi.fn().mockReturnValue({}),
+          getHeaderNames: vi.fn().mockReturnValue([]),
+          hasHeader: vi.fn().mockReturnValue(false),
+          removeHeader: vi.fn(),
+          addTrailers: vi.fn().mockReturnThis(),
+          flushHeaders: vi.fn(),
+          setTimeout: vi.fn().mockReturnThis(),
+          socket: {} as import('net').Socket,
+          assignSocket: vi.fn(),
+          detachSocket: vi.fn(),
+          write: vi.fn().mockReturnValue(true),
+          write100: vi.fn(),
+          writeContinue: vi.fn(),
+          writeProcessing: vi.fn(),
+          appendHeader: vi.fn().mockReturnThis(),
+          writableObjectMode: false,
+          writableEnded: false,
+          writableFinished: false,
+          writableHighWaterMark: 0,
+          writableLength: 0,
+          writableNeedDrain: false,
+          writableCorked: 0,
+          writableDestroyed: false,
+          destroyed: false,
+          cork: vi.fn(),
+          uncork: vi.fn(),
+          setDefaultEncoding: vi.fn().mockReturnThis(),
+          strictContentLength: false,
+          req: {} as unknown as http.IncomingMessage,
+          chunkedEncoding: false,
+          shouldKeepAlive: true,
+          useChunkedEncodingByDefault: true,
+          sendDate: true,
+          finished: false,
+          headers: {},
+          connection: {} as import('net').Socket,
+          _header: null,
+          _headers: null,
+          _headerNames: null,
+          _removedHeader: null,
         } as unknown as http.ServerResponse;
 
         await requestCallback(mockReq, mockRes);
@@ -882,16 +2289,55 @@ describe('oauth2', () => {
             .fn()
             .mockRejectedValue(new Error('Invalid authorization code')),
           on: vi.fn(),
-        } as unknown as OAuth2Client;
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockOAuth2Client,
-        );
-
-        const mockReadline = {
-          question: vi.fn((_query, callback) => callback('invalid-code')),
-          close: vi.fn(),
         };
-        (readline.createInterface as Mock).mockReturnValue(mockReadline);
+        vi.mocked(OAuth2Client).mockImplementation(() => mockOAuth2Client);
+
+        const mockReadlineImplementation = {
+          question: vi.fn(
+            (
+              query: string,
+              callbackOrOptions:
+                | ((answer: string) => void)
+                | { signal?: AbortSignal },
+              callback?: (answer: string) => void,
+            ) => {
+              if (typeof callbackOrOptions === 'function') {
+                // Signature: question(query: string, callback: (answer: string) => void): void
+                callbackOrOptions('invalid-code');
+                return undefined;
+              } else if (callback && typeof callback === 'function') {
+                // Signature: question(query: string, options: Abortable, callback: (answer: string) => void): void
+                callback('invalid-code');
+                return undefined;
+              }
+              return undefined;
+            },
+          ),
+          close: vi.fn(),
+          on: vi.fn().mockReturnThis(),
+          addListener: vi.fn().mockReturnThis(),
+          emit: vi.fn().mockReturnValue(true),
+          once: vi.fn().mockReturnThis(),
+          prependListener: vi.fn().mockReturnThis(),
+          prependOnceListener: vi.fn().mockReturnThis(),
+          removeListener: vi.fn().mockReturnThis(),
+          off: vi.fn().mockReturnThis(),
+          removeAllListeners: vi.fn().mockReturnThis(),
+          setMaxListeners: vi.fn().mockReturnThis(),
+          getMaxListeners: vi.fn().mockReturnValue(10),
+          listeners: vi.fn().mockReturnValue([]),
+          rawListeners: vi.fn().mockReturnValue([]),
+          listenerCount: vi.fn().mockReturnValue(0),
+          eventNames: vi.fn().mockReturnValue([]),
+          terminal: true,
+          line: '',
+          cursor: 0,
+        };
+        vi.mocked(readline.createInterface).mockReturnValue(
+          createReadlineInterfaceMock(
+            mockReadlineImplementation,
+          ) as readline.Interface,
+        );
 
         const consoleLogSpy = vi
           .spyOn(console, 'log')
@@ -916,7 +2362,7 @@ describe('oauth2', () => {
 
     describe('clearCachedCredentialFile', () => {
       it('should clear cached credentials and Google account', async () => {
-        const cachedCreds = { refresh_token: 'test-token' };
+        const cachedCreds = { refresh_token: 'cached-token' };
         const credsPath = path.join(tempHomeDir, '.qwen', 'oauth_creds.json');
         await fs.promises.mkdir(path.dirname(credsPath), { recursive: true });
         await fs.promises.writeFile(credsPath, JSON.stringify(cachedCreds));
@@ -948,56 +2394,18 @@ describe('oauth2', () => {
         expect(updatedAccountData.active).toBeNull();
         expect(updatedAccountData.old).toContain('test@example.com');
       });
-
-      it('should clear the in-memory OAuth client cache', async () => {
-        const mockSetCredentials = vi.fn();
-        const mockGetAccessToken = vi
-          .fn()
-          .mockResolvedValue({ token: 'test-token' });
-        const mockGetTokenInfo = vi.fn().mockResolvedValue({});
-        const mockOAuth2Client = {
-          setCredentials: mockSetCredentials,
-          getAccessToken: mockGetAccessToken,
-          getTokenInfo: mockGetTokenInfo,
-          on: vi.fn(),
-        } as unknown as OAuth2Client;
-        (OAuth2Client as unknown as Mock).mockImplementation(
-          () => mockOAuth2Client,
-        );
-
-        // Pre-populate credentials to make getOauthClient resolve quickly
-        const credsPath = path.join(tempHomeDir, '.qwen', 'oauth_creds.json');
-        await fs.promises.mkdir(path.dirname(credsPath), { recursive: true });
-        await fs.promises.writeFile(
-          credsPath,
-          JSON.stringify({ refresh_token: 'token' }),
-        );
-
-        // First call, should create a client
-        await getOauthClient(AuthType.LOGIN_WITH_GOOGLE, mockConfig);
-        expect(OAuth2Client).toHaveBeenCalledTimes(1);
-
-        // Second call, should use cached client
-        await getOauthClient(AuthType.LOGIN_WITH_GOOGLE, mockConfig);
-        expect(OAuth2Client).toHaveBeenCalledTimes(1);
-
-        clearOauthClientCache();
-
-        // Third call, after clearing cache, should create a new client
-        await getOauthClient(AuthType.LOGIN_WITH_GOOGLE, mockConfig);
-        expect(OAuth2Client).toHaveBeenCalledTimes(2);
-      });
     });
   });
 
   describe('with encrypted flag true', () => {
     let tempHomeDir: string;
+
     beforeEach(() => {
       process.env[FORCE_ENCRYPTED_FILE_ENV_VAR] = 'true';
       tempHomeDir = fs.mkdtempSync(
         path.join(os.tmpdir(), 'qwen-code-test-home-'),
       );
-      (os.homedir as Mock).mockReturnValue(tempHomeDir);
+      vi.mocked(os.homedir).mockReturnValue(tempHomeDir);
     });
 
     afterEach(() => {
@@ -1008,9 +2416,8 @@ describe('oauth2', () => {
     });
 
     it('should save credentials using OAuthCredentialStorage during web login', async () => {
-      const { OAuthCredentialStorage } = await import(
-        './oauth-credential-storage.js'
-      );
+      const { OAuthCredentialStorage } =
+        await import('./oauth-credential-storage.js');
       const mockAuthUrl = 'https://example.com/auth';
       const mockCode = 'test-code';
       const mockState = 'test-state';
@@ -1019,7 +2426,7 @@ describe('oauth2', () => {
         refresh_token: 'test-refresh-token',
       };
 
-      let onTokensCallback: (tokens: Credentials) => void = () => {};
+      let onTokensCallback: (tokens: unknown) => void = () => {};
       const mockOn = vi.fn((event, callback) => {
         if (event === 'tokens') {
           onTokensCallback = callback;
@@ -1040,20 +2447,59 @@ describe('oauth2', () => {
           .mockResolvedValue({ token: 'mock-access-token' }),
         on: mockOn,
         credentials: mockTokens,
-      } as unknown as OAuth2Client;
-      (OAuth2Client as unknown as Mock).mockImplementation(
-        () => mockOAuth2Client,
+      };
+      vi.mocked(OAuth2Client).mockImplementation(() => mockOAuth2Client);
+
+      vi.mocked(crypto.randomBytes).mockImplementation(() =>
+        Buffer.from(mockState, 'utf8'),
+      );
+      vi.mocked(open).mockImplementation(
+        async () =>
+          createChildProcessMock({
+            kill: vi.fn(),
+            send: vi.fn(),
+            disconnect: vi.fn(),
+            unref: vi.fn(),
+            ref: vi.fn(),
+            stdin: null,
+            stdout: null,
+            stderr: null,
+            pid: 1234,
+            connected: true,
+            killed: false,
+            signalCode: null,
+            exitCode: null,
+            spawnfile: '',
+            spawnargs: [],
+            stdio: [null, null, null, null, null],
+            addListener: vi.fn(),
+            emit: vi.fn(),
+            on: vi.fn(),
+            once: vi.fn(),
+            prependListener: vi.fn(),
+            prependOnceListener: vi.fn(),
+            removeListener: vi.fn(),
+            off: vi.fn(),
+            removeAllListeners: vi.fn(),
+            setMaxListeners: vi.fn(),
+            getMaxListeners: vi.fn(),
+            listeners: vi.fn(),
+            rawListeners: vi.fn(),
+            listenerCount: vi.fn(),
+            eventNames: vi.fn(),
+            channel: undefined,
+            [Symbol.dispose]: vi.fn(),
+          }) as unknown as import('child_process').ChildProcess,
       );
 
-      vi.spyOn(crypto, 'randomBytes').mockReturnValue(mockState as never);
-      (open as Mock).mockImplementation(async () => ({ on: vi.fn() }) as never);
-
-      (global.fetch as Mock).mockResolvedValue({
-        ok: true,
-        json: vi
-          .fn()
-          .mockResolvedValue({ email: 'test-google-account@gmail.com' }),
-      } as unknown as Response);
+      vi.mocked(global.fetch).mockResolvedValue(
+        createResponseMock({
+          ok: true,
+          json: vi
+            .fn()
+            .mockResolvedValue({ email: 'test-google-account@gmail.com' }),
+        }),
+      );
 
       let requestCallback!: http.RequestListener;
       let serverListeningCallback: (value: unknown) => void;
@@ -1062,26 +2508,114 @@ describe('oauth2', () => {
       );
 
       let capturedPort = 0;
-      const mockHttpServer = {
-        listen: vi.fn((port: number, _host: string, callback?: () => void) => {
-          capturedPort = port;
-          if (callback) {
-            callback();
+      const mockHttpServerImplementation = {
+        listen: vi.fn().mockImplementation(function (
+          this: http.Server,
+          portOrCallback?: number | (() => void),
+          hostnameOrCallback?: string | (() => void),
+          backlogOrCallback?: number | (() => void),
+          callback?: () => void,
+        ) {
+          // Handle different signatures for listen function
+          let actualCallback: (() => void) | undefined;
+          let actualPort: number | undefined;
+          let actualHostname: string | undefined;
+          let actualBacklog: number | undefined;
+
+          if (typeof portOrCallback === 'function') {
+            // Signature: listen(callback)
+            actualCallback = portOrCallback;
+          } else if (typeof hostnameOrCallback === 'function') {
+            // Signature: listen(port, callback)
+            actualPort = portOrCallback;
+            actualCallback = hostnameOrCallback;
+          } else if (
+            typeof hostnameOrCallback === 'number' &&
+            typeof backlogOrCallback === 'function'
+          ) {
+            // Signature: listen(port, backlog, callback) - check this before the general backlogOrCallback function check
+            actualPort = portOrCallback;
+            actualBacklog = hostnameOrCallback;
+            actualCallback = backlogOrCallback;
+          } else if (typeof backlogOrCallback === 'function') {
+            // Signature: listen(port, hostname, callback)
+            actualPort = portOrCallback;
+            actualHostname = hostnameOrCallback;
+            actualCallback = backlogOrCallback;
+          } else if (typeof callback === 'function') {
+            // Signature: listen(port, hostname, backlog, callback)
+            actualPort = portOrCallback;
+            actualHostname = hostnameOrCallback;
+            actualBacklog = backlogOrCallback;
+            actualCallback = callback;
           }
+
+          capturedPort = actualPort || 0;
+          if (actualCallback) actualCallback();
           serverListeningCallback(undefined);
-        }),
-        close: vi.fn((callback?: () => void) => {
-          if (callback) {
-            callback();
+          // Use the variables to avoid unused warnings
+          if (actualHostname !== undefined || actualBacklog !== undefined) {
+            // This is just to use the variables and avoid warnings
           }
+          return this;
         }),
-        on: vi.fn(),
-        address: () => ({ port: capturedPort }),
+        close: vi.fn().mockImplementation(function (
+          this: http.Server,
+          callback?: (err?: Error) => void,
+        ) {
+          if (callback) callback();
+          return this;
+        }),
+        address: () => ({
+          port: capturedPort,
+          address: '127.0.0.1',
+          family: 'IPv4',
+        }),
+        setTimeout: vi.fn().mockReturnThis(),
+        addListener: vi.fn().mockReturnThis(),
+        emit: vi.fn().mockReturnValue(true),
+        on: vi.fn().mockReturnThis(),
+        once: vi.fn().mockReturnThis(),
+        prependListener: vi.fn().mockReturnThis(),
+        prependOnceListener: vi.fn().mockReturnThis(),
+        removeListener: vi.fn().mockReturnThis(),
+        off: vi.fn().mockReturnThis(),
+        removeAllListeners: vi.fn().mockReturnThis(),
+        setMaxListeners: vi.fn().mockReturnThis(),
+        getMaxListeners: vi.fn().mockReturnValue(10),
+        listeners: vi.fn().mockReturnValue([]),
+        rawListeners: vi.fn().mockReturnValue([]),
+        listenerCount: vi.fn().mockReturnValue(0),
+        eventNames: vi.fn().mockReturnValue([]),
+        maxHeadersCount: undefined as unknown as number,
+        maxRequestsPerSocket: undefined as unknown as number,
+        timeout: 120000,
+        headersTimeout: 60000,
+        requestTimeout: 300000,
+        keepAliveTimeout: 5000,
+        maxConnections: undefined as unknown as number,
+        closeAllConnections: vi.fn().mockReturnThis(),
+        closeIdleConnections: vi.fn().mockReturnThis(),
+        getConnections: vi.fn(),
+        ref: vi.fn().mockReturnThis(),
+        unref: vi.fn().mockReturnThis(),
+        connections: 0,
+        listening: false,
+        [Symbol.asyncDispose]: vi.fn(),
       };
-      (http.createServer as Mock).mockImplementation((cb) => {
-        requestCallback = cb as http.RequestListener;
-        return mockHttpServer as unknown as http.Server;
-      });
+      vi.mocked(http.createServer).mockImplementation(((
+        options?: http.ServerOptions | http.RequestListener,
+        cb?: http.RequestListener,
+      ) => {
+        // Handle both signatures: createServer() and createServer(options)
+        let actualListener = cb;
+        if (typeof options === 'function') {
+          actualListener = options;
+          options = undefined;
+        }
+        if (actualListener) requestCallback = actualListener;
+        return createServerMock(mockHttpServerImplementation) as http.Server;
+      }) as unknown as typeof http.createServer);
 
       const clientPromise = getOauthClient(
         AuthType.LOGIN_WITH_GOOGLE,
@@ -1092,10 +2626,113 @@ describe('oauth2', () => {
 
       const mockReq = {
         url: `/oauth2callback?code=${mockCode}&state=${mockState}`,
-      } as http.IncomingMessage;
+        headers: {},
+        httpVersion: '1.1',
+        method: 'GET',
+        readable: true,
+        socket: {} as import('net').Socket,
+        destroy: vi.fn(),
+        on: vi.fn().mockReturnThis(),
+        setEncoding: vi.fn(),
+        setTimeout: vi.fn(),
+        unpipe: vi.fn(),
+        addListener: vi.fn().mockReturnThis(),
+        emit: vi.fn().mockReturnValue(true),
+        once: vi.fn().mockReturnThis(),
+        prependListener: vi.fn().mockReturnThis(),
+        prependOnceListener: vi.fn().mockReturnThis(),
+        removeListener: vi.fn().mockReturnThis(),
+        off: vi.fn().mockReturnThis(),
+        removeAllListeners: vi.fn().mockReturnThis(),
+        setMaxListeners: vi.fn().mockReturnThis(),
+        getMaxListeners: vi.fn().mockReturnValue(10),
+        listeners: vi.fn().mockReturnValue([]),
+        rawListeners: vi.fn().mockReturnValue([]),
+        listenerCount: vi.fn().mockReturnValue(0),
+        eventNames: vi.fn().mockReturnValue([]),
+        aborted: false,
+        complete: true,
+        connection: {} as import('net').Socket,
+        bytesRead: 0,
+        rawHeaders: [],
+        rawTrailers: [],
+        trailers: {},
+        readableDidRead: false,
+        readableEncoding: null,
+        readableEnded: false,
+        readableFlowing: null,
+        readableHighWaterMark: 0,
+        readableLength: 0,
+        readableObjectMode: false,
+        destroyed: false,
+        pipelineClose: false,
+        pipelineAborted: false,
+        httpVersionMajor: 1,
+        httpVersionMinor: 1,
+      } as unknown as http.IncomingMessage;
       const mockRes = {
-        writeHead: vi.fn(),
-        end: vi.fn(),
+        writeHead: vi.fn().mockReturnThis(),
+        end: vi.fn().mockReturnThis(),
+        headersSent: false,
+        writable: true,
+        destroy: vi.fn().mockReturnThis(),
+        on: vi.fn().mockReturnThis(),
+        addListener: vi.fn().mockReturnThis(),
+        emit: vi.fn().mockReturnValue(true),
+        once: vi.fn().mockReturnThis(),
+        prependListener: vi.fn().mockReturnThis(),
+        prependOnceListener: vi.fn().mockReturnThis(),
+        removeListener: vi.fn().mockReturnThis(),
+        off: vi.fn().mockReturnThis(),
+        removeAllListeners: vi.fn().mockReturnThis(),
+        setMaxListeners: vi.fn().mockReturnThis(),
+        getMaxListeners: vi.fn().mockReturnValue(10),
+        listeners: vi.fn().mockReturnValue([]),
+        rawListeners: vi.fn().mockReturnValue([]),
+        listenerCount: vi.fn().mockReturnValue(0),
+        eventNames: vi.fn().mockReturnValue([]),
+        setHeader: vi.fn().mockReturnThis(),
+        getHeader: vi.fn(),
+        getHeaders: vi.fn().mockReturnValue({}),
+        getHeaderNames: vi.fn().mockReturnValue([]),
+        hasHeader: vi.fn().mockReturnValue(false),
+        removeHeader: vi.fn(),
+        addTrailers: vi.fn().mockReturnThis(),
+        flushHeaders: vi.fn(),
+        setTimeout: vi.fn().mockReturnThis(),
+        socket: {} as import('net').Socket,
+        assignSocket: vi.fn(),
+        detachSocket: vi.fn(),
+        write: vi.fn().mockReturnValue(true),
+        write100: vi.fn(),
+        writeContinue: vi.fn(),
+        writeProcessing: vi.fn(),
+        appendHeader: vi.fn().mockReturnThis(),
+        writableObjectMode: false,
+        writableEnded: false,
+        writableFinished: false,
+        writableHighWaterMark: 0,
+        writableLength: 0,
+        writableNeedDrain: false,
+        writableCorked: 0,
+        writableDestroyed: false,
+        destroyed: false,
+        cork: vi.fn(),
+        uncork: vi.fn(),
+        setDefaultEncoding: vi.fn().mockReturnThis(),
+        strictContentLength: false,
+        req: {} as unknown as http.IncomingMessage,
+        chunkedEncoding: false,
+        shouldKeepAlive: true,
+        useChunkedEncodingByDefault: true,
+        sendDate: true,
+        finished: false,
+        headers: {},
+        connection: {} as import('net').Socket,
+        _header: null,
+        _headers: null,
+        _headerNames: null,
+        _removedHeader: null,
       } as unknown as http.ServerResponse;
 
       requestCallback(mockReq, mockRes);
@@ -1110,9 +2747,8 @@ describe('oauth2', () => {
     });
 
     it('should load credentials using OAuthCredentialStorage and not from file', async () => {
-      const { OAuthCredentialStorage } = await import(
-        './oauth-credential-storage.js'
-      );
+      const { OAuthCredentialStorage } =
+        await import('./oauth-credential-storage.js');
       const cachedCreds = { refresh_token: 'cached-encrypted-token' };
       (OAuthCredentialStorage.loadCredentials as Mock).mockResolvedValue(
         cachedCreds,
@@ -1132,9 +2768,7 @@ describe('oauth2', () => {
         on: vi.fn(),
       };
 
-      (OAuth2Client as unknown as Mock).mockImplementation(
-        () => mockClient as unknown as OAuth2Client,
-      );
+      vi.mocked(OAuth2Client).mockImplementation(() => mockClient);
 
       await getOauthClient(AuthType.LOGIN_WITH_GOOGLE, mockConfig);
 
@@ -1146,9 +2780,8 @@ describe('oauth2', () => {
     });
 
     it('should clear credentials using OAuthCredentialStorage', async () => {
-      const { OAuthCredentialStorage } = await import(
-        './oauth-credential-storage.js'
-      );
+      const { OAuthCredentialStorage } =
+        await import('./oauth-credential-storage.js');
 
       // Create a dummy unencrypted credential file. It should be deleted as part of cleanup.
       const credsPath = path.join(tempHomeDir, '.qwen', 'oauth_creds.json');

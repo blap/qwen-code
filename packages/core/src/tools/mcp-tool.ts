@@ -18,7 +18,7 @@ import {
   ToolConfirmationOutcome,
 } from './tools.js';
 import type { CallableTool, FunctionCall, Part } from '@google/genai';
-import { ToolErrorType } from './tool-error.js';
+import { ToolErrorType } from './tool-error.ts';
 import type { Config } from '../config/config.js';
 
 type ToolParams = Record<string, unknown>;

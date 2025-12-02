@@ -13,7 +13,7 @@ import {
   handleToolError,
   handleCancellationError,
   handleMaxTurnsExceededError,
-} from './errors.js';
+} from './errors.ts';
 
 // Mock the core modules
 vi.mock('@qwen-code/qwen-code-core', async (importOriginal) => {

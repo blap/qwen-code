@@ -8,9 +8,9 @@ import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import * as fs from 'node:fs/promises';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { restoreCommand } from './restoreCommand.js';
-import { type CommandContext } from './types.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
+import { restoreCommand } from './restoreCommand.ts';
+import { type CommandContext } from './types.ts';
+import { createMockCommandContext } from '../../../test-utils/mockCommandContext.ts';
 import type { Config, GitService } from '@qwen-code/qwen-code-core';
 
 describe('restoreCommand', () => {

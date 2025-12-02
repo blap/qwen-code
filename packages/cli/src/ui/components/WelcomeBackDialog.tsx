@@ -5,14 +5,14 @@
  */
 
 import { Box, Text } from 'ink';
-import { Colors } from '../colors.js';
+import { Colors } from '../colors.ts';
 import { type ProjectSummaryInfo } from '@qwen-code/qwen-code-core';
 import {
   RadioButtonSelect,
   type RadioSelectItem,
-} from './shared/RadioButtonSelect.js';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { t } from '../../i18n/index.js';
+} from './shared/RadioButtonSelect.tsx';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { t } from '../../i18n/index.ts';
 
 interface WelcomeBackDialogProps {
   welcomeBackInfo: ProjectSummaryInfo;

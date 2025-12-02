@@ -6,9 +6,9 @@
 
 import { Box } from 'ink';
 import { type ReactNode } from 'react';
-import { theme } from '../semantic-colors.js';
-import { MarkdownDisplay } from '../utils/MarkdownDisplay.js';
-import { RadioButtonSelect } from './shared/RadioButtonSelect.js';
+import { theme } from '../semantic-colors.ts';
+import { MarkdownDisplay } from '../utils/MarkdownDisplay.tsx';
+import { RadioButtonSelect } from './shared/RadioButtonSelect.tsx';
 
 type ConsentPromptProps = {
   // If a simple string is given, it will render using markdown by default.

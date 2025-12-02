@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { SubagentError, SubagentErrorCode } from './types.js';
+import { SubagentError, SubagentErrorCode } from './types.ts';
 import type {
   ModelConfig,
   RunConfig,
   SubagentConfig,
   ValidationResult,
-} from './types.js';
+} from './types.ts';
 
 /**
  * Validates subagent configurations to ensure they are well-formed

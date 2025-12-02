@@ -14,11 +14,11 @@ import { quote, parse } from 'shell-quote';
 import {
   USER_SETTINGS_DIR,
   SETTINGS_DIRECTORY_NAME,
-} from '../config/settings.js';
+} from '../config/settings.ts';
 import { promisify } from 'node:util';
 import type { Config, SandboxConfig } from '@qwen-code/qwen-code-core';
 import { FatalSandboxError } from '@qwen-code/qwen-code-core';
-import { ConsolePatcher } from '../ui/utils/ConsolePatcher.js';
+import { ConsolePatcher } from '../ui/utils/ConsolePatcher.ts';
 import { randomBytes } from 'node:crypto';
 
 const execAsync = promisify(exec);

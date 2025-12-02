@@ -7,19 +7,19 @@
 import type React from 'react';
 import { Box, Text } from 'ink';
 import Gradient from 'ink-gradient';
-import { theme } from '../semantic-colors.js';
-import { formatDuration } from '../utils/formatters.js';
-import type { ModelMetrics } from '../contexts/SessionContext.js';
-import { useSessionStats } from '../contexts/SessionContext.js';
+import { theme } from '../semantic-colors.ts';
+import { formatDuration } from '../utils/formatters.ts';
+import type { ModelMetrics } from '../contexts/SessionContext.tsx';
+import { useSessionStats } from '../contexts/SessionContext.tsx';
 import {
   getStatusColor,
   TOOL_SUCCESS_RATE_HIGH,
   TOOL_SUCCESS_RATE_MEDIUM,
   USER_AGREEMENT_RATE_HIGH,
   USER_AGREEMENT_RATE_MEDIUM,
-} from '../utils/displayUtils.js';
-import { computeSessionStats } from '../utils/computeStats.js';
-import { t } from '../../i18n/index.js';
+} from '../utils/displayUtils.ts';
+import { computeSessionStats } from '../utils/computeStats.ts';
+import { t } from '../../i18n/index.ts';
 
 // A more flexible and powerful StatRow component
 interface StatRowProps {

@@ -5,9 +5,9 @@
  */
 
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { quitCommand } from './quitCommand.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import { formatDuration } from '../utils/formatters.js';
+import { quitCommand } from './quitCommand.ts';
+import { createMockCommandContext } from '../../test-utils/mockCommandContext.ts';
+import { formatDuration } from '../utils/formatters.ts';
 
 vi.mock('../utils/formatters.js');
 

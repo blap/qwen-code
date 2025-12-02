@@ -6,8 +6,8 @@
 
 import type React from 'react';
 import { Text, Box } from 'ink';
-import { theme } from '../../semantic-colors.js';
-import { RenderInline } from '../../utils/InlineMarkdownRenderer.js';
+import { theme } from '../../semantic-colors.ts';
+import { RenderInline } from '../../utils/InlineMarkdownRenderer.tsx';
 
 interface InfoMessageProps {
   text: string;

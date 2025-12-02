@@ -6,7 +6,7 @@
 
 import { AuthType } from '@qwen-code/qwen-code-core';
 import type { WebSearchProviderConfig } from '@qwen-code/qwen-code-core';
-import type { Settings } from './settings.js';
+import type { Settings } from './settings.ts';
 
 /**
  * CLI arguments related to web search configuration

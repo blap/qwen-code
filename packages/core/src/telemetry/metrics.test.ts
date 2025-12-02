@@ -12,14 +12,14 @@ import type {
   Context,
   Histogram,
 } from '@opentelemetry/api';
-import type { Config } from '../config/config.js';
+import type { Config } from '../config/config.ts';
 import {
   FileOperation,
   MemoryMetricType,
   ToolExecutionPhase,
   ApiRequestPhase,
-} from './metrics.js';
-import { makeFakeConfig } from '../test-utils/config.js';
+} from './metrics.ts';
+import { makeFakeConfig } from '../test-utils/config.ts';
 
 const mockCounterAddFn: Mock<
   (value: number, attributes?: Attributes, context?: Context) => void

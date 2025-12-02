@@ -8,11 +8,11 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import { LSTool } from './ls.js';
-import type { Config } from '../config/config.js';
-import { FileDiscoveryService } from '../services/fileDiscoveryService.js';
-import { ToolErrorType } from './tool-error.js';
-import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.js';
+import { LSTool } from './ls.ts';
+import type { Config } from '../config/config.ts';
+import { FileDiscoveryService } from '../services/fileDiscoveryService.ts';
+import { ToolErrorType } from './tool-error.ts';
+import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.ts';
 
 describe('LSTool', () => {
   let lsTool: LSTool;

@@ -23,9 +23,9 @@ import {
   isProQuotaExceededError,
   makeFakeConfig,
 } from '@qwen-code/qwen-code-core';
-import { useQuotaAndFallback } from './useQuotaAndFallback.js';
-import type { UseHistoryManagerReturn } from './useHistoryManager.js';
-import { AuthState, MessageType } from '../types.js';
+import { useQuotaAndFallback } from './useQuotaAndFallback.ts';
+import type { UseHistoryManagerReturn } from './useHistoryManager.ts';
+import { AuthState, MessageType } from '../types.ts';
 
 // Mock the error checking functions from the core package to control test scenarios
 vi.mock('@qwen-code/qwen-code-core', async (importOriginal) => {

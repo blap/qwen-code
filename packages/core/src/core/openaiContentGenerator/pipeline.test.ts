@@ -9,14 +9,14 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import type OpenAI from 'openai';
 import type { GenerateContentParameters } from '@google/genai';
 import { GenerateContentResponse, Type, FinishReason } from '@google/genai';
-import type { PipelineConfig } from './pipeline.js';
-import { ContentGenerationPipeline } from './pipeline.js';
-import { OpenAIContentConverter } from './converter.js';
+import type { PipelineConfig } from './pipeline.ts';
+import { ContentGenerationPipeline } from './pipeline.ts';
+import { OpenAIContentConverter } from './converter.ts';
 import type { Config } from '../../config/config.js';
-import type { ContentGeneratorConfig, AuthType } from '../contentGenerator.js';
-import type { OpenAICompatibleProvider } from './provider/index.js';
-import type { TelemetryService } from './telemetryService.js';
-import type { ErrorHandler } from './errorHandler.js';
+import type { ContentGeneratorConfig, AuthType } from '../contentGenerator.ts';
+import type { OpenAICompatibleProvider } from './provider/index.ts';
+import type { TelemetryService } from './telemetryService.ts';
+import type { ErrorHandler } from './errorHandler.ts';
 
 // Mock dependencies
 vi.mock('./converter.js');
@@ -446,6 +446,7 @@ describe('ContentGenerationPipeline', () => {
 
     it('should handle streaming errors and reset tool calls', async () => {
       // Arrange
+      let caughtError;
       const request: GenerateContentParameters = {
         model: 'test-model',
         contents: [{ parts: [{ text: 'Hello' }], role: 'user' }],
@@ -481,8 +482,9 @@ describe('ContentGenerationPipeline', () => {
         }
       } catch (error) {
         // This is expected - the error should propagate from the stream processing
-        expect(error).toBe(testError);
+        caughtError = error;
       }
+      expect(caughtError).toBe(testError);
 
       expect(results).toHaveLength(0); // No results due to error
       expect(mockConverter.resetStreamingToolCalls).toHaveBeenCalledTimes(2); // Once at start, once on error

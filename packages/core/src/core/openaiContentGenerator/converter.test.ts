@@ -5,8 +5,8 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { OpenAIContentConverter } from './converter.js';
-import type { StreamingToolCallParser } from './streamingToolCallParser.js';
+import { OpenAIContentConverter } from './converter.ts';
+import type { StreamingToolCallParser } from './streamingToolCallParser.ts';
 import type { GenerateContentParameters, Content } from '@google/genai';
 
 describe('OpenAIContentConverter', () => {

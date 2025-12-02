@@ -9,8 +9,8 @@ import type {
   SlashCommandActionReturn,
   CommandContext,
   MessageActionReturn,
-} from './types.js';
-import { CommandKind } from './types.js';
+} from './types.ts';
+import { CommandKind } from './types.ts';
 import type { DiscoveredMCPPrompt } from '@qwen-code/qwen-code-core';
 import {
   DiscoveredMCPTool,
@@ -22,9 +22,9 @@ import {
   MCPOAuthTokenStorage,
   MCPOAuthProvider,
 } from '@qwen-code/qwen-code-core';
-import { appEvents, AppEvent } from '../../utils/events.js';
-import { MessageType, type HistoryItemMcpStatus } from '../types.js';
-import { t } from '../../i18n/index.js';
+import { appEvents, AppEvent } from '../../utils/events.ts';
+import { MessageType, type HistoryItemMcpStatus } from '../types.ts';
+import { t } from '../../i18n/index.ts';
 
 const authCommand: SlashCommand = {
   name: 'auth',

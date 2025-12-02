@@ -6,9 +6,9 @@
 
 import { useCallback } from 'react';
 import type React from 'react';
-import { useKeypress } from '../hooks/useKeypress.js';
+import { useKeypress } from '../hooks/useKeypress.ts';
 import { ShellExecutionService } from '@qwen-code/qwen-code-core';
-import { keyToAnsi, type Key } from '../hooks/keyToAnsi.js';
+import { keyToAnsi, type Key } from '../hooks/keyToAnsi.ts';
 
 export interface ShellInputPromptProps {
   activeShellPtyId: number | null;

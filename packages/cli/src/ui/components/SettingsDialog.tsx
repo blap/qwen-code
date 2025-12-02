@@ -6,12 +6,12 @@
 
 import React, { useState, useEffect } from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
-import type { LoadedSettings, Settings } from '../../config/settings.js';
-import { SettingScope } from '../../config/settings.js';
-import { getScopeMessageForSetting } from '../../utils/dialogScopeUtils.js';
-import { ScopeSelector } from './shared/ScopeSelector.js';
-import { t } from '../../i18n/index.js';
+import { theme } from '../semantic-colors.ts';
+import type { LoadedSettings, Settings } from '../../config/settings.ts';
+import { SettingScope } from '../../config/settings.ts';
+import { getScopeMessageForSetting } from '../../utils/dialogScopeUtils.ts';
+import { ScopeSelector } from './shared/ScopeSelector.tsx';
+import { t } from '../../i18n/index.ts';
 import {
   getDialogSettingKeys,
   setPendingSettingValue,
@@ -26,16 +26,16 @@ import {
   setPendingSettingValueAny,
   getNestedValue,
   getEffectiveValue,
-} from '../../utils/settingsUtils.js';
-import { useVimMode } from '../contexts/VimModeContext.js';
+} from '../../utils/settingsUtils.ts';
+import { useVimMode } from '../contexts/VimModeContext.tsx';
 import { type Config } from '@qwen-code/qwen-code-core';
-import { useKeypress } from '../hooks/useKeypress.js';
+import { useKeypress } from '../hooks/useKeypress.ts';
 import chalk from 'chalk';
-import { cpSlice, cpLen, stripUnsafeCharacters } from '../utils/textUtils.js';
+import { cpSlice, cpLen, stripUnsafeCharacters } from '../utils/textUtils.ts';
 import {
   type SettingsValue,
   TOGGLE_TYPES,
-} from '../../config/settingsSchema.js';
+} from '../../config/settingsSchema.ts';
 
 interface SettingsDialogProps {
   settings: LoadedSettings;

@@ -8,12 +8,12 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type { Mock } from 'vitest';
-import { renderWithProviders } from '../../test-utils/render.js';
-import { PermissionsModifyTrustDialog } from './PermissionsModifyTrustDialog.js';
-import { TrustLevel } from '../../config/trustedFolders.js';
+import { renderWithProviders } from '../../test-utils/render.tsx';
+import { PermissionsModifyTrustDialog } from './PermissionsModifyTrustDialog.tsx';
+import { TrustLevel } from '../../config/trustedFolders.ts';
 import { waitFor, act } from '@testing-library/react';
-import * as processUtils from '../../utils/processUtils.js';
-import { usePermissionsModifyTrust } from '../hooks/usePermissionsModifyTrust.js';
+import * as processUtils from '../../utils/processUtils.ts';
+import { usePermissionsModifyTrust } from '../hooks/usePermissionsModifyTrust.ts';
 
 // Hoist mocks for dependencies of the usePermissionsModifyTrust hook
 const mockedCwd = vi.hoisted(() => vi.fn());

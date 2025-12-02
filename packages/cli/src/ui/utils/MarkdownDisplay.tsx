@@ -6,11 +6,11 @@
 
 import React from 'react';
 import { Text, Box } from 'ink';
-import { theme } from '../semantic-colors.js';
-import { colorizeCode } from './CodeColorizer.js';
-import { TableRenderer } from './TableRenderer.js';
-import { RenderInline } from './InlineMarkdownRenderer.js';
-import { useSettings } from '../contexts/SettingsContext.js';
+import { theme } from '../semantic-colors.ts';
+import { colorizeCode } from './CodeColorizer.tsx';
+import { TableRenderer } from './TableRenderer.tsx';
+import { RenderInline } from './InlineMarkdownRenderer.tsx';
+import { useSettings } from '../contexts/SettingsContext.tsx';
 
 interface MarkdownDisplayProps {
   text: string;

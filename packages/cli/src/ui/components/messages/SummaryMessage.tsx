@@ -6,9 +6,9 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import type { SummaryProps } from '../../types.js';
+import type { SummaryProps } from '../../types.ts';
 import Spinner from 'ink-spinner';
-import { Colors } from '../../colors.js';
+import { Colors } from '../../colors.ts';
 
 export interface SummaryDisplayProps {
   summary: SummaryProps;

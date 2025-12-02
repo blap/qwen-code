@@ -6,16 +6,16 @@
 
 import { useCallback, useState, useEffect } from 'react';
 import { Box, Text } from 'ink';
-import type { WizardStepProps } from '../types.js';
+import type { WizardStepProps } from '../types.ts';
 import type {
   SubagentManager,
   SubagentConfig,
 } from '@qwen-code/qwen-code-core';
-import { theme } from '../../../semantic-colors.js';
-import { shouldShowColor, getColorForDisplay } from '../utils.js';
-import { useLaunchEditor } from '../../../hooks/useLaunchEditor.js';
-import { useKeypress } from '../../../hooks/useKeypress.js';
-import { t } from '../../../../i18n/index.js';
+import { theme } from '../../../semantic-colors.ts';
+import { shouldShowColor, getColorForDisplay } from '../utils.ts';
+import { useLaunchEditor } from '../../../hooks/useLaunchEditor.ts';
+import { useKeypress } from '../../../hooks/useKeypress.ts';
+import { t } from '../../../../i18n/index.ts';
 
 /**
  * Step 6: Final confirmation and actions.

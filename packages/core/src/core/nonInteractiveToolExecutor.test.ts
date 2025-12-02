@@ -6,21 +6,21 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { Mock } from 'vitest';
-import { executeToolCall } from './nonInteractiveToolExecutor.js';
+import { executeToolCall } from './nonInteractiveToolExecutor.ts';
 import type {
   ToolRegistry,
   ToolCallRequestInfo,
   ToolResult,
   Config,
-} from '../index.js';
+} from '../index.ts';
 import {
   DEFAULT_TRUNCATE_TOOL_OUTPUT_LINES,
   DEFAULT_TRUNCATE_TOOL_OUTPUT_THRESHOLD,
   ToolErrorType,
   ApprovalMode,
-} from '../index.js';
+} from '../index.ts';
 import type { Part } from '@google/genai';
-import { MockTool } from '../test-utils/mock-tool.js';
+import { MockTool } from '../test-utils/mock-tool.ts';
 
 describe('executeToolCall', () => {
   let mockToolRegistry: ToolRegistry;

@@ -6,10 +6,10 @@
 
 import { useState } from 'react';
 import { Box } from 'ink';
-import { RadioButtonSelect } from '../../shared/RadioButtonSelect.js';
-import { MANAGEMENT_STEPS } from '../types.js';
+import { RadioButtonSelect } from '../../shared/RadioButtonSelect.tsx';
+import { MANAGEMENT_STEPS } from '../types.ts';
 import { type SubagentConfig } from '@qwen-code/qwen-code-core';
-import { t } from '../../../../i18n/index.js';
+import { t } from '../../../../i18n/index.ts';
 
 interface ActionSelectionStepProps {
   selectedAgent: SubagentConfig | null;

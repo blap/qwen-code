@@ -5,16 +5,16 @@
  */
 
 import { useCallback, useMemo, useEffect } from 'react';
-import type { Suggestion } from '../components/SuggestionsDisplay.js';
-import type { CommandContext, SlashCommand } from '../commands/types.js';
-import type { TextBuffer } from '../components/shared/text-buffer.js';
-import { logicalPosToOffset } from '../components/shared/text-buffer.js';
-import { isSlashCommand } from '../utils/commandUtils.js';
-import { toCodePoints } from '../utils/textUtils.js';
-import { useAtCompletion } from './useAtCompletion.js';
-import { useSlashCompletion } from './useSlashCompletion.js';
+import type { Suggestion } from '../components/SuggestionsDisplay.tsx';
+import type { CommandContext, SlashCommand } from '../commands/types.ts';
+import type { TextBuffer } from '../components/shared/text-buffer.ts';
+import { logicalPosToOffset } from '../components/shared/text-buffer.ts';
+import { isSlashCommand } from '../utils/commandUtils.ts';
+import { toCodePoints } from '../utils/textUtils.ts';
+import { useAtCompletion } from './useAtCompletion.ts';
+import { useSlashCompletion } from './useSlashCompletion.ts';
 import type { Config } from '@qwen-code/qwen-code-core';
-import { useCompletion } from './useCompletion.js';
+import { useCompletion } from './useCompletion.ts';
 
 export enum CompletionMode {
   IDLE = 'IDLE',

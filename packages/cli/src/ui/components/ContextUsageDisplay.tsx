@@ -5,7 +5,7 @@
  */
 
 import { Text } from 'ink';
-import { theme } from '../semantic-colors.js';
+import { theme } from '../semantic-colors.ts';
 import { tokenLimit } from '@qwen-code/qwen-code-core';
 
 export const ContextUsageDisplay = ({

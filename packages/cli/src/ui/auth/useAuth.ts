@@ -13,14 +13,14 @@ import {
   logAuth,
 } from '@qwen-code/qwen-code-core';
 import { useCallback, useEffect, useState } from 'react';
-import type { LoadedSettings, SettingScope } from '../../config/settings.js';
-import type { OpenAICredentials } from '../components/OpenAIKeyPrompt.js';
-import { useQwenAuth } from '../hooks/useQwenAuth.js';
-import { AuthState, MessageType } from '../types.js';
-import type { HistoryItem } from '../types.js';
-import { t } from '../../i18n/index.js';
+import type { LoadedSettings, SettingScope } from '../../config/settings.ts';
+import type { OpenAICredentials } from '../components/OpenAIKeyPrompt.tsx';
+import { useQwenAuth } from '../hooks/useQwenAuth.ts';
+import { AuthState, MessageType } from '../types.ts';
+import type { HistoryItem } from '../types.ts';
+import { t } from '../../i18n/index.ts';
 
-export type { QwenAuthState } from '../hooks/useQwenAuth.js';
+export type { QwenAuthState } from '../hooks/useQwenAuth.ts';
 
 export const useAuthCommand = (
   settings: LoadedSettings,

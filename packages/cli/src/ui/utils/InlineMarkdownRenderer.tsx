@@ -6,7 +6,7 @@
 
 import React from 'react';
 import { Text } from 'ink';
-import { theme } from '../semantic-colors.js';
+import { theme } from '../semantic-colors.ts';
 import stringWidth from 'string-width';
 
 // Constants for Markdown parsing

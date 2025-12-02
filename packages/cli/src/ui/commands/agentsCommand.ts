@@ -8,8 +8,8 @@ import {
   CommandKind,
   type SlashCommand,
   type OpenDialogActionReturn,
-} from './types.js';
-import { t } from '../../i18n/index.js';
+} from './types.ts';
+import { t } from '../../i18n/index.ts';
 
 export const agentsCommand: SlashCommand = {
   name: 'agents',

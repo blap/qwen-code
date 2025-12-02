@@ -6,23 +6,23 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type { Mock } from 'vitest';
-import type { ConfigParameters, SandboxConfig } from './config.js';
-import { Config, ApprovalMode } from './config.js';
+import type { ConfigParameters, SandboxConfig } from './config.ts';
+import { Config, ApprovalMode } from './config.ts';
 import * as path from 'node:path';
-import { setGeminiMdFilename as mockSetGeminiMdFilename } from '../tools/memoryTool.js';
+import { setGeminiMdFilename as mockSetGeminiMdFilename } from '../tools/memoryTool.ts';
 import {
   DEFAULT_TELEMETRY_TARGET,
   DEFAULT_OTLP_ENDPOINT,
   QwenLogger,
-} from '../telemetry/index.js';
-import type { ContentGeneratorConfig } from '../core/contentGenerator.js';
-import { DEFAULT_DASHSCOPE_BASE_URL } from '../core/openaiContentGenerator/constants.js';
+} from '../telemetry/index.ts';
+import type { ContentGeneratorConfig } from '../core/contentGenerator.ts';
+import { DEFAULT_DASHSCOPE_BASE_URL } from '../core/openaiContentGenerator/constants.ts';
 import {
   AuthType,
   createContentGeneratorConfig,
-} from '../core/contentGenerator.js';
-import { GeminiClient } from '../core/client.js';
-import { GitService } from '../services/gitService.js';
+} from '../core/contentGenerator.ts';
+import { GeminiClient } from '../core/client.ts';
+import { GitService } from '../services/gitService.ts';
 
 vi.mock('fs', async (importOriginal) => {
   const actual = await importOriginal<typeof import('fs')>();
@@ -36,14 +36,14 @@ vi.mock('fs', async (importOriginal) => {
   };
 });
 
-import { ShellTool } from '../tools/shell.js';
-import { ReadFileTool } from '../tools/read-file.js';
-import { GrepTool } from '../tools/grep.js';
-import { canUseRipgrep } from '../utils/ripgrepUtils.js';
-import { RipGrepTool } from '../tools/ripGrep.js';
-import { logRipgrepFallback } from '../telemetry/loggers.js';
-import { RipgrepFallbackEvent } from '../telemetry/types.js';
-import { ToolRegistry } from '../tools/tool-registry.js';
+import { ShellTool } from '../tools/shell.ts';
+import { ReadFileTool } from '../tools/read-file.ts';
+import { GrepTool } from '../tools/grep.ts';
+import { canUseRipgrep } from '../utils/ripgrepUtils.ts';
+import { RipGrepTool } from '../tools/ripGrep.ts';
+import { logRipgrepFallback } from '../telemetry/loggers.ts';
+import { RipgrepFallbackEvent } from '../telemetry/types.ts';
+import { ToolRegistry } from '../tools/tool-registry.ts';
 
 function createToolMock(toolName: string) {
   const ToolMock = vi.fn();
@@ -170,9 +170,9 @@ vi.mock('../ide/ide-client.js', () => ({
   },
 }));
 
-import { BaseLlmClient } from '../core/baseLlmClient.js';
-import { tokenLimit } from '../core/tokenLimits.js';
-import { uiTelemetryService } from '../telemetry/index.js';
+import { BaseLlmClient } from '../core/baseLlmClient.ts';
+import { tokenLimit } from '../core/tokenLimits.ts';
+import { uiTelemetryService } from '../telemetry/index.ts';
 
 vi.mock('../core/baseLlmClient.js');
 vi.mock('../core/tokenLimits.js', () => ({

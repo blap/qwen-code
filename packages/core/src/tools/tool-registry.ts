@@ -10,17 +10,17 @@ import type {
   ToolResult,
   ToolResultDisplay,
   ToolInvocation,
-} from './tools.js';
-import { Kind, BaseDeclarativeTool, BaseToolInvocation } from './tools.js';
+} from './tools.ts';
+import { Kind, BaseDeclarativeTool, BaseToolInvocation } from './tools.ts';
 import type { Config } from '../config/config.js';
 import { spawn } from 'node:child_process';
 import { StringDecoder } from 'node:string_decoder';
-import { connectAndDiscover } from './mcp-client.js';
-import { McpClientManager } from './mcp-client-manager.js';
-import { DiscoveredMCPTool } from './mcp-tool.js';
+import { connectAndDiscover } from './mcp-client.ts';
+import { McpClientManager } from './mcp-client-manager.ts';
+import { DiscoveredMCPTool } from './mcp-tool.ts';
 import { parse } from 'shell-quote';
-import { ToolErrorType } from './tool-error.js';
-import { safeJsonStringify } from '../utils/safeJsonStringify.js';
+import { ToolErrorType } from './tool-error.ts';
+import { safeJsonStringify } from '../utils/safeJsonStringify.ts';
 import type { EventEmitter } from 'node:events';
 
 type ToolParams = Record<string, unknown>;

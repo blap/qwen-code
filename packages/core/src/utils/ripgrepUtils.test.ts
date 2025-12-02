@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { getBuiltinRipgrep } from './ripgrepUtils.js';
+import { getBuiltinRipgrep } from './ripgrepUtils.ts';
 import path from 'node:path';
 
 describe('ripgrepUtils', () => {

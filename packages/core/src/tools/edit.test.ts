@@ -9,7 +9,7 @@
 const mockGenerateJson = vi.hoisted(() => vi.fn());
 const mockOpenDiff = vi.hoisted(() => vi.fn());
 
-import { IdeClient } from '../ide/ide-client.js';
+import { IdeClient } from '../ide/ide-client.ts';
 
 vi.mock('../ide/ide-client.js', () => ({
   IdeClient: {
@@ -27,18 +27,18 @@ vi.mock('../telemetry/loggers.js', () => ({
 
 import type { Mock } from 'vitest';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import type { EditToolParams } from './edit.js';
-import { applyReplacement, EditTool } from './edit.js';
-import type { FileDiff } from './tools.js';
-import { ToolConfirmationOutcome } from './tools.js';
-import { ToolErrorType } from './tool-error.js';
+import type { EditToolParams } from './edit.ts';
+import { applyReplacement, EditTool } from './edit.ts';
+import type { FileDiff } from './tools.ts';
+import { ToolConfirmationOutcome } from './tools.ts';
+import { ToolErrorType } from './tool-error.ts';
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
-import type { Config } from '../config/config.js';
-import { ApprovalMode } from '../config/config.js';
-import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.js';
-import { StandardFileSystemService } from '../services/fileSystemService.js';
+import type { Config } from '../config/config.ts';
+import { ApprovalMode } from '../config/config.ts';
+import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.ts';
+import { StandardFileSystemService } from '../services/fileSystemService.ts';
 
 describe('EditTool', () => {
   let tool: EditTool;

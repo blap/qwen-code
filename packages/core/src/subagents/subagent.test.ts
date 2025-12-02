@@ -38,8 +38,8 @@ import type {
   PromptConfig,
   RunConfig,
   ToolConfig,
-} from './types.js';
-import { SubagentTerminateMode } from './types.js';
+} from './types.ts';
+import { SubagentTerminateMode } from './types.ts';
 
 vi.mock('../core/geminiChat.js');
 vi.mock('../core/contentGenerator.js');
@@ -652,69 +652,75 @@ describe('subagent.ts', () => {
         expect(scope.getTerminateMode()).toBe(SubagentTerminateMode.MAX_TURNS);
       });
 
-      it.skip('should terminate with TIMEOUT if the time limit is reached during an LLM call', async () => {
-        // Use fake timers to reliably test timeouts
-        vi.useFakeTimers();
+      it.todo(
+        'should terminate with TIMEOUT if the time limit is reached during an LLM call',
+        async () => {
+          // Use fake timers to reliably test timeouts
+          vi.useFakeTimers();
 
-        const { config } = await createMockConfig();
-        const runConfig: RunConfig = { max_time_minutes: 5, max_turns: 100 };
+          const { config } = await createMockConfig();
+          const runConfig: RunConfig = { max_time_minutes: 5, max_turns: 100 };
 
-        // We need to control the resolution of the sendMessageStream promise to advance the timer during execution.
-        let resolveStream: (
-          value: AsyncGenerator<unknown, void, unknown>,
-        ) => void;
-        const streamPromise = new Promise<
-          AsyncGenerator<unknown, void, unknown>
-        >((resolve) => {
+          // We need to control the resolution of the sendMessageStream promise to advance the timer during execution.
+          let resolveStream: (
+            value: AsyncGenerator<unknown, void, unknown>,
+          ) => void;
+          const streamPromise = new Promise<
+            AsyncGenerator<unknown, void, unknown>
+          >((resolve) => {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            resolveStream = resolve as any;
+          });
+
+          // The LLM call will hang until we resolve the promise.
+          mockSendMessageStream.mockReturnValue(streamPromise);
+
+          const scope = await SubAgentScope.create(
+            'test-agent',
+            config,
+            promptConfig,
+            defaultModelConfig,
+            runConfig,
+          );
+
+          const runPromise = scope.runNonInteractive(new ContextState());
+
+          // Advance time beyond the limit (6 minutes) while the agent is awaiting the LLM response.
+          await vi.advanceTimersByTimeAsync(6 * 60 * 1000);
+
+          // Now resolve the stream. The model returns 'stop'.
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          resolveStream = resolve as any;
-        });
+          resolveStream!(createMockStream(['stop'])() as any);
 
-        // The LLM call will hang until we resolve the promise.
-        mockSendMessageStream.mockReturnValue(streamPromise);
+          await runPromise;
 
-        const scope = await SubAgentScope.create(
-          'test-agent',
-          config,
-          promptConfig,
-          defaultModelConfig,
-          runConfig,
-        );
+          expect(scope.getTerminateMode()).toBe(SubagentTerminateMode.TIMEOUT);
+          expect(mockSendMessageStream).toHaveBeenCalledTimes(1);
 
-        const runPromise = scope.runNonInteractive(new ContextState());
+          vi.useRealTimers();
+        },
+      );
 
-        // Advance time beyond the limit (6 minutes) while the agent is awaiting the LLM response.
-        await vi.advanceTimersByTimeAsync(6 * 60 * 1000);
+      it.todo(
+        'should terminate with ERROR if the model call throws',
+        async () => {
+          const { config } = await createMockConfig();
+          mockSendMessageStream.mockRejectedValue(new Error('API Failure'));
 
-        // Now resolve the stream. The model returns 'stop'.
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        resolveStream!(createMockStream(['stop'])() as any);
+          const scope = await SubAgentScope.create(
+            'test-agent',
+            config,
+            promptConfig,
+            defaultModelConfig,
+            defaultRunConfig,
+          );
 
-        await runPromise;
-
-        expect(scope.getTerminateMode()).toBe(SubagentTerminateMode.TIMEOUT);
-        expect(mockSendMessageStream).toHaveBeenCalledTimes(1);
-
-        vi.useRealTimers();
-      });
-
-      it.skip('should terminate with ERROR if the model call throws', async () => {
-        const { config } = await createMockConfig();
-        mockSendMessageStream.mockRejectedValue(new Error('API Failure'));
-
-        const scope = await SubAgentScope.create(
-          'test-agent',
-          config,
-          promptConfig,
-          defaultModelConfig,
-          defaultRunConfig,
-        );
-
-        await expect(
-          scope.runNonInteractive(new ContextState()),
-        ).rejects.toThrow('API Failure');
-        expect(scope.getTerminateMode()).toBe(SubagentTerminateMode.ERROR);
-      });
+          await expect(
+            scope.runNonInteractive(new ContextState()),
+          ).rejects.toThrow('API Failure');
+          expect(scope.getTerminateMode()).toBe(SubagentTerminateMode.ERROR);
+        },
+      );
     });
   });
 });

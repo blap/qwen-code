@@ -8,17 +8,17 @@
 import type { Mock, MockInstance } from 'vitest';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
-import { useGeminiStream } from './useGeminiStream.js';
-import { useKeypress } from './useKeypress.js';
-import * as atCommandProcessor from './atCommandProcessor.js';
+import { useGeminiStream } from './useGeminiStream.ts';
+import { useKeypress } from './useKeypress.ts';
+import * as atCommandProcessor from './atCommandProcessor.ts';
 import type {
   TrackedToolCall,
   TrackedCompletedToolCall,
   TrackedExecutingToolCall,
   TrackedCancelledToolCall,
   TrackedWaitingToolCall,
-} from './useReactToolScheduler.js';
-import { useReactToolScheduler } from './useReactToolScheduler.js';
+} from './useReactToolScheduler.ts';
+import { useReactToolScheduler } from './useReactToolScheduler.ts';
 import type {
   Config,
   EditorType,
@@ -33,10 +33,10 @@ import {
   ToolConfirmationOutcome,
 } from '@qwen-code/qwen-code-core';
 import type { Part, PartListUnion } from '@google/genai';
-import type { UseHistoryManagerReturn } from './useHistoryManager.js';
-import type { HistoryItem, SlashCommandProcessorResult } from '../types.js';
-import { MessageType, StreamingState } from '../types.js';
-import type { LoadedSettings } from '../../config/settings.js';
+import type { UseHistoryManagerReturn } from './useHistoryManager.ts';
+import type { HistoryItem, SlashCommandProcessorResult } from '../types.ts';
+import { MessageType, StreamingState } from '../types.ts';
+import type { LoadedSettings } from '../../config/settings.ts';
 
 // --- MOCKS ---
 const mockSendMessageStream = vi

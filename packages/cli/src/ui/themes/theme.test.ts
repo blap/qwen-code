@@ -5,8 +5,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import * as themeModule from './theme.js';
-import { themeManager } from './theme-manager.js';
+import * as themeModule from './theme.ts';
+import { themeManager } from './theme-manager.ts';
 
 const { validateCustomTheme } = themeModule;
 type CustomTheme = themeModule.CustomTheme;

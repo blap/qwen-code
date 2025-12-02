@@ -6,13 +6,13 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { EOL } from 'node:os';
-import { ToolConfirmationMessage } from './ToolConfirmationMessage.js';
+import { ToolConfirmationMessage } from './ToolConfirmationMessage.tsx';
 import type {
   ToolCallConfirmationDetails,
   Config,
 } from '@qwen-code/qwen-code-core';
-import { renderWithProviders } from '../../../test-utils/render.js';
-import type { LoadedSettings } from '../../../config/settings.js';
+import { renderWithProviders } from '../../../test-utils/render.tsx';
+import type { LoadedSettings } from '../../../config/settings.ts';
 
 describe('ToolConfirmationMessage', () => {
   const mockConfig = {

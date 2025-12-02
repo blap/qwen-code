@@ -11,7 +11,7 @@ import {
   getGitRepoRoot,
   getLatestGitHubRelease,
   getGitHubRepoInfo,
-} from './gitUtils.js';
+} from './gitUtils.ts';
 
 vi.mock('child_process');
 

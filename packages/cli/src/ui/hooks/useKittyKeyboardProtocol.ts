@@ -8,7 +8,7 @@ import { useState } from 'react';
 import {
   isKittyProtocolEnabled,
   isKittyProtocolSupported,
-} from '../utils/kittyProtocolDetector.js';
+} from '../utils/kittyProtocolDetector.ts';
 
 export interface KittyProtocolStatus {
   supported: boolean;

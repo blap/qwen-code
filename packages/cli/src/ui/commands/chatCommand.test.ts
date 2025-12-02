@@ -11,20 +11,20 @@ import type {
   MessageActionReturn,
   SlashCommand,
   CommandContext,
-} from './types.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
+} from './types.ts';
+import { createMockCommandContext } from '..../test-utilsmockCommandContext.ts';
 import type { Content } from '@google/genai';
 import type { GeminiClient } from '@qwen-code/qwen-code-core';
 
 import * as fsPromises from 'node:fs/promises';
-import { chatCommand, serializeHistoryToMarkdown } from './chatCommand.js';
+import { chatCommand, serializeHistoryToMarkdown } from './chatCommand.ts';
 import type { Stats } from 'node:fs';
-import type { HistoryItemWithoutId } from '../types.js';
+import type { HistoryItemWithoutId } from '../types.ts';
 import path from 'node:path';
 
 vi.mock('fs/promises', () => ({
   stat: vi.fn(),
-  readdir: vi.fn().mockResolvedValue(['file1.txt', 'file2.txt'] as string[]),
+  readdir: vi.fn().mockResolvedValue(['file1.txt', 'file2.txt']),
   writeFile: vi.fn(),
 }));
 

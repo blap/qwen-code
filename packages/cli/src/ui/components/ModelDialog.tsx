@@ -12,15 +12,15 @@ import {
   ModelSlashCommandEvent,
   logModelSlashCommand,
 } from '@qwen-code/qwen-code-core';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { theme } from '../semantic-colors.js';
-import { DescriptiveRadioButtonSelect } from './shared/DescriptiveRadioButtonSelect.js';
-import { ConfigContext } from '../contexts/ConfigContext.js';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { theme } from '../semantic-colors.ts';
+import { DescriptiveRadioButtonSelect } from './shared/DescriptiveRadioButtonSelect.tsx';
+import { ConfigContext } from '../contexts/ConfigContext.tsx';
 import {
   getAvailableModelsForAuthType,
   MAINLINE_CODER,
-} from '../models/availableModels.js';
-import { t } from '../../i18n/index.js';
+} from '../models/availableModels.ts';
+import { t } from '../../i18n/index.ts';
 
 interface ModelDialogProps {
   onClose: () => void;

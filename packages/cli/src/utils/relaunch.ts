@@ -5,7 +5,7 @@
  */
 
 import { spawn } from 'node:child_process';
-import { RELAUNCH_EXIT_CODE } from './processUtils.js';
+import { RELAUNCH_EXIT_CODE } from './processUtils.ts';
 
 export async function relaunchOnExitCode(runner: () => Promise<number>) {
   while (true) {

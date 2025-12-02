@@ -5,10 +5,10 @@
  */
 
 import { GoogleAuth } from 'google-auth-library';
-import { GoogleCredentialProvider } from './google-auth-provider.js';
+import { GoogleCredentialProvider } from './google-auth-provider.ts';
 import type { Mock } from 'vitest';
 import { vi, describe, beforeEach, it, expect } from 'vitest';
-import type { MCPServerConfig } from '../config/config.js';
+import type { MCPServerConfig } from '../config/config.ts';
 
 vi.mock('google-auth-library');
 

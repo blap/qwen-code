@@ -6,16 +6,16 @@
 
 import { render, cleanup } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { ModelDialog } from './ModelDialog.js';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { DescriptiveRadioButtonSelect } from './shared/DescriptiveRadioButtonSelect.js';
-import { ConfigContext } from '../contexts/ConfigContext.js';
+import { ModelDialog } from './ModelDialog.tsx';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { DescriptiveRadioButtonSelect } from './shared/DescriptiveRadioButtonSelect.tsx';
+import { ConfigContext } from '../contexts/ConfigContext.tsx';
 import type { Config } from '@qwen-code/qwen-code-core';
 import {
   AVAILABLE_MODELS_QWEN,
   MAINLINE_CODER,
   MAINLINE_VLM,
-} from '../models/availableModels.js';
+} from '../models/availableModels.ts';
 
 vi.mock('../hooks/useKeypress.js', () => ({
   useKeypress: vi.fn(),

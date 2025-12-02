@@ -6,12 +6,12 @@
 
 import type React from 'react';
 import { Box } from 'ink';
-import { Notifications } from '../components/Notifications.js';
-import { MainContent } from '../components/MainContent.js';
-import { DialogManager } from '../components/DialogManager.js';
-import { Composer } from '../components/Composer.js';
-import { ExitWarning } from '../components/ExitWarning.js';
-import { useUIState } from '../contexts/UIStateContext.js';
+import { Notifications } from '../components/Notifications.tsx';
+import { MainContent } from '../components/MainContent.tsx';
+import { DialogManager } from '../components/DialogManager.tsx';
+import { Composer } from '../components/Composer.tsx';
+import { ExitWarning } from '../components/ExitWarning.tsx';
+import { useUIState } from '../contexts/UIStateContext.tsx';
 
 export const DefaultAppLayout: React.FC<{ width?: string }> = ({
   width = '90%',

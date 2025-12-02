@@ -6,15 +6,15 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { waitFor } from '@testing-library/react';
-import { renderWithProviders } from '../../../test-utils/render.js';
+import { renderWithProviders } from '../../../test-utils/render.tsx';
 import {
   BaseSelectionList,
   type BaseSelectionListProps,
   type RenderItemContext,
-} from './BaseSelectionList.js';
-import { useSelectionList } from '../../hooks/useSelectionList.js';
+} from './BaseSelectionList.tsx';
+import { useSelectionList } from '../../hooks/useSelectionList.ts';
 import { Text } from 'ink';
-import type { theme } from '../../semantic-colors.js';
+import type { theme } from '../../semantic-colors.ts';
 
 vi.mock('../../hooks/useSelectionList.js');
 
@@ -330,25 +330,28 @@ describe('BaseSelectionList', () => {
       expect(output).not.toContain('Item 5');
     });
 
-    it.skip('should scroll up when activeIndex moves before the visible window', async () => {
-      const { updateActiveIndex, lastFrame } = renderScrollableList(0);
+    it.todo(
+      'should scroll up when activeIndex moves before the visible window',
+      async () => {
+        const { updateActiveIndex, lastFrame } = renderScrollableList(0);
 
-      await updateActiveIndex(4);
+        await updateActiveIndex(4);
 
-      let output = lastFrame();
-      expect(output).toContain('Item 3'); // Should see items 3, 4, 5
-      expect(output).toContain('Item 5');
-      expect(output).not.toContain('Item 2');
+        let output = lastFrame();
+        expect(output).toContain('Item 3'); // Should see items 3, 4, 5
+        expect(output).toContain('Item 5');
+        expect(output).not.toContain('Item 2');
 
-      // Now test scrolling up: move to index 1 (Item 2)
-      // This should trigger scroll up to show items 2, 3, 4
-      await updateActiveIndex(1);
+        // Now test scrolling up: move to index 1 (Item 2)
+        // This should trigger scroll up to show items 2, 3, 4
+        await updateActiveIndex(1);
 
-      output = lastFrame();
-      expect(output).toContain('Item 2');
-      expect(output).toContain('Item 4');
-      expect(output).not.toContain('Item 5'); // Item 5 should no longer be visible
-    });
+        output = lastFrame();
+        expect(output).toContain('Item 2');
+        expect(output).toContain('Item 4');
+        expect(output).not.toContain('Item 5'); // Item 5 should no longer be visible
+      },
+    );
 
     it('should pin the scroll offset to the end if selection starts near the end', async () => {
       // List length 10. Max items 3. Active index 9 (last item).

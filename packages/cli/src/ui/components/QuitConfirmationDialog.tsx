@@ -6,13 +6,13 @@
 
 import { Box, Text } from 'ink';
 import type React from 'react';
-import { Colors } from '../colors.js';
+import { Colors } from '../colors.ts';
 import {
   RadioButtonSelect,
   type RadioSelectItem,
-} from './shared/RadioButtonSelect.js';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { t } from '../../i18n/index.js';
+} from './shared/RadioButtonSelect.tsx';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { t } from '../../i18n/index.ts';
 
 export enum QuitChoice {
   CANCEL = 'cancel',

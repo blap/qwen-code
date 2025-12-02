@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { OverflowProvider } from '../../contexts/OverflowContext.js';
+import { OverflowProvider } from '../../contexts/OverflowContext.tsx';
 import { render } from 'ink-testing-library';
-import { DiffRenderer } from './DiffRenderer.js';
-import * as CodeColorizer from '../../utils/CodeColorizer.js';
+import { DiffRenderer } from './DiffRenderer.tsx';
+import * as CodeColorizer from '../../utils/CodeColorizer.tsx';
 import { vi } from 'vitest';
 
 describe('<OverflowProvider><DiffRenderer /></OverflowProvider>', () => {

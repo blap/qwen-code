@@ -13,7 +13,7 @@ import {
   getFunctionCallsFromPartsAsJson,
   getStructuredResponse,
   getStructuredResponseFromParts,
-} from './generateContentResponseUtilities.js';
+} from './generateContentResponseUtilities.ts';
 import type {
   GenerateContentResponse,
   Part,

@@ -5,9 +5,9 @@
  */
 
 import { useCallback } from 'react';
-import { SettingScope } from '../../config/settings.js';
+import { SettingScope } from '../../config/settings.ts';
 import type { AuthType, ApprovalMode } from '@qwen-code/qwen-code-core';
-import type { OpenAICredentials } from '../components/OpenAIKeyPrompt.js';
+import type { OpenAICredentials } from '../components/OpenAIKeyPrompt.tsx';
 
 export interface DialogCloseOptions {
   // Theme dialog

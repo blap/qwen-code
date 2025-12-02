@@ -9,14 +9,14 @@ import path from 'node:path';
 import fs from 'node:fs/promises';
 
 import { vi, describe, expect, it, afterEach, beforeEach } from 'vitest';
-import * as gitUtils from '../../utils/gitUtils.js';
+import * as gitUtils from '../../utils/gitUtils.ts';
 import {
   setupGithubCommand,
   updateGitignore,
   GITHUB_WORKFLOW_PATHS,
-} from './setupGithubCommand.js';
-import type { CommandContext, ToolActionReturn } from './types.js';
-import * as commandUtils from '../utils/commandUtils.js';
+} from './setupGithubCommand.ts';
+import type { CommandContext, ToolActionReturn } from './types.ts';
+import * as commandUtils from '../utils/commandUtils.ts';
 
 vi.mock('child_process');
 
@@ -110,11 +110,11 @@ describe('setupGithubCommand', async () => {
       .catch(() => false);
     expect(gitignoreExists).toBe(true);
 
-    if (gitignoreExists) {
-      const gitignoreContent = await fs.readFile(gitignorePath, 'utf8');
-      expect(gitignoreContent).toContain('.gemini/');
-      expect(gitignoreContent).toContain('gha-creds-*.json');
-    }
+    const gitignoreContent = gitignoreExists
+      ? await fs.readFile(gitignorePath, 'utf8')
+      : '';
+    expect(gitignoreContent).toContain('.gemini/');
+    expect(gitignoreContent).toContain('gha-creds-*.json');
   });
 });
 

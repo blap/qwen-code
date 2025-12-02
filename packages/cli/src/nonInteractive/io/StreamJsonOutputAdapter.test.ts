@@ -11,7 +11,7 @@ import type {
 } from '@qwen-code/qwen-code-core';
 import { GeminiEventType } from '@qwen-code/qwen-code-core';
 import type { Part } from '@google/genai';
-import { StreamJsonOutputAdapter } from './StreamJsonOutputAdapter.js';
+import { StreamJsonOutputAdapter } from './StreamJsonOutputAdapter.ts';
 
 function createMockConfig(): Config {
   return {
@@ -715,13 +715,16 @@ describe('StreamJsonOutputAdapter', () => {
 
       expect(parsed.type).toBe('user');
       expect(Array.isArray(parsed.message.content)).toBe(true);
-      if (Array.isArray(parsed.message.content)) {
-        expect(parsed.message.content).toHaveLength(1);
-        expect(parsed.message.content[0]).toEqual({
-          type: 'text',
-          text: 'Hello user',
-        });
-      }
+      const contentArray = Array.isArray(parsed.message.content)
+        ? parsed.message.content
+        : undefined;
+      const firstContent = contentArray ? contentArray[0] : undefined;
+
+      expect(contentArray).toHaveLength(1);
+      expect(firstContent).toEqual({
+        type: 'text',
+        text: 'Hello user',
+      });
     });
 
     it('should handle parent_tool_use_id', () => {
@@ -870,21 +873,23 @@ describe('StreamJsonOutputAdapter', () => {
       expect(deltaCalls.length).toBeGreaterThan(0);
       // The second delta event should have message_id (after messageStarted becomes true)
       // message_id is added to the event object, so check parsed.event.message_id
-      if (deltaCalls.length > 1) {
+      const hasMultipleDeltas = deltaCalls.length > 1;
+      let message_id: unknown;
+
+      if (hasMultipleDeltas) {
         const secondDelta = JSON.parse(
           (deltaCalls[1] as unknown[])[0] as string,
         );
-        // message_id is on the enriched event object
-        expect(
-          secondDelta.event.message_id || secondDelta.message_id,
-        ).toBeTruthy();
+        message_id = secondDelta.event.message_id || secondDelta.message_id;
       } else {
         // If only one delta, check if message_id exists
         const delta = JSON.parse((deltaCalls[0] as unknown[])[0] as string);
         // message_id is added when messageStarted is true
         // First event may or may not have it, but subsequent ones should
-        expect(delta.event.message_id || delta.message_id).toBeTruthy();
+        message_id = delta.event.message_id || delta.message_id;
       }
+
+      expect(message_id).toBeTruthy();
     });
   });
 

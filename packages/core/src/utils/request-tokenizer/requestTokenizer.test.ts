@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { DefaultRequestTokenizer } from './requestTokenizer.js';
+import { DefaultRequestTokenizer } from './requestTokenizer.ts';
 import type { CountTokensParameters } from '@google/genai';
 
 describe('DefaultRequestTokenizer', () => {

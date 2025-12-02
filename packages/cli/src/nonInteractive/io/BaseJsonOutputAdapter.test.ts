@@ -17,7 +17,7 @@ import type {
   CLIMessage,
   CLIAssistantMessage,
   ContentBlock,
-} from '../types.js';
+} from '../types.ts';
 import {
   BaseJsonOutputAdapter,
   type MessageState,
@@ -27,7 +27,7 @@ import {
   toolResultContent,
   extractTextFromBlocks,
   createExtendedUsage,
-} from './BaseJsonOutputAdapter.js';
+} from './BaseJsonOutputAdapter.ts';
 
 /**
  * Test implementation of BaseJsonOutputAdapter for unit testing.
@@ -862,17 +862,21 @@ describe('BaseJsonOutputAdapter', () => {
       expect(adapter.emittedMessages).toHaveLength(1);
       const message = adapter.emittedMessages[0];
       expect(message.type).toBe('user');
-      if (message.type === 'user') {
-        expect(Array.isArray(message.message.content)).toBe(true);
-        if (Array.isArray(message.message.content)) {
-          expect(message.message.content).toHaveLength(1);
-          expect(message.message.content[0]).toEqual({
-            type: 'text',
-            text: 'Hello user',
-          });
-        }
-        expect(message.parent_tool_use_id).toBeNull();
-      }
+      const isUserType = message.type === 'user';
+      const contentArray = isUserType ? message.message.content : undefined;
+      const isArray = contentArray ? Array.isArray(contentArray) : false;
+      const firstContent =
+        isArray && contentArray ? contentArray[0] : undefined;
+      const parentId = isUserType ? message.parent_tool_use_id : null;
+
+      expect(isUserType).toBe(true);
+      expect(isArray).toBe(true);
+      expect(contentArray).toHaveLength(1);
+      expect(firstContent).toEqual({
+        type: 'text',
+        text: 'Hello user',
+      });
+      expect(parentId).toBeNull();
     });
 
     it('should handle multiple parts and merge into single text block', () => {
@@ -881,13 +885,19 @@ describe('BaseJsonOutputAdapter', () => {
       adapter.emitUserMessage(parts);
 
       const message = adapter.emittedMessages[0];
-      if (message.type === 'user' && Array.isArray(message.message.content)) {
-        expect(message.message.content).toHaveLength(1);
-        expect(message.message.content[0]).toEqual({
-          type: 'text',
-          text: 'Hello World',
-        });
-      }
+      const isUserType = message.type === 'user';
+      const contentArray = isUserType ? message.message.content : undefined;
+      const isArray = contentArray ? Array.isArray(contentArray) : false;
+      const firstContent =
+        isArray && contentArray ? contentArray[0] : undefined;
+
+      expect(isUserType).toBe(true);
+      expect(isArray).toBe(true);
+      expect(contentArray).toHaveLength(1);
+      expect(firstContent).toEqual({
+        type: 'text',
+        text: 'Hello World',
+      });
     });
 
     it('should handle non-text parts by converting to text blocks', () => {
@@ -899,16 +909,21 @@ describe('BaseJsonOutputAdapter', () => {
       adapter.emitUserMessage(parts);
 
       const message = adapter.emittedMessages[0];
-      if (message.type === 'user' && Array.isArray(message.message.content)) {
-        expect(message.message.content.length).toBeGreaterThan(0);
-        const textBlock = message.message.content.find(
-          (block) => block.type === 'text',
-        );
-        expect(textBlock).toBeDefined();
-        if (textBlock && textBlock.type === 'text') {
-          expect(textBlock.text).toContain('Hello');
-        }
-      }
+      const isUserType = message.type === 'user';
+      const contentArray = isUserType ? message.message.content : undefined;
+      const isArray = contentArray ? Array.isArray(contentArray) : false;
+      const textBlock =
+        isArray && contentArray && Array.isArray(contentArray)
+          ? contentArray.find((block) => block.type === 'text')
+          : undefined;
+      const textBlockText =
+        textBlock && textBlock.type === 'text' ? textBlock.text : '';
+
+      expect(isUserType).toBe(true);
+      expect(isArray).toBe(true);
+      expect(contentArray?.length).toBeGreaterThan(0);
+      expect(textBlock).toBeDefined();
+      expect(textBlockText).toContain('Hello');
     });
   });
 
@@ -934,18 +949,35 @@ describe('BaseJsonOutputAdapter', () => {
       expect(adapter.emittedMessages).toHaveLength(1);
       const message = adapter.emittedMessages[0];
       expect(message.type).toBe('user');
-      if (message.type === 'user') {
-        expect(message.message.content).toHaveLength(1);
-        const block = message.message.content[0];
-        if (typeof block === 'object' && block !== null && 'type' in block) {
-          expect(block.type).toBe('tool_result');
-          if (block.type === 'tool_result') {
-            expect(block.tool_use_id).toBe('tool-1');
-            expect(block.content).toBe('Tool executed successfully');
-            expect(block.is_error).toBe(false);
-          }
-        }
-      }
+      const isUserType = message.type === 'user';
+      const content = isUserType ? message.message.content : undefined;
+      const firstBlock = content && content.length > 0 ? content[0] : undefined;
+      const hasTypeProperty =
+        firstBlock &&
+        typeof firstBlock === 'object' &&
+        firstBlock !== null &&
+        'type' in firstBlock;
+      const blockType = hasTypeProperty
+        ? (firstBlock as { type?: string }).type
+        : undefined;
+      const isToolResult = blockType === 'tool_result';
+      const toolUseId = isToolResult
+        ? (firstBlock as { tool_use_id?: string }).tool_use_id
+        : undefined;
+      const blockContent = isToolResult
+        ? (firstBlock as { content?: string }).content
+        : undefined;
+      const isBlockError = isToolResult
+        ? (firstBlock as { is_error?: boolean }).is_error
+        : undefined;
+
+      expect(isUserType).toBe(true);
+      expect(content).toHaveLength(1);
+      expect(hasTypeProperty).toBe(true);
+      expect(blockType).toBe('tool_result');
+      expect(toolUseId).toBe('tool-1');
+      expect(blockContent).toBe('Tool executed successfully');
+      expect(isBlockError).toBe(false);
     });
 
     it('should mark error tool results', () => {
@@ -967,14 +999,26 @@ describe('BaseJsonOutputAdapter', () => {
       adapter.emitToolResult(request, response);
 
       const message = adapter.emittedMessages[0];
-      if (message.type === 'user') {
-        const block = message.message.content[0];
-        if (typeof block === 'object' && block !== null && 'type' in block) {
-          if (block.type === 'tool_result') {
-            expect(block.is_error).toBe(true);
-          }
-        }
-      }
+      const isUserType = message.type === 'user';
+      const content = isUserType ? message.message.content : undefined;
+      const firstBlock = content && content.length > 0 ? content[0] : undefined;
+      const hasTypeProperty =
+        firstBlock &&
+        typeof firstBlock === 'object' &&
+        firstBlock !== null &&
+        'type' in firstBlock;
+      const blockType = hasTypeProperty
+        ? (firstBlock as { type?: string }).type
+        : undefined;
+      const isToolResult = blockType === 'tool_result';
+      const isBlockError = isToolResult
+        ? (firstBlock as { is_error?: boolean }).is_error
+        : undefined;
+
+      expect(isUserType).toBe(true);
+      expect(hasTypeProperty).toBe(true);
+      expect(blockType).toBe('tool_result');
+      expect(isBlockError).toBe(true);
     });
 
     it('should handle parentToolUseId', () => {
@@ -996,9 +1040,13 @@ describe('BaseJsonOutputAdapter', () => {
       adapter.emitToolResult(request, response, 'parent-tool-1');
 
       const message = adapter.emittedMessages[0];
-      if (message.type === 'user') {
-        expect(message.parent_tool_use_id).toBe('parent-tool-1');
-      }
+      const isUserType = message.type === 'user';
+      const parentToolUseId = isUserType
+        ? message.parent_tool_use_id
+        : undefined;
+
+      expect(isUserType).toBe(true);
+      expect(parentToolUseId).toBe('parent-tool-1');
     });
   });
 
@@ -1009,19 +1057,24 @@ describe('BaseJsonOutputAdapter', () => {
       expect(adapter.emittedMessages).toHaveLength(1);
       const message = adapter.emittedMessages[0];
       expect(message.type).toBe('system');
-      if (message.type === 'system') {
-        expect(message.subtype).toBe('test_subtype');
-        expect(message.data).toEqual({ data: 'value' });
-      }
+      const isSystemType = message.type === 'system';
+      const subtype = isSystemType ? message.subtype : undefined;
+      const data = isSystemType ? message.data : undefined;
+
+      expect(isSystemType).toBe(true);
+      expect(subtype).toBe('test_subtype');
+      expect(data).toEqual({ data: 'value' });
     });
 
     it('should handle system message without data', () => {
       adapter.emitSystemMessage('test_subtype');
 
       const message = adapter.emittedMessages[0];
-      if (message.type === 'system') {
-        expect(message.subtype).toBe('test_subtype');
-      }
+      const isSystemType = message.type === 'system';
+      const subtype = isSystemType ? message.subtype : undefined;
+
+      expect(isSystemType).toBe(true);
+      expect(subtype).toBe('test_subtype');
     });
   });
 
@@ -1049,13 +1102,19 @@ describe('BaseJsonOutputAdapter', () => {
 
       expect(result.type).toBe('result');
       expect(result.is_error).toBe(false);
-      if (!result.is_error) {
-        expect(result.subtype).toBe('success');
-        expect(result.result).toBe('Response text');
-        expect(result.duration_ms).toBe(1000);
-        expect(result.duration_api_ms).toBe(800);
-        expect(result.num_turns).toBe(1);
-      }
+      const isNotError = !result.is_error;
+      const subtype = isNotError ? result.subtype : undefined;
+      const resultText = isNotError ? result.result : undefined;
+      const durationMs = isNotError ? result.duration_ms : undefined;
+      const durationApiMs = isNotError ? result.duration_api_ms : undefined;
+      const numTurns = isNotError ? result.num_turns : undefined;
+
+      expect(isNotError).toBe(true);
+      expect(subtype).toBe('success');
+      expect(resultText).toBe('Response text');
+      expect(durationMs).toBe(1000);
+      expect(durationApiMs).toBe(800);
+      expect(numTurns).toBe(1);
     });
 
     it('should build error result message', () => {
@@ -1071,10 +1130,13 @@ describe('BaseJsonOutputAdapter', () => {
 
       expect(result.type).toBe('result');
       expect(result.is_error).toBe(true);
-      if (result.is_error) {
-        expect(result.subtype).toBe('error_during_execution');
-        expect(result.error?.message).toBe('Test error');
-      }
+      const isError = result.is_error;
+      const subtype = isError ? result.subtype : undefined;
+      const errorMessage = isError ? result.error?.message : undefined;
+
+      expect(isError).toBe(true);
+      expect(subtype).toBe('error_during_execution');
+      expect(errorMessage).toBe('Test error');
     });
 
     it('should use provided summary over extracted text', () => {
@@ -1088,9 +1150,11 @@ describe('BaseJsonOutputAdapter', () => {
 
       const result = adapter.exposeBuildResultMessage(options);
 
-      if (!result.is_error) {
-        expect(result.result).toBe('Custom summary');
-      }
+      const isNotError = !result.is_error;
+      const resultText = isNotError ? result.result : undefined;
+
+      expect(isNotError).toBe(true);
+      expect(resultText).toBe('Custom summary');
     });
 
     it('should include usage information', () => {
@@ -1143,9 +1207,13 @@ describe('BaseJsonOutputAdapter', () => {
 
       const result = adapter.exposeBuildResultMessage(options);
 
-      if (!result.is_error && 'stats' in result) {
-        expect(result['stats']).toEqual(stats);
-      }
+      const isNotError = !result.is_error;
+      const hasStats = 'stats' in result;
+      const resultStats = isNotError && hasStats ? result['stats'] : undefined;
+
+      expect(isNotError).toBe(true);
+      expect(hasStats).toBe(true);
+      expect(resultStats).toEqual(stats);
     });
 
     it('should handle result without assistant message', () => {
@@ -1159,9 +1227,11 @@ describe('BaseJsonOutputAdapter', () => {
 
       const result = adapter.exposeBuildResultMessage(options);
 
-      if (!result.is_error) {
-        expect(result.result).toBe('');
-      }
+      const isNotError = !result.is_error;
+      const resultText = isNotError ? result.result : undefined;
+
+      expect(isNotError).toBe(true);
+      expect(resultText).toBe('');
     });
   });
 
@@ -1204,14 +1274,26 @@ describe('BaseJsonOutputAdapter', () => {
         (msg) => msg.type === 'result' && msg.is_error === true,
       );
       expect(errorResult).toBeDefined();
-      if (
-        errorResult &&
-        errorResult.type === 'result' &&
-        errorResult.is_error
-      ) {
-        expect(errorResult.error?.message).toBe('Error occurred');
-        expect(errorResult.num_turns).toBe(5);
-      }
+      const hasErrorResult = errorResult !== undefined;
+      const isResultType = hasErrorResult
+        ? errorResult.type === 'result'
+        : false;
+      const isError =
+        hasErrorResult && isResultType ? errorResult.is_error : false;
+      const errorMessage =
+        hasErrorResult && isResultType && isError
+          ? errorResult.error?.message
+          : undefined;
+      const numTurns =
+        hasErrorResult && isResultType && isError
+          ? (errorResult as { num_turns?: number }).num_turns
+          : undefined;
+
+      expect(hasErrorResult).toBe(true);
+      expect(isResultType).toBe(true);
+      expect(isError).toBe(true);
+      expect(errorMessage).toBe('Error occurred');
+      expect(numTurns).toBe(5);
     });
 
     it('should finalize pending assistant message before emitting error', () => {
@@ -1371,9 +1453,12 @@ describe('BaseJsonOutputAdapter', () => {
 
         expect(result).toHaveLength(1);
         expect(result[0].type).toBe('text');
-        if (result[0].type === 'text') {
-          expect(result[0].text).toBe('Result: function output');
-        }
+        const firstBlock = result[0];
+        const isTextType = firstBlock.type === 'text';
+        const textContent = isTextType ? firstBlock.text : undefined;
+
+        expect(isTextType).toBe(true);
+        expect(textContent).toBe('Result: function output');
       });
 
       it('should handle non-text parts by converting to JSON string', () => {
@@ -1387,10 +1472,15 @@ describe('BaseJsonOutputAdapter', () => {
         expect(result.length).toBeGreaterThan(0);
         const textBlock = result.find((block) => block.type === 'text');
         expect(textBlock).toBeDefined();
-        if (textBlock && textBlock.type === 'text') {
-          expect(textBlock.text).toContain('Hello');
-          expect(textBlock.text).toContain('functionCall');
-        }
+        const hasTextBlock = textBlock !== undefined;
+        const isTextType = hasTextBlock && textBlock.type === 'text';
+        const textBlockText =
+          hasTextBlock && isTextType ? textBlock.text : undefined;
+
+        expect(hasTextBlock).toBe(true);
+        expect(isTextType).toBe(true);
+        expect(textBlockText).toContain('Hello');
+        expect(textBlockText).toContain('functionCall');
       });
 
       it('should handle empty array', () => {

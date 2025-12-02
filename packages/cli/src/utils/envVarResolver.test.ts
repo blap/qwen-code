@@ -8,7 +8,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import {
   resolveEnvVarsInString,
   resolveEnvVarsInObject,
-} from './envVarResolver.js';
+} from './envVarResolver.ts';
 
 describe('resolveEnvVarsInString', () => {
   let originalEnv: NodeJS.ProcessEnv;

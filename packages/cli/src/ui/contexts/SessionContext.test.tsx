@@ -8,8 +8,8 @@ import { type MutableRefObject } from 'react';
 import { render } from 'ink-testing-library';
 import { renderHook } from '@testing-library/react';
 import { act } from 'react-dom/test-utils';
-import type { SessionMetrics } from './SessionContext.js';
-import { SessionStatsProvider, useSessionStats } from './SessionContext.js';
+import type { SessionMetrics } from './SessionContext.tsx';
+import { SessionStatsProvider, useSessionStats } from './SessionContext.tsx';
 import { describe, it, expect, vi } from 'vitest';
 import { uiTelemetryService } from '@qwen-code/qwen-code-core';
 

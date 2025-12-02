@@ -1,11 +1,11 @@
-export { ModelScopeOpenAICompatibleProvider } from './modelscope.js';
-export { DashScopeOpenAICompatibleProvider } from './dashscope.js';
-export { DeepSeekOpenAICompatibleProvider } from './deepseek.js';
-export { OpenRouterOpenAICompatibleProvider } from './openrouter.js';
-export { DefaultOpenAICompatibleProvider } from './default.js';
+export { ModelScopeOpenAICompatibleProvider } from './modelscope.ts';
+export { DashScopeOpenAICompatibleProvider } from './dashscope.ts';
+export { DeepSeekOpenAICompatibleProvider } from './deepseek.ts';
+export { OpenRouterOpenAICompatibleProvider } from './openrouter.ts';
+export { DefaultOpenAICompatibleProvider } from './default.ts';
 export type {
   OpenAICompatibleProvider,
   DashScopeRequestMetadata,
   ChatCompletionContentPartTextWithCache,
   ChatCompletionContentPartWithCache,
-} from './types.js';
+} from './types.ts';

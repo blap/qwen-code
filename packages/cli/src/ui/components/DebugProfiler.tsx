@@ -6,8 +6,8 @@
 
 import { Text } from 'ink';
 import { useEffect, useRef, useState } from 'react';
-import { theme } from '../semantic-colors.js';
-import { useKeypress } from '../hooks/useKeypress.js';
+import { theme } from '../semantic-colors.ts';
+import { useKeypress } from '../hooks/useKeypress.ts';
 
 export const DebugProfiler = () => {
   const numRenders = useRef(0);

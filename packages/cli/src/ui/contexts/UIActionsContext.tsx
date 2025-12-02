@@ -5,18 +5,18 @@
  */
 
 import { createContext, useContext } from 'react';
-import { type Key } from '../hooks/useKeypress.js';
-import { type IdeIntegrationNudgeResult } from '../IdeIntegrationNudge.js';
-import { type FolderTrustChoice } from '../components/FolderTrustDialog.js';
+import { type Key } from '../hooks/useKeypress.ts';
+import { type IdeIntegrationNudgeResult } from '../IdeIntegrationNudge.tsx';
+import { type FolderTrustChoice } from '../components/FolderTrustDialog.tsx';
 import {
   type AuthType,
   type EditorType,
   type ApprovalMode,
 } from '@qwen-code/qwen-code-core';
-import { type SettingScope } from '../../config/settings.js';
-import type { AuthState } from '../types.js';
-import { type VisionSwitchOutcome } from '../components/ModelSwitchDialog.js';
-import { type OpenAICredentials } from '../components/OpenAIKeyPrompt.js';
+import { type SettingScope } from '../../config/settings.ts';
+import type { AuthState } from '../types.ts';
+import { type VisionSwitchOutcome } from '../components/ModelSwitchDialog.tsx';
+import { type OpenAICredentials } from '../components/OpenAIKeyPrompt.tsx';
 
 export interface UIActions {
   handleThemeSelect: (

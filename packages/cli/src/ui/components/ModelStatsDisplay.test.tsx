@@ -6,9 +6,9 @@
 
 import { render } from 'ink-testing-library';
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest';
-import { ModelStatsDisplay } from './ModelStatsDisplay.js';
-import * as SessionContext from '../contexts/SessionContext.js';
-import type { SessionMetrics } from '../contexts/SessionContext.js';
+import { ModelStatsDisplay } from './ModelStatsDisplay.tsx';
+import * as SessionContext from '../contexts/SessionContext.tsx';
+import type { SessionMetrics } from '../contexts/SessionContext.tsx';
 
 // Mock the context to provide controlled data for testing
 vi.mock('../contexts/SessionContext.js', async (importOriginal) => {

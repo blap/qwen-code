@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { parse, stringify } from './yaml-parser.js';
+import { parse, stringify } from './yaml-parser.ts';
 
 describe('yaml-parser', () => {
   describe('parse', () => {

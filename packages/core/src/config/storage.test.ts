@@ -16,7 +16,7 @@ vi.mock('fs', async (importOriginal) => {
   };
 });
 
-import { Storage } from './storage.js';
+import { Storage } from './storage.ts';
 
 describe('Storage – getGlobalSettingsPath', () => {
   it('returns path to ~/.qwen/settings.json', () => {

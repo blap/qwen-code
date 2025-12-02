@@ -6,9 +6,9 @@
 
 import { render } from 'ink-testing-library';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { Header } from './Header.js';
-import * as useTerminalSize from '../hooks/useTerminalSize.js';
-import { longAsciiLogo } from './AsciiArt.js';
+import { Header } from './Header.tsx';
+import * as useTerminalSize from '../hooks/useTerminalSize.ts';
+import { longAsciiLogo } from './AsciiArt.ts';
 
 vi.mock('../hooks/useTerminalSize.js');
 

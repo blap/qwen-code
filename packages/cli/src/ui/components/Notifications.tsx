@@ -5,11 +5,11 @@
  */
 
 import { Box, Text } from 'ink';
-import { useAppContext } from '../contexts/AppContext.js';
-import { useUIState } from '../contexts/UIStateContext.js';
-import { theme } from '../semantic-colors.js';
-import { StreamingState } from '../types.js';
-import { UpdateNotification } from './UpdateNotification.js';
+import { useAppContext } from '../contexts/AppContext.tsx';
+import { useUIState } from '../contexts/UIStateContext.tsx';
+import { theme } from '../semantic-colors.ts';
+import { StreamingState } from '../types.ts';
+import { UpdateNotification } from './UpdateNotification.tsx';
 
 export const Notifications = () => {
   const { startupWarnings } = useAppContext();
@@ -34,7 +34,7 @@ export const Notifications = () => {
           marginY={1}
           flexDirection="column"
         >
-          {startupWarnings.map((warning, index) => (
+          {startupWarnings.map((warning: string, index: number) => (
             <Text key={index} color={theme.status.warning}>
               {warning}
             </Text>

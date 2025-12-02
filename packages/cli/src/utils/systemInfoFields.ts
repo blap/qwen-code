@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { ExtendedSystemInfo } from './systemInfo.js';
-import { t } from '../i18n/index.js';
+import type { ExtendedSystemInfo } from './systemInfo.ts';
+import { t } from '../i18n/index.ts';
 
 /**
  * Field configuration for system information display

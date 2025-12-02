@@ -10,7 +10,7 @@ import {
   type ProjectSummaryInfo,
   type Config,
 } from '@qwen-code/qwen-code-core';
-import { type Settings } from '../../config/settingsSchema.js';
+import { type Settings } from '../../config/settingsSchema.ts';
 
 export interface WelcomeBackState {
   welcomeBackInfo: ProjectSummaryInfo | null;

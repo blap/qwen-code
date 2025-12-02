@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
-import { getCacheKey, read, write, clear } from './crawlCache.js';
+import { getCacheKey, read, write, clear } from './crawlCache.ts';
 
 describe('CrawlCache', () => {
   describe('getCacheKey', () => {

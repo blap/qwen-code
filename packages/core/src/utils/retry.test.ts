@@ -84,7 +84,7 @@ describe('retryWithBackoff', () => {
     // 2. IMPORTANT: Attach the rejection expectation to the promise *immediately*.
     //    This ensures a 'catch' handler is present before the promise can reject.
     //    The result is a new promise that resolves when the assertion is met.
-    // eslint-disable-next-line vitest/valid-expect
+     
     const assertionPromise = expect(promise).rejects.toThrow(
       'Simulated error attempt 3',
     );
@@ -107,7 +107,7 @@ describe('retryWithBackoff', () => {
     const promise = retryWithBackoff(mockFn);
 
     // Expect it to fail with the error from the 5th attempt.
-    // eslint-disable-next-line vitest/valid-expect
+     
     const assertionPromise = expect(promise).rejects.toThrow(
       'Simulated error attempt 5',
     );
@@ -124,7 +124,7 @@ describe('retryWithBackoff', () => {
     const promise = retryWithBackoff(mockFn, { maxAttempts: undefined });
 
     // Expect it to fail with the error from the 5th attempt.
-    // eslint-disable-next-line vitest/valid-expect
+     
     const assertionPromise = expect(promise).rejects.toThrow(
       'Simulated error attempt 5',
     );
@@ -176,7 +176,7 @@ describe('retryWithBackoff', () => {
 
     // Attach the rejection expectation *before* running timers
     const assertionPromise =
-      expect(promise).rejects.toThrow('Too Many Requests'); // eslint-disable-line vitest/valid-expect
+      expect(promise).rejects.toThrow('Too Many Requests');  
 
     // Run timers to trigger retries and eventual rejection
     await vi.runAllTimersAsync();
@@ -244,7 +244,7 @@ describe('retryWithBackoff', () => {
     // We expect rejections as mockFn fails 5 times
     const promise1 = runRetry();
     // Attach the rejection expectation *before* running timers
-    // eslint-disable-next-line vitest/valid-expect
+     
     const assertionPromise1 = expect(promise1).rejects.toThrow();
     await vi.runAllTimersAsync(); // Advance for the delay in the first runRetry
     await assertionPromise1;
@@ -259,7 +259,7 @@ describe('retryWithBackoff', () => {
 
     const promise2 = runRetry();
     // Attach the rejection expectation *before* running timers
-    // eslint-disable-next-line vitest/valid-expect
+     
     const assertionPromise2 = expect(promise2).rejects.toThrow();
     await vi.runAllTimersAsync(); // Advance for the delay in the second runRetry
     await assertionPromise2;
@@ -270,13 +270,11 @@ describe('retryWithBackoff', () => {
 
     // Check that the delays are not exactly the same due to jitter
     // This is a probabilistic test, but with +/-30% jitter, it's highly likely they differ.
-    if (firstDelaySet.length > 0 && secondDelaySet.length > 0) {
-      // Check the first delay of each set
-      expect(firstDelaySet[0]).not.toBe(secondDelaySet[0]);
-    } else {
-      // If somehow no delays were captured (e.g. test setup issue), fail explicitly
-      throw new Error('Delays were not captured for jitter test');
-    }
+    expect(firstDelaySet.length).toBeGreaterThan(0);
+    expect(secondDelaySet.length).toBeGreaterThan(0);
+
+    // Check the first delay of each set
+    expect(firstDelaySet[0]).not.toBe(secondDelaySet[0]);
 
     // Ensure delays are within the expected jitter range [70, 130] for initialDelayMs = 100
     [...firstDelaySet, ...secondDelaySet].forEach((d) => {

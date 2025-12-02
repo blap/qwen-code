@@ -5,15 +5,15 @@
  */
 
 import { describe, it, expect, beforeEach, vi, type Mock } from 'vitest';
-import { ConfirmationRequiredError, ShellProcessor } from './shellProcessor.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import type { CommandContext } from '../../ui/commands/types.js';
+import { ConfirmationRequiredError, ShellProcessor } from './shellProcessor.ts';
+import { createMockCommandContext } from '../../test-utils/mockCommandContext.ts';
+import type { CommandContext } from '../../ui/commands/types.ts';
 import type { Config } from '@qwen-code/qwen-code-core';
 import { ApprovalMode } from '@qwen-code/qwen-code-core';
 import os from 'node:os';
 import { quote } from 'shell-quote';
 import { createPartFromText } from '@google/genai';
-import type { PromptPipelineContent } from './types.js';
+import type { PromptPipelineContent } from './types.ts';
 
 // Helper function to determine the expected escaped string based on the current OS,
 // mirroring the logic in the actual `escapeShellArg` implementation.
@@ -257,16 +257,9 @@ describe('ShellProcessor', () => {
       disallowedCommands: ['rm -rf /'],
     });
 
-    try {
-      await processor.process(prompt, context);
-      // Fail if it doesn't throw
-      expect(true).toBe(false);
-    } catch (e) {
-      expect(e).toBeInstanceOf(ConfirmationRequiredError);
-      if (e instanceof ConfirmationRequiredError) {
-        expect(e.commandsToConfirm).toEqual(['rm -rf /']);
-      }
-    }
+    const error = await processor.process(prompt, context).catch((err) => err);
+    expect(error).toBeInstanceOf(ConfirmationRequiredError);
+    expect(error.commandsToConfirm).toEqual(['rm -rf /']);
 
     expect(mockShellExecute).not.toHaveBeenCalled();
   });
@@ -286,16 +279,9 @@ describe('ShellProcessor', () => {
       return { allAllowed: true, disallowedCommands: [] };
     });
 
-    try {
-      await processor.process(prompt, context);
-      // Fail if it doesn't throw
-      expect(true).toBe(false);
-    } catch (e) {
-      expect(e).toBeInstanceOf(ConfirmationRequiredError);
-      if (e instanceof ConfirmationRequiredError) {
-        expect(e.commandsToConfirm).toEqual(['cmd1', 'cmd2']);
-      }
-    }
+    const error = await processor.process(prompt, context).catch((err) => err);
+    expect(error).toBeInstanceOf(ConfirmationRequiredError);
+    expect(error.commandsToConfirm).toEqual(['cmd1', 'cmd2']);
   });
 
   it('should not execute any commands if at least one requires confirmation', async () => {
@@ -330,15 +316,9 @@ describe('ShellProcessor', () => {
       disallowedCommands: cmd.includes('rm') ? [cmd] : [],
     }));
 
-    try {
-      await processor.process(prompt, context);
-      expect.fail('Should have thrown ConfirmationRequiredError');
-    } catch (e) {
-      expect(e).toBeInstanceOf(ConfirmationRequiredError);
-      if (e instanceof ConfirmationRequiredError) {
-        expect(e.commandsToConfirm).toEqual(['rm -rf /']);
-      }
-    }
+    const error = await processor.process(prompt, context).catch((err) => err);
+    expect(error).toBeInstanceOf(ConfirmationRequiredError);
+    expect(error.commandsToConfirm).toEqual(['rm -rf /']);
   });
 
   it('should execute all commands if they are on the session allowlist', async () => {

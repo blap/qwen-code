@@ -5,7 +5,7 @@
  */
 
 import { render } from 'ink-testing-library';
-import { AnsiOutputText } from './AnsiOutput.js';
+import { AnsiOutputText } from './AnsiOutput.tsx';
 import type { AnsiOutput, AnsiToken } from '@qwen-code/qwen-code-core';
 
 // Helper to create a valid AnsiToken with default values

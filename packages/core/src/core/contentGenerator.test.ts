@@ -5,12 +5,12 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import type { ContentGenerator } from './contentGenerator.js';
-import { createContentGenerator, AuthType } from './contentGenerator.js';
-import { createCodeAssistContentGenerator } from '../code_assist/codeAssist.js';
+import type { ContentGenerator } from './contentGenerator.ts';
+import { createContentGenerator, AuthType } from './contentGenerator.ts';
+import { createCodeAssistContentGenerator } from '../code_assist/codeAssist.ts';
 import { GoogleGenAI } from '@google/genai';
-import type { Config } from '../config/config.js';
-import { LoggingContentGenerator } from './loggingContentGenerator.js';
+import type { Config } from '../config/config.ts';
+import { LoggingContentGenerator } from './loggingContentGenerator.ts';
 
 vi.mock('../code_assist/codeAssist.js');
 vi.mock('@google/genai');

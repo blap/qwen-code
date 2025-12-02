@@ -13,9 +13,9 @@ import type {
   CommandContext,
   SlashCommand,
   SlashCommandActionReturn,
-} from '../ui/commands/types.js';
-import { CommandKind } from '../ui/commands/types.js';
-import type { ICommandLoader } from './types.js';
+} from '../ui/commands/types.ts';
+import { CommandKind } from '../ui/commands/types.ts';
+import type { ICommandLoader } from './types.ts';
 import type { PromptArgument } from '@modelcontextprotocol/sdk/types.js';
 
 /**
@@ -123,7 +123,7 @@ export class McpPromptLoader implements ICommandLoader {
                 };
               }
 
-              if (!result.messages?.[0]?.content?.['text']) {
+              if (!result.messages?.[0]?.content) {
                 return {
                   type: 'message',
                   messageType: 'error',
@@ -132,9 +132,38 @@ export class McpPromptLoader implements ICommandLoader {
                 };
               }
 
+              // Handle different content types
+              const content = result.messages[0].content;
+              let textContent = '';
+
+              if (Array.isArray(content)) {
+                // Content might be an array of parts
+                textContent = content
+                  .filter((part: { type?: string }) => part.type === 'text')
+                  .map((part: { text?: string }) => part.text || '')
+                  .join('');
+              } else if (
+                typeof content === 'object' &&
+                content &&
+                'type' in content &&
+                (content as { type?: string }).type === 'text'
+              ) {
+                // Content is a single part object
+                textContent = (content as { text?: string }).text || '';
+              } else if (content && 'text' in content) {
+                // Content has a text property
+                textContent = (content as { text?: string }).text || '';
+              } else {
+                return {
+                  type: 'message',
+                  messageType: 'error',
+                  content: 'Received non-text content from the server.',
+                };
+              }
+
               return {
                 type: 'submit_prompt',
-                content: JSON.stringify(result.messages[0].content.text),
+                content: JSON.stringify(textContent),
               };
             } catch (error) {
               return {

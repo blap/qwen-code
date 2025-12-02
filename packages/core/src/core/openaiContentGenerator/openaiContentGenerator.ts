@@ -1,6 +1,6 @@
-import type { ContentGenerator } from '../contentGenerator.js';
+import type { ContentGenerator } from '../contentGenerator.ts';
 import type { Config } from '../../config/config.js';
-import { type OpenAICompatibleProvider } from './provider/index.js';
+import { type OpenAICompatibleProvider } from './provider/index.ts';
 import type {
   CountTokensParameters,
   CountTokensResponse,
@@ -9,12 +9,12 @@ import type {
   GenerateContentParameters,
   GenerateContentResponse,
 } from '@google/genai';
-import type { PipelineConfig } from './pipeline.js';
-import { ContentGenerationPipeline } from './pipeline.js';
-import { DefaultTelemetryService } from './telemetryService.js';
-import { EnhancedErrorHandler } from './errorHandler.js';
-import { getDefaultTokenizer } from '../../utils/request-tokenizer/index.js';
-import type { ContentGeneratorConfig } from '../contentGenerator.js';
+import type { PipelineConfig } from './pipeline.ts';
+import { ContentGenerationPipeline } from './pipeline.ts';
+import { DefaultTelemetryService } from './telemetryService.ts';
+import { EnhancedErrorHandler } from './errorHandler.ts';
+import { getDefaultTokenizer } from '../../utils/request-tokenizer/index.ts';
+import type { ContentGeneratorConfig } from '../contentGenerator.ts';
 
 export class OpenAIContentGenerator implements ContentGenerator {
   protected pipeline: ContentGenerationPipeline;
@@ -84,6 +84,7 @@ export class OpenAIContentGenerator implements ContentGenerator {
         totalTokens: result.totalTokens,
       };
     } catch (error) {
+       
       console.warn(
         'Failed to calculate tokens with new tokenizer, falling back to simple method:',
         error,
@@ -148,6 +149,7 @@ export class OpenAIContentGenerator implements ContentGenerator {
         ],
       };
     } catch (error) {
+       
       console.error('OpenAI API Embedding Error:', error);
       throw new Error(
         `OpenAI API error: ${error instanceof Error ? error.message : String(error)}`,

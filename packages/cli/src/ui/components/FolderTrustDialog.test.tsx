@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { renderWithProviders } from '../../test-utils/render.js';
+import { renderWithProviders } from '../../test-utils/render.tsx';
 import { waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
-import { FolderTrustDialog, FolderTrustChoice } from './FolderTrustDialog.js';
-import * as processUtils from '../../utils/processUtils.js';
+import { FolderTrustDialog, FolderTrustChoice } from './FolderTrustDialog.tsx';
+import * as processUtils from '../../utils/processUtils.ts';
 
 vi.mock('../../utils/processUtils.js', () => ({
   relaunchApp: vi.fn(),

@@ -13,14 +13,14 @@ import {
   flatMapTextParts,
 } from '@qwen-code/qwen-code-core';
 
-import type { CommandContext } from '../../ui/commands/types.js';
-import type { IPromptProcessor, PromptPipelineContent } from './types.js';
+import type { CommandContext } from '../../ui/commands/types.ts';
+import type { IPromptProcessor, PromptPipelineContent } from './types.ts';
 import {
   SHELL_INJECTION_TRIGGER,
   SHORTHAND_ARGS_PLACEHOLDER,
-} from './types.js';
-import { extractInjections, type Injection } from './injectionParser.js';
-import { themeManager } from '../../ui/themes/theme-manager.js';
+} from './types.ts';
+import { extractInjections, type Injection } from './injectionParser.ts';
+import { themeManager } from '../../ui/themes/theme-manager.ts';
 
 export class ConfirmationRequiredError extends Error {
   constructor(

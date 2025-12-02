@@ -23,23 +23,23 @@ vi.mock('os');
 vi.mock('crypto');
 vi.mock('../utils/summarizer.js');
 
-import { isCommandAllowed } from '../utils/shell-utils.js';
-import { ShellTool } from './shell.js';
-import { type Config } from '../config/config.js';
+import { isCommandAllowed } from '../utils/shell-utils.ts';
+import { ShellTool } from './shell.ts';
+import { type Config } from '../config/config.ts';
 import {
   type ShellExecutionResult,
   type ShellOutputEvent,
-} from '../services/shellExecutionService.js';
+} from '../services/shellExecutionService.ts';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import { EOL } from 'node:os';
 import * as path from 'node:path';
 import * as crypto from 'node:crypto';
-import * as summarizer from '../utils/summarizer.js';
-import { ToolErrorType } from './tool-error.js';
-import { ToolConfirmationOutcome } from './tools.js';
-import { OUTPUT_UPDATE_INTERVAL_MS } from './shell.js';
-import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.js';
+import * as summarizer from '../utils/summarizer.ts';
+import { ToolErrorType } from './tool-error.ts';
+import { ToolConfirmationOutcome } from './tools.ts';
+import { OUTPUT_UPDATE_INTERVAL_MS } from './shell.ts';
+import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.ts';
 
 describe('ShellTool', () => {
   let shellTool: ShellTool;

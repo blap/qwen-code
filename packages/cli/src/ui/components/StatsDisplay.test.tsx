@@ -6,9 +6,9 @@
 
 import { render } from 'ink-testing-library';
 import { describe, it, expect, vi } from 'vitest';
-import { StatsDisplay } from './StatsDisplay.js';
-import * as SessionContext from '../contexts/SessionContext.js';
-import type { SessionMetrics } from '../contexts/SessionContext.js';
+import { StatsDisplay } from './StatsDisplay.tsx';
+import * as SessionContext from '../contexts/SessionContext.tsx';
+import type { SessionMetrics } from '../contexts/SessionContext.tsx';
 
 // Mock the context to provide controlled data for testing
 vi.mock('../contexts/SessionContext.js', async (importOriginal) => {
@@ -111,8 +111,8 @@ describe('<StatsDisplay />', () => {
 
     expect(output).toContain('gemini-2.5-pro');
     expect(output).toContain('gemini-2.5-flash');
-    expect(output).toContain('1,000');
-    expect(output).toContain('25,000');
+    expect(output).toMatch(/\b1[,.]000\b/);
+    expect(output).toMatch(/\b25[,.]000\b/);
     expect(output).toMatchSnapshot();
   });
 

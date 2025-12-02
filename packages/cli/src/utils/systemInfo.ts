@@ -7,11 +7,11 @@
 import process from 'node:process';
 import os from 'node:os';
 import { execSync } from 'node:child_process';
-import type { CommandContext } from '../ui/commands/types.js';
-import { getCliVersion } from './version.js';
+import type { CommandContext } from '../ui/commands/types.ts';
+import { getCliVersion } from './version.ts';
 import { IdeClient, AuthType } from '@qwen-code/qwen-code-core';
-import { formatMemoryUsage } from '../ui/utils/formatters.js';
-import { GIT_COMMIT_INFO } from '../generated/git-commit.js';
+import { formatMemoryUsage } from '../ui/utils/formatters.ts';
+import { GIT_COMMIT_INFO } from '../generated/git-commit.ts';
 
 /**
  * System information interface containing all system-related details

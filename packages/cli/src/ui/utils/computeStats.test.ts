@@ -10,11 +10,11 @@ import {
   calculateCacheHitRate,
   calculateErrorRate,
   computeSessionStats,
-} from './computeStats.js';
+} from './computeStats.ts';
 import type {
   ModelMetrics,
   SessionMetrics,
-} from '../contexts/SessionContext.js';
+} from '../contexts/SessionContext.tsx';
 
 describe('calculateErrorRate', () => {
   it('should return 0 if totalRequests is 0', () => {

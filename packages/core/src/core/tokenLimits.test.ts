@@ -4,7 +4,7 @@ import {
   tokenLimit,
   DEFAULT_TOKEN_LIMIT,
   DEFAULT_OUTPUT_TOKEN_LIMIT,
-} from './tokenLimits.js';
+} from './tokenLimits.ts';
 
 describe('normalize', () => {
   it('should lowercase and trim the model string', () => {

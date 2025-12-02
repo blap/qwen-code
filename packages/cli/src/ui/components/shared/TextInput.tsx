@@ -8,13 +8,13 @@
 import { Box, Text } from 'ink';
 import chalk from 'chalk';
 import stringWidth from 'string-width';
-import { useTextBuffer } from './text-buffer.js';
-import { useKeypress } from '../../hooks/useKeypress.js';
-import { keyMatchers, Command } from '../../keyMatchers.js';
-import { cpSlice, cpLen } from '../../utils/textUtils.js';
-import { theme } from '../../semantic-colors.js';
-import { Colors } from '../../colors.js';
-import type { Key } from '../../hooks/useKeypress.js';
+import { useTextBuffer } from './text-buffer.ts';
+import { useKeypress } from '../../hooks/useKeypress.ts';
+import { keyMatchers, Command } from '../../keyMatchers.ts';
+import { cpSlice, cpLen } from '../../utils/textUtils.ts';
+import { theme } from '../../semantic-colors.ts';
+import { Colors } from '../../colors.ts';
+import type { Key } from '../../hooks/useKeypress.ts';
 import { useCallback, useRef, useEffect } from 'react';
 
 export interface TextInputProps {

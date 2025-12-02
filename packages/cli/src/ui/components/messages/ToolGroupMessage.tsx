@@ -7,13 +7,13 @@
 import type React from 'react';
 import { useMemo } from 'react';
 import { Box, Text } from 'ink';
-import type { IndividualToolCallDisplay } from '../../types.js';
-import { ToolCallStatus } from '../../types.js';
-import { ToolMessage } from './ToolMessage.js';
-import { ToolConfirmationMessage } from './ToolConfirmationMessage.js';
-import { theme } from '../../semantic-colors.js';
-import { SHELL_COMMAND_NAME, SHELL_NAME } from '../../constants.js';
-import { useConfig } from '../../contexts/ConfigContext.js';
+import type { IndividualToolCallDisplay } from '../../types.ts';
+import { ToolCallStatus } from '../../types.ts';
+import { ToolMessage } from './ToolMessage.tsx';
+import { ToolConfirmationMessage } from './ToolConfirmationMessage.tsx';
+import { theme } from '../../semantic-colors.ts';
+import { SHELL_COMMAND_NAME, SHELL_NAME } from '../../constants.ts';
+import { useConfig } from '../../contexts/ConfigContext.tsx';
 
 interface ToolGroupMessageProps {
   groupId: number;

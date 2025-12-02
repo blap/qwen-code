@@ -5,13 +5,13 @@
  */
 
 import { useIsScreenReaderEnabled } from 'ink';
-import { useTerminalSize } from './hooks/useTerminalSize.js';
-import { lerp } from '../utils/math.js';
-import { useUIState } from './contexts/UIStateContext.js';
-import { StreamingContext } from './contexts/StreamingContext.js';
-import { QuittingDisplay } from './components/QuittingDisplay.js';
-import { ScreenReaderAppLayout } from './layouts/ScreenReaderAppLayout.js';
-import { DefaultAppLayout } from './layouts/DefaultAppLayout.js';
+import { useTerminalSize } from './hooks/useTerminalSize.ts';
+import { lerp } from '../utils/math.ts';
+import { useUIState } from './contexts/UIStateContext.tsx';
+import { StreamingContext } from './contexts/StreamingContext.tsx';
+import { QuittingDisplay } from './components/QuittingDisplay.tsx';
+import { ScreenReaderAppLayout } from './layouts/ScreenReaderAppLayout.tsx';
+import { DefaultAppLayout } from './layouts/DefaultAppLayout.tsx';
 
 const getContainerWidth = (terminalWidth: number): string => {
   if (terminalWidth <= 80) {

@@ -8,11 +8,11 @@ import type { GeminiCLIExtension } from '@qwen-code/qwen-code-core';
 import {
   updateAllUpdatableExtensions,
   updateExtension,
-} from '../../config/extensions/update.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import { MessageType } from '../types.js';
-import { extensionsCommand } from './extensionsCommand.js';
-import { type CommandContext } from './types.js';
+} from '../../config/extensions/update.ts';
+import { createMockCommandContext } from '../../test-utils/mockCommandContext.ts';
+import { MessageType } from '../types.ts';
+import { extensionsCommand } from './extensionsCommand.ts';
+import { type CommandContext } from './types.ts';
 import {
   describe,
   it,
@@ -21,7 +21,8 @@ import {
   beforeEach,
   type MockedFunction,
 } from 'vitest';
-import { ExtensionUpdateState } from '../state/extensions.js';
+import { ExtensionUpdateState } from '../../state/extensions.ts';
+import { ExtensionUpdateStatus } from '@qwen-code/qwen-code-core';
 
 vi.mock('../../config/extensions/update.js', () => ({
   updateExtension: vi.fn(),
@@ -173,7 +174,7 @@ describe('extensionsCommand', () => {
       });
       mockGetExtensions.mockReturnValue([extension]);
       mockContext.ui.extensionsUpdateState.set(extension.name, {
-        status: ExtensionUpdateState.UPDATE_AVAILABLE,
+        status: ExtensionUpdateStatus.UPDATE_AVAILABLE,
         processed: false,
       });
       await updateAction(mockContext, 'ext-one');
@@ -181,7 +182,7 @@ describe('extensionsCommand', () => {
         extension,
         '/test/dir',
         expect.any(Function),
-        ExtensionUpdateState.UPDATE_AVAILABLE,
+        ExtensionUpdateStatus.UPDATE_AVAILABLE,
         expect.any(Function),
       );
     });

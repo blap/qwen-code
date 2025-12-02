@@ -11,7 +11,7 @@ import {
   type SlashCommand,
   type SlashCommandActionReturn,
   CommandKind,
-} from './types.js';
+} from './types.ts';
 import type { Config } from '@qwen-code/qwen-code-core';
 
 async function restoreAction(

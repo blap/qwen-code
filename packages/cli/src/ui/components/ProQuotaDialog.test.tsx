@@ -6,8 +6,8 @@
 
 import { render } from 'ink-testing-library';
 import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
-import { ProQuotaDialog } from './ProQuotaDialog.js';
-import { RadioButtonSelect } from './shared/RadioButtonSelect.js';
+import { ProQuotaDialog } from './ProQuotaDialog.tsx';
+import { RadioButtonSelect } from './shared/RadioButtonSelect.tsx';
 
 // Mock the child component to make it easier to test the parent
 vi.mock('./shared/RadioButtonSelect.js', () => ({

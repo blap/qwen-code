@@ -7,10 +7,10 @@
 import * as fs from 'node:fs/promises';
 import type { Dirent } from 'node:fs';
 import * as path from 'node:path';
-import { getErrorMessage, isNodeError } from './errors.js';
-import type { FileDiscoveryService } from '../services/fileDiscoveryService.js';
-import type { FileFilteringOptions } from '../config/constants.js';
-import { DEFAULT_FILE_FILTERING_OPTIONS } from '../config/constants.js';
+import { getErrorMessage, isNodeError } from './errors.ts';
+import type { FileDiscoveryService } from '../services/fileDiscoveryService.ts';
+import type { FileFilteringOptions } from '../config/constants.ts';
+import { DEFAULT_FILE_FILTERING_OPTIONS } from '../config/constants.ts';
 
 const MAX_ITEMS = 20;
 const TRUNCATION_INDICATOR = '...';

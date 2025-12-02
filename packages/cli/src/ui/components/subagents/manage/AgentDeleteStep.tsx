@@ -6,10 +6,10 @@
 
 import { Box, Text } from 'ink';
 import { type SubagentConfig } from '@qwen-code/qwen-code-core';
-import type { StepNavigationProps } from '../types.js';
-import { theme } from '../../../semantic-colors.js';
-import { useKeypress } from '../../../hooks/useKeypress.js';
-import { t } from '../../../../i18n/index.js';
+import type { StepNavigationProps } from '../types.ts';
+import { theme } from '../../../semantic-colors.ts';
+import { useKeypress } from '../../../hooks/useKeypress.ts';
+import { t } from '../../../../i18n/index.ts';
 
 interface AgentDeleteStepProps extends StepNavigationProps {
   selectedAgent: SubagentConfig | null;

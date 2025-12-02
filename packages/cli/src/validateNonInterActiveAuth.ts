@@ -6,12 +6,12 @@
 
 import type { Config } from '@qwen-code/qwen-code-core';
 import { AuthType, OutputFormat } from '@qwen-code/qwen-code-core';
-import { USER_SETTINGS_PATH } from './config/settings.js';
-import { validateAuthMethod } from './config/auth.js';
-import { type LoadedSettings } from './config/settings.js';
-import { JsonOutputAdapter } from './nonInteractive/io/JsonOutputAdapter.js';
-import { StreamJsonOutputAdapter } from './nonInteractive/io/StreamJsonOutputAdapter.js';
-import { runExitCleanup } from './utils/cleanup.js';
+import { USER_SETTINGS_PATH } from './config/settings.ts';
+import { validateAuthMethod } from './config/auth.ts';
+import { type LoadedSettings } from './config/settings.ts';
+import { JsonOutputAdapter } from './nonInteractive/io/JsonOutputAdapter.ts';
+import { StreamJsonOutputAdapter } from './nonInteractive/io/StreamJsonOutputAdapter.ts';
+import { runExitCleanup } from './utils/cleanup.ts';
 
 function getAuthTypeFromEnv(): AuthType | undefined {
   if (process.env['OPENAI_API_KEY']) {

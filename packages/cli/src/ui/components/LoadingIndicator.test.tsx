@@ -7,11 +7,11 @@
 import React from 'react';
 import { render } from 'ink-testing-library';
 import { Text } from 'ink';
-import { LoadingIndicator } from './LoadingIndicator.js';
-import { StreamingContext } from '../contexts/StreamingContext.js';
-import { StreamingState } from '../types.js';
+import { LoadingIndicator } from './LoadingIndicator.tsx';
+import { StreamingContext } from '../contexts/StreamingContext.tsx';
+import { StreamingState } from '../types.ts';
 import { vi } from 'vitest';
-import * as useTerminalSize from '../hooks/useTerminalSize.js';
+import * as useTerminalSize from '../hooks/useTerminalSize.ts';
 
 // Mock GeminiRespondingSpinner
 vi.mock('./GeminiRespondingSpinner.js', () => ({
@@ -209,10 +209,17 @@ describe('<LoadingIndicator />', () => {
     );
     const output = lastFrame();
     expect(output).toBeDefined();
-    if (output) {
-      expect(output).toContain('Thinking about something...');
-      expect(output).not.toContain('and other stuff.');
-    }
+    const hasOutput = output !== undefined;
+    const containsThinking = hasOutput
+      ? output.includes('Thinking about something...')
+      : false;
+    const containsOtherStuff = hasOutput
+      ? output.includes('and other stuff.')
+      : false;
+
+    expect(hasOutput).toBe(true);
+    expect(containsThinking).toBe(true);
+    expect(containsOtherStuff).toBe(false);
   });
 
   it('should prioritize thought.subject over currentLoadingPhrase', () => {
@@ -282,12 +289,25 @@ describe('<LoadingIndicator />', () => {
       // 2. Cancel + Timer
       // 3. Right Content
       expect(lines).toHaveLength(3);
-      if (lines) {
-        expect(lines[0]).toContain('Loading...');
-        expect(lines[0]).not.toContain('(esc to cancel, 5s)');
-        expect(lines[1]).toContain('(esc to cancel, 5s)');
-        expect(lines[2]).toContain('Right');
-      }
+      const hasLines = lines !== undefined;
+      const line0HasLoading =
+        hasLines && lines.length > 0 ? lines[0].includes('Loading...') : false;
+      const line0NotHasCancel =
+        hasLines && lines.length > 0
+          ? !lines[0].includes('(esc to cancel, 5s)')
+          : false;
+      const line1HasCancel =
+        hasLines && lines.length > 1
+          ? lines[1].includes('(esc to cancel, 5s)')
+          : false;
+      const line2HasRight =
+        hasLines && lines.length > 2 ? lines[2].includes('Right') : false;
+
+      expect(hasLines).toBe(true);
+      expect(line0HasLoading).toBe(true);
+      expect(line0NotHasCancel).toBe(true);
+      expect(line1HasCancel).toBe(true);
+      expect(line2HasRight).toBe(true);
     });
 
     it('should use wide layout at 80 columns', () => {

@@ -8,9 +8,9 @@ import type React from 'react';
 import { useState } from 'react';
 import { z } from 'zod';
 import { Box, Text } from 'ink';
-import { Colors } from '../colors.js';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { t } from '../../i18n/index.js';
+import { Colors } from '../colors.ts';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { t } from '../../i18n/index.ts';
 
 interface OpenAIKeyPromptProps {
   onSubmit: (apiKey: string, baseUrl: string, model: string) => void;
@@ -62,7 +62,7 @@ export function OpenAIKeyPrompt({
       );
     } catch (error) {
       if (error instanceof z.ZodError) {
-        const errorMessage = error.errors
+        const errorMessage = error.issues
           .map((e) => `${e.path.join('.')}: ${e.message}`)
           .join(', ');
         setValidationError(

@@ -17,8 +17,8 @@ import {
   ideContextStore,
   type IDEConnectionState,
 } from '@qwen-code/qwen-code-core';
-import { useSettings } from '../contexts/SettingsContext.js';
-import { isWorkspaceTrusted } from '../../config/trustedFolders.js';
+import { useSettings } from '../contexts/SettingsContext.tsx';
+import { isWorkspaceTrusted } from '../../config/trustedFolders.ts';
 
 export type RestartReason = 'NONE' | 'CONNECTION_CHANGE' | 'TRUST_CHANGE';
 

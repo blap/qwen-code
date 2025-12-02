@@ -9,7 +9,7 @@ import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { env } from 'node:process';
-import fs from 'node:fs';
+import * as fs from 'node:fs';
 import { EOL } from 'node:os';
 import * as pty from '@lydell/node-pty';
 import stripAnsi from 'strip-ansi';
@@ -123,6 +123,7 @@ export async function type(ptyProcess: pty.IPty, text: string) {
 }
 
 interface ParsedLog {
+  [key: string]: unknown;
   attributes?: {
     'event.name'?: string;
     function_name?: string;
@@ -164,7 +165,8 @@ export class TestRig {
   ) {
     this.testName = testName;
     const sanitizedName = sanitizeTestName(testName);
-    this.testDir = join(env['INTEGRATION_TEST_FILE_DIR']!, sanitizedName);
+    const integrationTestDir = env['INTEGRATION_TEST_FILE_DIR'] || join(__dirname, '.integration-tests');
+    this.testDir = join(integrationTestDir, sanitizedName);
     mkdirSync(this.testDir, { recursive: true });
 
     // Create a settings file to point the CLI to the local collector
@@ -181,11 +183,11 @@ export class TestRig {
         otlpEndpoint: '',
         outfile: telemetryPath,
       },
-      sandbox: env.GEMINI_SANDBOX !== 'false' ? env.GEMINI_SANDBOX : false,
+      sandbox: env['GEMINI_SANDBOX'] ? env['GEMINI_SANDBOX'] : false,
       ...options.settings, // Allow tests to override/add settings
     };
     writeFileSync(
-      join(qwenDir, 'settings.json'),
+      join(qwenDir!, 'settings.json'),
       JSON.stringify(settings, null, 2),
     );
   }
@@ -202,7 +204,21 @@ export class TestRig {
 
   sync() {
     // ensure file system is done before spawning
-    execSync('sync', { cwd: this.testDir! });
+    // Use fs.sync() on Windows, sync command on Unix-like systems
+    if (process.platform === 'win32') {
+      // On Windows, we can't use sync command, so we just wait briefly
+      // to allow file system operations to complete
+      try {
+        // Try to use fsync equivalent on Windows by accessing a dummy file
+        const dummyFile = join(this.testDir!, '.sync');
+        writeFileSync(dummyFile, '');
+        fs.unlinkSync(dummyFile);
+      } catch {
+        // If that fails, just continue - it's just a best-effort sync
+      }
+    } else {
+      execSync('sync', { cwd: this.testDir! });
+    }
   }
 
   /**
@@ -215,7 +231,7 @@ export class TestRig {
     initialArgs: string[];
   } {
     const isNpmReleaseTest =
-      process.env.INTEGRATION_TEST_USE_INSTALLED_GEMINI === 'true';
+      process.env['INTEGRATION_TEST_USE_INSTALLED_GEMINI'] === 'true';
     const command = isNpmReleaseTest ? 'qwen' : 'node';
     const initialArgs = isNpmReleaseTest
       ? extraInitialArgs
@@ -280,14 +296,20 @@ export class TestRig {
 
     child.stdout!.on('data', (data: Buffer) => {
       stdout += data;
-      if (env['KEEP_OUTPUT'] === 'true' || env['VERBOSE'] === 'true') {
+      if (
+        process.env['KEEP_OUTPUT'] === 'true' ||
+        process.env['VERBOSE'] === 'true'
+      ) {
         process.stdout.write(data);
       }
     });
 
     child.stderr!.on('data', (data: Buffer) => {
       stderr += data;
-      if (env['KEEP_OUTPUT'] === 'true' || env['VERBOSE'] === 'true') {
+      if (
+        process.env['KEEP_OUTPUT'] === 'true' ||
+        process.env['VERBOSE'] === 'true'
+      ) {
         process.stderr.write(data);
       }
     });
@@ -301,7 +323,7 @@ export class TestRig {
           // Filter out telemetry output when running with Podman
           // Podman seems to output telemetry to stdout even when writing to file
           let result = stdout;
-          if (env['GEMINI_SANDBOX'] === 'podman') {
+          if (process.env['GEMINI_SANDBOX'] === 'podman') {
             // Remove telemetry JSON objects from output
             // They are multi-line JSON objects that start with { and contain telemetry fields
             const lines = result.split(EOL);
@@ -396,14 +418,20 @@ export class TestRig {
 
     child.stdout!.on('data', (data: Buffer) => {
       stdout += data;
-      if (env.KEEP_OUTPUT === 'true' || env.VERBOSE === 'true') {
+      if (
+        process.env['KEEP_OUTPUT'] === 'true' ||
+        process.env['VERBOSE'] === 'true'
+      ) {
         process.stdout.write(data);
       }
     });
 
     child.stderr!.on('data', (data: Buffer) => {
       stderr += data;
-      if (env.KEEP_OUTPUT === 'true' || env.VERBOSE === 'true') {
+      if (
+        process.env['KEEP_OUTPUT'] === 'true' ||
+        process.env['VERBOSE'] === 'true'
+      ) {
         process.stderr.write(data);
       }
     });
@@ -429,7 +457,10 @@ export class TestRig {
   readFile(fileName: string) {
     const filePath = join(this.testDir!, fileName);
     const content = readFileSync(filePath, 'utf-8');
-    if (env['KEEP_OUTPUT'] === 'true' || env['VERBOSE'] === 'true') {
+    if (
+      process.env['KEEP_OUTPUT'] === 'true' ||
+      process.env['VERBOSE'] === 'true'
+    ) {
       console.log(`--- FILE: ${filePath} ---`);
       console.log(content);
       console.log(`--- END FILE: ${filePath} ---`);
@@ -439,12 +470,12 @@ export class TestRig {
 
   async cleanup() {
     // Clean up test directory
-    if (this.testDir && !env['KEEP_OUTPUT']) {
+    if (this.testDir && !process.env['KEEP_OUTPUT']) {
       try {
         execSync(`rm -rf ${this.testDir}`);
       } catch (error) {
         // Ignore cleanup errors
-        if (env['VERBOSE'] === 'true') {
+        if (process.env['VERBOSE'] === 'true') {
           console.warn('Cleanup warning:', (error as Error).message);
         }
       }
@@ -545,7 +576,7 @@ export class TestRig {
     while (Date.now() - startTime < timeout) {
       attempts++;
       const result = predicate();
-      if (env['VERBOSE'] === 'true' && attempts % 5 === 0) {
+      if (process.env['VERBOSE'] === 'true' && attempts % 5 === 0) {
         console.log(
           `Poll attempt ${attempts}: ${result ? 'success' : 'waiting...'}`,
         );
@@ -555,7 +586,7 @@ export class TestRig {
       }
       await new Promise((resolve) => setTimeout(resolve, interval));
     }
-    if (env['VERBOSE'] === 'true') {
+    if (process.env['VERBOSE'] === 'true') {
       console.log(`Poll timed out after ${attempts} attempts`);
     }
     return false;
@@ -577,7 +608,11 @@ export class TestRig {
     // Updated regex to handle tool names with hyphens and underscores
     const toolCallPattern =
       /body:\s*'Tool call:\s*([\w-]+)\..*?Success:\s*(\w+)\..*?Duration:\s*(\d+)ms\.'/g;
-    const matches = [...stdout.matchAll(toolCallPattern)];
+    const matches: RegExpMatchArray[] = [];
+    let match;
+    while ((match = toolCallPattern.exec(stdout)) !== null) {
+      matches.push(match);
+    }
 
     for (const match of matches) {
       const toolName = match[1];
@@ -715,7 +750,7 @@ export class TestRig {
         logs.push(logData);
       } catch (e) {
         // Skip objects that aren't valid JSON
-        if (env.VERBOSE === 'true') {
+        if (process.env['VERBOSE'] === 'true') {
           console.error('Failed to parse telemetry object:', e);
         }
       }
@@ -727,7 +762,7 @@ export class TestRig {
   readToolLogs() {
     // For Podman, first check if telemetry file exists and has content
     // If not, fall back to parsing from stdout
-    if (env['GEMINI_SANDBOX'] === 'podman') {
+    if (process.env['GEMINI_SANDBOX'] === 'podman') {
       // Try reading from file first
       const logFilePath = join(this.testDir!, 'telemetry.log');
 
@@ -769,13 +804,13 @@ export class TestRig {
         logData.attributes &&
         logData.attributes['event.name'] === 'qwen-code.tool_call'
       ) {
-        const toolName = logData.attributes.function_name;
+        const toolName = logData.attributes.function_name as string;
         logs.push({
           toolRequest: {
             name: toolName,
-            args: logData.attributes.function_args,
-            success: logData.attributes.success,
-            duration_ms: logData.attributes.duration_ms,
+            args: logData.attributes.function_args as string,
+            success: logData.attributes.success as boolean,
+            duration_ms: logData.attributes.duration_ms as number,
           },
         });
       }
@@ -843,7 +878,7 @@ export class TestRig {
 
     ptyProcess.onData((data) => {
       this._interactiveOutput += data;
-      if (env.KEEP_OUTPUT === 'true' || env.VERBOSE === 'true') {
+      if (env['KEEP_OUTPUT'] === 'true' || env['VERBOSE'] === 'true') {
         process.stdout.write(data);
       }
     });

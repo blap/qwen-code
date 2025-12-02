@@ -7,8 +7,8 @@
 import type {
   HistoryItemWithoutId,
   IndividualToolCallDisplay,
-} from '../types.js';
-import { ToolCallStatus } from '../types.js';
+} from '../types.ts';
+import { ToolCallStatus } from '../types.ts';
 import { useCallback, useState } from 'react';
 import type {
   AnsiOutput,
@@ -18,14 +18,14 @@ import type {
 } from '@qwen-code/qwen-code-core';
 import { isBinary, ShellExecutionService } from '@qwen-code/qwen-code-core';
 import { type PartListUnion } from '@google/genai';
-import type { UseHistoryManagerReturn } from './useHistoryManager.js';
-import { SHELL_COMMAND_NAME } from '../constants.js';
-import { formatMemoryUsage } from '../utils/formatters.js';
+import type { UseHistoryManagerReturn } from './useHistoryManager.ts';
+import { SHELL_COMMAND_NAME } from '../constants.ts';
+import { formatMemoryUsage } from '../utils/formatters.ts';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import os from 'node:os';
 import fs from 'node:fs';
-import { themeManager } from '../../ui/themes/theme-manager.js';
+import { themeManager } from '../themes/theme-manager.ts';
 
 export const OUTPUT_UPDATE_INTERVAL_MS = 1000;
 const MAX_OUTPUT_LENGTH = 10000;

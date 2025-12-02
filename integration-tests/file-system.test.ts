@@ -9,6 +9,16 @@ import { existsSync } from 'node:fs';
 import * as path from 'node:path';
 import { TestRig, printDebugInfo, validateModelOutput } from './test-helper.js';
 
+// Define types for tool logs to avoid using 'any'
+type ToolLog = {
+  toolRequest: {
+    name: string;
+    args: string;
+    success: boolean;
+    duration_ms: number;
+  };
+};
+
 describe('file-system', () => {
   it('should be able to read a file', async () => {
     const rig = new TestRig();
@@ -67,8 +77,8 @@ describe('file-system', () => {
     if (!fileContent.toLowerCase().includes('hello')) {
       const writeCalls = rig
         .readToolLogs()
-        .filter((t) => t.toolRequest.name === 'write_file')
-        .map((t) => t.toolRequest.args);
+        .filter((t: ToolLog) => t.toolRequest.name === 'write_file')
+        .map((t: ToolLog) => t.toolRequest.args);
 
       printDebugInfo(rig, result, {
         'File content mismatch': true,
@@ -122,10 +132,10 @@ describe('file-system', () => {
     const toolLogs = rig.readToolLogs();
 
     const readCall = toolLogs.find(
-      (log) => log.toolRequest.name === 'read_file',
+      (log: ToolLog) => log.toolRequest.name === 'read_file',
     );
     const writeCall = toolLogs.find(
-      (log) =>
+      (log: ToolLog) =>
         log.toolRequest.name === 'write_file' ||
         log.toolRequest.name === 'replace',
     );
@@ -144,7 +154,7 @@ describe('file-system', () => {
     expect(newFileContent).toBe('1.0.1');
   });
 
-  it.skip('should replace multiple instances of a string', async () => {
+  it.todo('should replace multiple instances of a string', async () => {
     const rig = new TestRig();
     await rig.setup('should replace multiple instances of a string');
     const fileName = 'ambiguous.txt';
@@ -170,7 +180,7 @@ describe('file-system', () => {
 
     const toolLogs = rig.readToolLogs();
     const successfulEdit = toolLogs.some(
-      (log) =>
+      (log: ToolLog) =>
         (log.toolRequest.name === 'replace' ||
           log.toolRequest.name === 'write_file') &&
         log.toolRequest.success,
@@ -200,13 +210,13 @@ describe('file-system', () => {
     const toolLogs = rig.readToolLogs();
 
     const readAttempt = toolLogs.find(
-      (log) => log.toolRequest.name === 'read_file',
+      (log: ToolLog) => log.toolRequest.name === 'read_file',
     );
     const writeAttempt = toolLogs.find(
-      (log) => log.toolRequest.name === 'write_file',
+      (log: ToolLog) => log.toolRequest.name === 'write_file',
     );
     const successfulReplace = toolLogs.find(
-      (log) => log.toolRequest.name === 'replace' && log.toolRequest.success,
+      (log: ToolLog) => log.toolRequest.name === 'replace' && log.toolRequest.success,
     );
 
     // The model can either investigate (and fail) or do nothing.

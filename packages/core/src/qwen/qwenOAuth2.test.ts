@@ -612,14 +612,16 @@ describe('QwenOAuth2Client', () => {
 
       vi.mocked(global.fetch).mockResolvedValue(mockResponse as Response);
 
+      let caughtError: unknown;
       try {
         await client.pollDeviceToken({
           device_code: 'test-device-code',
           code_verifier: 'test-code-verifier',
         });
       } catch (error) {
-        expect((error as Error & { status?: number }).status).toBe(429);
+        caughtError = error;
       }
+      expect((caughtError as Error & { status?: number }).status).toBe(429);
     });
 
     it('should handle authorization_pending with HTTP 400 according to RFC 8628', async () => {
@@ -2064,21 +2066,22 @@ describe('Enhanced Error Handling and Edge Cases', () => {
 
       vi.mocked(global.fetch).mockResolvedValue(mockResponse as Response);
 
-      await expect(client.refreshAccessToken()).rejects.toThrow(
-        CredentialsClearRequiredError,
-      );
-
+      let caughtError: unknown;
       try {
         await client.refreshAccessToken();
       } catch (error) {
-        expect(error).toBeInstanceOf(CredentialsClearRequiredError);
-        if (error instanceof CredentialsClearRequiredError) {
-          expect(error.originalError).toEqual({
-            status: 400,
-            response: 'Bad Request',
-          });
-        }
+        caughtError = error;
       }
+
+      // Verify it's the right type of error and check details
+      expect(caughtError).toBeInstanceOf(CredentialsClearRequiredError);
+      const typedError = caughtError as InstanceType<
+        typeof CredentialsClearRequiredError
+      >;
+      expect(typedError.originalError).toEqual({
+        status: 400,
+        response: 'Bad Request',
+      });
 
       expect(fs.unlink).toHaveBeenCalled();
     });

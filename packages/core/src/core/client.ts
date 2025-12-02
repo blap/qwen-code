@@ -273,6 +273,7 @@ export class GeminiClient {
       ];
 
       if (this.config.getDebugMode()) {
+         
         console.log(contextParts.join('\n'));
       }
       return {
@@ -383,6 +384,7 @@ export class GeminiClient {
       ];
 
       if (this.config.getDebugMode()) {
+         
         console.log(contextParts.join('\n'));
       }
       return {

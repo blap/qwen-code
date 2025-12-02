@@ -7,35 +7,35 @@
 import type React from 'react';
 import { useCallback, useEffect, useState, useRef } from 'react';
 import { Box, Text } from 'ink';
-import { SuggestionsDisplay, MAX_WIDTH } from './SuggestionsDisplay.js';
-import { theme } from '../semantic-colors.js';
-import { useInputHistory } from '../hooks/useInputHistory.js';
-import type { TextBuffer } from './shared/text-buffer.js';
-import { logicalPosToOffset } from './shared/text-buffer.js';
-import { cpSlice, cpLen } from '../utils/textUtils.js';
+import { SuggestionsDisplay, MAX_WIDTH } from './SuggestionsDisplay.tsx';
+import { theme } from '../semantic-colors.ts';
+import { useInputHistory } from '../hooks/useInputHistory.ts';
+import type { TextBuffer } from './shared/text-buffer.ts';
+import { logicalPosToOffset } from './shared/text-buffer.ts';
+import { cpSlice, cpLen } from '../utils/textUtils.ts';
 import chalk from 'chalk';
-import { useShellHistory } from '../hooks/useShellHistory.js';
-import { useReverseSearchCompletion } from '../hooks/useReverseSearchCompletion.js';
-import { useCommandCompletion } from '../hooks/useCommandCompletion.js';
-import type { Key } from '../hooks/useKeypress.js';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { keyMatchers, Command } from '../keyMatchers.js';
-import type { CommandContext, SlashCommand } from '../commands/types.js';
+import { useShellHistory } from '../hooks/useShellHistory.ts';
+import { useReverseSearchCompletion } from '../hooks/useReverseSearchCompletion.tsx';
+import { useCommandCompletion } from '../hooks/useCommandCompletion.tsx';
+import type { Key } from '../hooks/useKeypress.ts';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { keyMatchers, Command } from '../keyMatchers.ts';
+import type { CommandContext, SlashCommand } from '../commands/types.ts';
 import type { Config } from '@qwen-code/qwen-code-core';
 import { ApprovalMode } from '@qwen-code/qwen-code-core';
 import {
   parseInputForHighlighting,
   buildSegmentsForVisualSlice,
-} from '../utils/highlight.js';
-import { t } from '../../i18n/index.js';
+} from '../utils/highlight.ts';
+import { t } from '../../i18n/index.ts';
 import {
   clipboardHasImage,
   saveClipboardImage,
   cleanupOldClipboardImages,
-} from '../utils/clipboardUtils.js';
+} from '../utils/clipboardUtils.ts';
 import * as path from 'node:path';
-import { SCREEN_READER_USER_PREFIX } from '../textConstants.js';
-import { useShellFocusState } from '../contexts/ShellFocusContext.js';
+import { SCREEN_READER_USER_PREFIX } from '../textConstants.ts';
+import { useShellFocusState } from '../contexts/ShellFocusContext.tsx';
 export interface InputPromptProps {
   buffer: TextBuffer;
   onSubmit: (value: string) => void;

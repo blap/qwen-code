@@ -1,15 +1,13 @@
 import OpenAI from 'openai';
-import type { Config } from '../../../config/config.js';
-import type { ContentGeneratorConfig } from '../../contentGenerator.js';
-import { DEFAULT_TIMEOUT, DEFAULT_MAX_RETRIES } from '../constants.js';
-import type { OpenAICompatibleProvider } from './types.js';
+import type { Config } from '../../../config/config.ts';
+import type { ContentGeneratorConfig } from '../../contentGenerator.ts';
+import { DEFAULT_TIMEOUT, DEFAULT_MAX_RETRIES } from '../constants.ts';
+import type { OpenAICompatibleProvider } from './types.ts';
 
 /**
  * Default provider for standard OpenAI-compatible APIs
  */
-export class DefaultOpenAICompatibleProvider
-  implements OpenAICompatibleProvider
-{
+export class DefaultOpenAICompatibleProvider implements OpenAICompatibleProvider {
   protected contentGeneratorConfig: ContentGeneratorConfig;
   protected cliConfig: Config;
 

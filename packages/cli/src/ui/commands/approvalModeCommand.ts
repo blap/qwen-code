@@ -8,9 +8,9 @@ import type {
   SlashCommand,
   CommandContext,
   OpenDialogActionReturn,
-} from './types.js';
-import { CommandKind } from './types.js';
-import { t } from '../../i18n/index.js';
+} from './types.ts';
+import { CommandKind } from './types.ts';
+import { t } from '../../i18n/index.ts';
 
 export const approvalModeCommand: SlashCommand = {
   name: 'approval-mode',

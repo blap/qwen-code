@@ -5,11 +5,11 @@
  */
 
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { statsCommand } from './statsCommand.js';
-import { type CommandContext } from './types.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import { MessageType } from '../types.js';
-import { formatDuration } from '../utils/formatters.js';
+import { statsCommand } from './statsCommand.ts';
+import { type CommandContext } from './types.ts';
+import { createMockCommandContext } from '../../test-utils/mockCommandContext.ts';
+import { MessageType } from '../types.ts';
+import { formatDuration } from '../utils/formatters.ts';
 
 describe('statsCommand', () => {
   let mockContext: CommandContext;

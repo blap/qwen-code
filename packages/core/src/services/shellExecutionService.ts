@@ -5,19 +5,19 @@
  */
 
 import stripAnsi from 'strip-ansi';
-import type { PtyImplementation } from '../utils/getPty.js';
-import { getPty } from '../utils/getPty.js';
+import type { PtyImplementation } from '../utils/getPty.ts';
+import { getPty } from '../utils/getPty.ts';
 import { spawn as cpSpawn } from 'node:child_process';
 import { TextDecoder } from 'node:util';
 import os from 'node:os';
 import type { IPty } from '@lydell/node-pty';
-import { getCachedEncodingForBuffer } from '../utils/systemEncoding.js';
-import { isBinary } from '../utils/textUtils.js';
+import { getCachedEncodingForBuffer } from '../utils/systemEncoding.ts';
+import { isBinary } from '../utils/textUtils.ts';
 import pkg from '@xterm/headless';
 import {
   serializeTerminalToObject,
   type AnsiOutput,
-} from '../utils/terminalSerializer.js';
+} from '../utils/terminalSerializer.ts';
 const { Terminal } = pkg;
 
 const SIGKILL_TIMEOUT_MS = 200;

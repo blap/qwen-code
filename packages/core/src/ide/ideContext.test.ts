@@ -7,15 +7,15 @@
 import {
   IDE_MAX_OPEN_FILES,
   IDE_MAX_SELECTED_TEXT_LENGTH,
-} from './constants.js';
+} from './constants.ts';
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
-import { IdeContextStore } from './ideContext.js';
+import { IdeContextStore } from './ideContext.ts';
 import {
   type IdeContext,
   FileSchema,
   IdeContextSchema,
   type File,
-} from './types.js';
+} from './types.ts';
 
 describe('ideContext', () => {
   describe('createIdeContextStore', () => {

@@ -28,18 +28,18 @@ export type {
   ListSubagentsOptions,
   CreateSubagentOptions,
   SubagentErrorCode,
-} from './types.js';
+} from './types.ts';
 
-export { SubagentError } from './types.js';
+export { SubagentError } from './types.ts';
 
 // Built-in agents registry
-export { BuiltinAgentRegistry } from './builtin-agents.js';
+export { BuiltinAgentRegistry } from './builtin-agents.ts';
 
 // Validation system
-export { SubagentValidator } from './validation.js';
+export { SubagentValidator } from './validation.ts';
 
 // Main management class
-export { SubagentManager } from './subagent-manager.js';
+export { SubagentManager } from './subagent-manager.ts';
 
 // Re-export existing runtime types for convenience
 export type {
@@ -48,9 +48,9 @@ export type {
   RunConfig,
   ToolConfig,
   SubagentTerminateMode,
-} from './types.js';
+} from './types.ts';
 
-export { SubAgentScope } from './subagent.js';
+export { SubAgentScope } from './subagent.ts';
 
 // Event system for UI integration
 export type {
@@ -63,12 +63,12 @@ export type {
   SubAgentFinishEvent,
   SubAgentErrorEvent,
   SubAgentApprovalRequestEvent,
-} from './subagent-events.js';
+} from './subagent-events.ts';
 
-export { SubAgentEventEmitter, SubAgentEventType } from './subagent-events.js';
+export { SubAgentEventEmitter, SubAgentEventType } from './subagent-events.ts';
 
 // Statistics and formatting
 export type {
   SubagentStatsSummary,
   ToolUsageStats,
-} from './subagent-statistics.js';
+} from './subagent-statistics.ts';

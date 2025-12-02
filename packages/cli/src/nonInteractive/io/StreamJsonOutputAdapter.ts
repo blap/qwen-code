@@ -15,13 +15,13 @@ import type {
   TextBlock,
   ThinkingBlock,
   ToolUseBlock,
-} from '../types.js';
+} from '../types.ts';
 import {
   BaseJsonOutputAdapter,
   type MessageState,
   type ResultOptions,
   type JsonOutputAdapterInterface,
-} from './BaseJsonOutputAdapter.js';
+} from './BaseJsonOutputAdapter.ts';
 
 /**
  * Stream JSON output adapter that emits messages immediately

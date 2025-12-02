@@ -41,26 +41,26 @@ import {
   TodoWriteTool,
   UserPromptEvent,
 } from '@qwen-code/qwen-code-core';
-import * as acp from './acp.js';
-import { AcpFileSystemService } from './fileSystemService.js';
+import * as acp from './acp.ts';
+import { AcpFileSystemService } from './fileSystemService.ts';
 import { Readable, Writable } from 'node:stream';
-import type { LoadedSettings } from '../config/settings.js';
-import { SettingScope } from '../config/settings.js';
+import type { LoadedSettings } from '../config/settings.ts';
+import { SettingScope } from '../config/settings.ts';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import { z } from 'zod';
 import { randomUUID } from 'node:crypto';
-import { getErrorMessage } from '../utils/errors.js';
-import { ExtensionStorage, type Extension } from '../config/extension.js';
-import type { CliArgs } from '../config/config.js';
-import { loadCliConfig } from '../config/config.js';
-import { ExtensionEnablementManager } from '../config/extensions/extensionEnablement.js';
+import { getErrorMessage } from '../utils/errors.ts';
+import { ExtensionStorage, type Extension } from '../config/extension.ts';
+import type { CliArgs } from '../config/config.ts';
+import { loadCliConfig } from '../config/config.ts';
+import { ExtensionEnablementManager } from '../config/extensions/extensionEnablement.ts';
 import {
   handleSlashCommand,
   getAvailableCommands,
-} from '../nonInteractiveCliCommands.js';
-import type { AvailableCommand, AvailableCommandsUpdate } from './schema.js';
-import { isSlashCommand } from '../ui/utils/commandUtils.js';
+} from '../nonInteractiveCliCommands.ts';
+import type { AvailableCommand, AvailableCommandsUpdate } from './schema.ts';
+import { isSlashCommand } from '../ui/utils/commandUtils.ts';
 
 /**
  * Built-in commands that are allowed in ACP integration mode.

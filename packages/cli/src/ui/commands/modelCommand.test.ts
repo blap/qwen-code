@@ -5,15 +5,15 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { modelCommand } from './modelCommand.js';
-import { type CommandContext } from './types.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
+import { modelCommand } from './modelCommand.ts';
+import { type CommandContext } from './types.ts';
+import { createMockCommandContext } from '../../test-utils/mockCommandContext.ts';
 import {
   AuthType,
   type ContentGeneratorConfig,
   type Config,
 } from '@qwen-code/qwen-code-core';
-import * as availableModelsModule from '../models/availableModels.js';
+import * as availableModelsModule from '../models/availableModels.ts';
 
 // Mock the availableModels module
 vi.mock('../models/availableModels.js', () => ({

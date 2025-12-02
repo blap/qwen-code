@@ -5,7 +5,7 @@
  */
 
 import { vi } from 'vitest';
-import type { WorkspaceContext } from '../utils/workspaceContext.js';
+import type { WorkspaceContext } from '../utils/workspaceContext.ts';
 
 /**
  * Creates a mock WorkspaceContext for testing

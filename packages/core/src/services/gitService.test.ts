@@ -13,13 +13,13 @@ import {
   afterEach,
   type Mock,
 } from 'vitest';
-import { GitService } from './gitService.js';
-import { Storage } from '../config/storage.js';
+import { GitService } from './gitService.ts';
+import { Storage } from '../config/storage.ts';
 import * as path from 'node:path';
 import * as fs from 'node:fs/promises';
 import * as os from 'node:os';
-import { getProjectHash, QWEN_DIR } from '../utils/paths.js';
-import { isCommandAvailable } from '../utils/shell-utils.js';
+import { getProjectHash, QWEN_DIR } from '../utils/paths.ts';
+import { isCommandAvailable } from '../utils/shell-utils.ts';
 
 vi.mock('../utils/shell-utils.js', () => ({
   isCommandAvailable: vi.fn(),

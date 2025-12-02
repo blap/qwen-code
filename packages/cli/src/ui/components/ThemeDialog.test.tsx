@@ -6,11 +6,11 @@
 
 import { render } from 'ink-testing-library';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { ThemeDialog } from './ThemeDialog.js';
-import { LoadedSettings } from '../../config/settings.js';
-import { KeypressProvider } from '../contexts/KeypressContext.js';
-import { SettingsContext } from '../contexts/SettingsContext.js';
-import { DEFAULT_THEME, themeManager } from '../themes/theme-manager.js';
+import { ThemeDialog } from './ThemeDialog.tsx';
+import { LoadedSettings } from '../../config/settings.ts';
+import { KeypressProvider } from '../contexts/KeypressContext.tsx';
+import { SettingsContext } from '../contexts/SettingsContext.tsx';
+import { DEFAULT_THEME, themeManager } from '../themes/theme-manager.ts';
 import { act } from 'react';
 
 const createMockSettings = (

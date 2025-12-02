@@ -6,14 +6,14 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
-import type { ExtendedSystemInfo } from '../../utils/systemInfo.js';
+import { theme } from '../semantic-colors.ts';
+import type { ExtendedSystemInfo } from '../../utils/systemInfo.ts';
 import {
   getSystemInfoFields,
   getFieldValue,
   type SystemInfoField,
-} from '../../utils/systemInfoFields.js';
-import { t } from '../../i18n/index.js';
+} from '../../utils/systemInfoFields.ts';
+import { t } from '../../i18n/index.ts';
 
 type AboutBoxProps = ExtendedSystemInfo;
 

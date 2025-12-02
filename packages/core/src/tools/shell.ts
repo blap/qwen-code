@@ -9,36 +9,36 @@ import path from 'node:path';
 import os, { EOL } from 'node:os';
 import crypto from 'node:crypto';
 import type { Config } from '../config/config.js';
-import { ToolNames, ToolDisplayNames } from './tool-names.js';
-import { ToolErrorType } from './tool-error.js';
+import { ToolNames, ToolDisplayNames } from './tool-names.ts';
+import { ToolErrorType } from './tool-error.ts';
 import type {
   ToolInvocation,
   ToolResult,
   ToolResultDisplay,
   ToolCallConfirmationDetails,
   ToolExecuteConfirmationDetails,
-} from './tools.js';
+} from './tools.ts';
 import {
   BaseDeclarativeTool,
   BaseToolInvocation,
   ToolConfirmationOutcome,
   Kind,
-} from './tools.js';
-import { getErrorMessage } from '../utils/errors.js';
-import { summarizeToolOutput } from '../utils/summarizer.js';
+} from './tools.ts';
+import { getErrorMessage } from '../utils/errors.ts';
+import { summarizeToolOutput } from '../utils/summarizer.ts';
 import type {
   ShellExecutionConfig,
   ShellOutputEvent,
-} from '../services/shellExecutionService.js';
-import { ShellExecutionService } from '../services/shellExecutionService.js';
-import { formatMemoryUsage } from '../utils/formatters.js';
-import type { AnsiOutput } from '../utils/terminalSerializer.js';
+} from '../services/shellExecutionService.ts';
+import { ShellExecutionService } from '../services/shellExecutionService.ts';
+import { formatMemoryUsage } from '../utils/formatters.ts';
+import type { AnsiOutput } from '../utils/terminalSerializer.ts';
 import {
   getCommandRoots,
   isCommandAllowed,
   isCommandNeedsPermission,
   stripShellWrapper,
-} from '../utils/shell-utils.js';
+} from '../utils/shell-utils.ts';
 
 export const OUTPUT_UPDATE_INTERVAL_MS = 1000;
 

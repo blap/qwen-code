@@ -10,7 +10,7 @@ import {
   getResponseText,
   flatMapTextParts,
   appendToLastTextPart,
-} from './partUtils.js';
+} from './partUtils.ts';
 import type { GenerateContentResponse, Part, PartUnion } from '@google/genai';
 
 const mockResponse = (

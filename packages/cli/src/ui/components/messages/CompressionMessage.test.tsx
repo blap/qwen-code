@@ -5,10 +5,10 @@
  */
 
 import { render } from 'ink-testing-library';
-import type { CompressionDisplayProps } from './CompressionMessage.js';
-import { CompressionMessage } from './CompressionMessage.js';
+import type { CompressionDisplayProps } from './CompressionMessage.tsx';
+import { CompressionMessage } from './CompressionMessage.tsx';
 import { CompressionStatus } from '@qwen-code/qwen-code-core';
-import type { CompressionProps } from '../../types.js';
+import type { CompressionProps } from '../../types.ts';
 import { describe, it, expect } from 'vitest';
 
 describe('<CompressionMessage />', () => {

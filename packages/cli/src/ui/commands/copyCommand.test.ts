@@ -6,10 +6,10 @@
 
 import type { Mock } from 'vitest';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { copyCommand } from './copyCommand.js';
-import { type CommandContext } from './types.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import { copyToClipboard } from '../utils/commandUtils.js';
+import { copyCommand } from './copyCommand.ts';
+import { type CommandContext } from './types.ts';
+import { createMockCommandContext } from '../../test-utils/mockCommandContext.ts';
+import { copyToClipboard } from '../utils/commandUtils.ts';
 
 vi.mock('../utils/commandUtils.js', () => ({
   copyToClipboard: vi.fn(),

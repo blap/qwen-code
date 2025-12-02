@@ -10,7 +10,7 @@ const mockFixLLMEditWithInstruction = vi.hoisted(() => vi.fn());
 const mockGenerateJson = vi.hoisted(() => vi.fn());
 const mockOpenDiff = vi.hoisted(() => vi.fn());
 
-import { IdeClient } from '../ide/ide-client.js';
+import { IdeClient } from '../ide/ide-client.ts';
 
 vi.mock('../ide/ide-client.js', () => ({
   IdeClient: {
@@ -45,18 +45,18 @@ import {
   SmartEditTool,
   type EditToolParams,
   calculateReplacement,
-} from './smart-edit.js';
-import { applyReplacement } from './edit.js';
-import { type FileDiff, ToolConfirmationOutcome } from './tools.js';
-import { ToolErrorType } from './tool-error.js';
+} from './smart-edit.ts';
+import { applyReplacement } from './edit.ts';
+import { type FileDiff, ToolConfirmationOutcome } from './tools.ts';
+import { ToolErrorType } from './tool-error.ts';
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
-import { ApprovalMode, type Config } from '../config/config.js';
+import { ApprovalMode, type Config } from '../config/config.ts';
 import { type Content, type Part, type SchemaUnion } from '@google/genai';
-import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.js';
-import { StandardFileSystemService } from '../services/fileSystemService.js';
-import type { BaseLlmClient } from '../core/baseLlmClient.js';
+import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.ts';
+import { StandardFileSystemService } from '../services/fileSystemService.ts';
+import type { BaseLlmClient } from '../core/baseLlmClient.ts';
 
 describe('SmartEditTool', () => {
   let tool: SmartEditTool;
@@ -130,7 +130,7 @@ describe('SmartEditTool', () => {
             .join('\n');
         }
         const snippetMatch = promptText.match(
-          /Problematic target snippet:\n```\n([\s\S]*?)\n```/,
+          /Problematic target snippet:\n```\n([\\s\\S]*?)\n```/,
         );
         const problematicSnippet =
           snippetMatch && snippetMatch[1] ? snippetMatch[1] : '';

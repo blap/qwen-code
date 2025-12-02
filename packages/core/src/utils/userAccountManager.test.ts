@@ -6,7 +6,7 @@
 
 import type { Mock } from 'vitest';
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { UserAccountManager } from './userAccountManager.js';
+import { UserAccountManager } from './userAccountManager.ts';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import path from 'node:path';

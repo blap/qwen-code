@@ -23,7 +23,7 @@ vi.mock('../contexts/VimModeContext.js', () => ({
   })),
 }));
 import { ApprovalMode } from '@qwen-code/qwen-code-core';
-import { StreamingState } from '../types.js';
+import { StreamingState } from '../types.ts';
 
 // Mock child components
 vi.mock('./LoadingIndicator.js', () => ({

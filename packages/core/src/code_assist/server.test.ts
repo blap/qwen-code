@@ -5,9 +5,9 @@
  */
 
 import { beforeEach, describe, it, expect, vi } from 'vitest';
-import { CodeAssistServer } from './server.js';
+import { CodeAssistServer } from './server.ts';
 import { OAuth2Client } from 'google-auth-library';
-import { UserTierId } from './types.js';
+import { UserTierId } from './types.ts';
 
 vi.mock('google-auth-library');
 

@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { McpClientManager } from './mcp-client-manager.js';
-import { McpClient } from './mcp-client.js';
-import type { ToolRegistry } from './tool-registry.js';
-import type { PromptRegistry } from '../prompts/prompt-registry.js';
-import type { WorkspaceContext } from '../utils/workspaceContext.js';
-import type { Config } from '../config/config.js';
+import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
+import { McpClientManager } from './mcp-client-manager.ts';
+import { McpClient } from './mcp-client.ts';
+import type { ToolRegistry } from './tool-registry.ts';
+import type { PromptRegistry } from '../prompts/prompt-registry.ts';
+import type { WorkspaceContext } from '../utils/workspaceContext.ts';
+import type { Config } from '../config/config.ts';
 
 vi.mock('./mcp-client.js', async () => {
   const originalModule = await vi.importActual('./mcp-client.js');
@@ -35,7 +35,7 @@ describe('McpClientManager', () => {
       disconnect: vi.fn(),
       getStatus: vi.fn(),
     };
-    vi.mocked(McpClient).mockReturnValue(
+    (McpClient as Mock).mockReturnValue(
       mockedMcpClient as unknown as McpClient,
     );
     const manager = new McpClientManager(
@@ -62,7 +62,7 @@ describe('McpClientManager', () => {
       disconnect: vi.fn(),
       getStatus: vi.fn(),
     };
-    vi.mocked(McpClient).mockReturnValue(
+    (McpClient as Mock).mockReturnValue(
       mockedMcpClient as unknown as McpClient,
     );
     const manager = new McpClientManager(

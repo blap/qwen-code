@@ -10,7 +10,7 @@ import {
   type SettingDefinition,
   type Settings,
   type SettingsSchema,
-} from './settingsSchema.js';
+} from './settingsSchema.ts';
 
 describe('SettingsSchema', () => {
   describe('getSettingsSchema', () => {
@@ -139,12 +139,16 @@ describe('SettingsSchema', () => {
     });
 
     it('should have consistent default values for boolean settings', () => {
+      const booleanDefaults: Array<{ type: string; default: unknown }> = [];
       const checkBooleanDefaults = (schema: SettingsSchema) => {
         Object.entries(schema).forEach(([, definition]) => {
           const def = definition as SettingDefinition;
           if (def.type === 'boolean') {
-            // Boolean settings can have boolean or undefined defaults (for optional settings)
-            expect(['boolean', 'undefined']).toContain(typeof def.default);
+            // Collect boolean settings to validate outside the conditional
+            booleanDefaults.push({
+              type: typeof def.default,
+              default: def.default,
+            });
           }
           if (def.properties) {
             checkBooleanDefaults(def.properties);
@@ -153,6 +157,11 @@ describe('SettingsSchema', () => {
       };
 
       checkBooleanDefaults(getSettingsSchema() as SettingsSchema);
+
+      // Validate all boolean defaults after collection
+      for (const booleanDef of booleanDefaults) {
+        expect(['boolean', 'undefined']).toContain(booleanDef.type);
+      }
     });
 
     it('should have showInDialog property configured', () => {

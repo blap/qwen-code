@@ -14,13 +14,13 @@ import type {
   ElementContent,
   RootContent,
 } from 'hast';
-import { themeManager } from '../themes/theme-manager.js';
-import type { Theme } from '../themes/theme.js';
+import { themeManager } from '../themes/theme-manager.ts';
+import type { Theme } from '../themes/theme.ts';
 import {
   MaxSizedBox,
   MINIMUM_MAX_HEIGHT,
-} from '../components/shared/MaxSizedBox.js';
-import type { LoadedSettings } from '../../config/settings.js';
+} from '../components/shared/MaxSizedBox.tsx';
+import type { LoadedSettings } from '../../config/settings.ts';
 
 // Configure theming and parsing utilities.
 const lowlight = createLowlight(common);

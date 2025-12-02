@@ -15,10 +15,10 @@ import type {
   QuitConfirmationRequest,
   HistoryItemWithoutId,
   StreamingState,
-} from '../types.js';
-import type { QwenAuthState } from '../hooks/useQwenAuth.js';
-import type { CommandContext, SlashCommand } from '../commands/types.js';
-import type { TextBuffer } from '../components/shared/text-buffer.js';
+} from '../types.ts';
+import type { QwenAuthState } from '../hooks/useQwenAuth.ts';
+import type { CommandContext, SlashCommand } from '../commands/types.ts';
+import type { TextBuffer } from '../components/shared/text-buffer.ts';
 import type {
   AuthType,
   IdeContext,
@@ -28,9 +28,9 @@ import type {
   FallbackIntent,
 } from '@qwen-code/qwen-code-core';
 import type { DOMElement } from 'ink';
-import type { SessionStatsState } from '../contexts/SessionContext.js';
-import type { ExtensionUpdateState } from '../state/extensions.js';
-import type { UpdateObject } from '../utils/updateCheck.js';
+import type { SessionStatsState } from './SessionContext.tsx';
+import type { ExtensionUpdateState } from '../state/extensions.ts';
+import type { UpdateObject } from '../utils/updateCheck.ts';
 
 export interface ProQuotaDialogRequest {
   failedModel: string;
@@ -38,8 +38,8 @@ export interface ProQuotaDialogRequest {
   resolve: (intent: FallbackIntent) => void;
 }
 
-import { type UseHistoryManagerReturn } from '../hooks/useHistoryManager.js';
-import { type RestartReason } from '../hooks/useIdeTrustListener.js';
+import { type UseHistoryManagerReturn } from '../hooks/useHistoryManager.ts';
+import { type RestartReason } from '../hooks/useIdeTrustListener.ts';
 
 export interface UIState {
   history: HistoryItem[];

@@ -5,9 +5,9 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { permissionsCommand } from './permissionsCommand.js';
-import { type CommandContext, CommandKind } from './types.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
+import { permissionsCommand } from './permissionsCommand.ts';
+import { type CommandContext, CommandKind } from './types.ts';
+import { createMockCommandContext } from '../../test-utils/mockCommandContext.ts';
 
 describe('permissionsCommand', () => {
   let mockContext: CommandContext;

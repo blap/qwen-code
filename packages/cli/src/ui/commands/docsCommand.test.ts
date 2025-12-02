@@ -6,10 +6,10 @@
 
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import open from 'open';
-import { docsCommand } from './docsCommand.js';
-import { type CommandContext } from './types.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import { MessageType } from '../types.js';
+import { docsCommand } from './docsCommand.ts';
+import { type CommandContext } from './types.ts';
+import { createMockCommandContext } from '../../../test-utils/mockCommandContext.ts';
+import { MessageType } from '../types.ts';
 
 // Mock the 'open' library
 vi.mock('open', () => ({

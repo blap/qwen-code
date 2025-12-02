@@ -11,11 +11,11 @@
  * - hook_callback: Process hook callbacks (placeholder for future)
  */
 
-import { BaseController } from './baseController.js';
+import { BaseController } from './baseController.ts';
 import type {
   ControlRequestPayload,
   CLIHookCallbackRequest,
-} from '../../types.js';
+} from '../../types.ts';
 
 export class HookController extends BaseController {
   /**

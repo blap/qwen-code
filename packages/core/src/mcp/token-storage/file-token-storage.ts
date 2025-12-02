@@ -8,8 +8,8 @@ import { promises as fs } from 'node:fs';
 import * as path from 'node:path';
 import * as os from 'node:os';
 import * as crypto from 'node:crypto';
-import { BaseTokenStorage } from './base-token-storage.js';
-import type { OAuthCredentials } from './types.js';
+import { BaseTokenStorage } from './base-token-storage.ts';
+import type { OAuthCredentials } from './types.ts';
 
 export class FileTokenStorage extends BaseTokenStorage {
   private readonly tokenFilePath: string;

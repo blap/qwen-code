@@ -5,18 +5,18 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderWithProviders } from '../../../test-utils/render.js';
+import { renderWithProviders } from '../../../test-utils/render.tsx';
 import type React from 'react';
 import {
   RadioButtonSelect,
   type RadioSelectItem,
   type RadioButtonSelectProps,
-} from './RadioButtonSelect.js';
+} from './RadioButtonSelect.tsx';
 import {
   BaseSelectionList,
   type BaseSelectionListProps,
   type RenderItemContext,
-} from './BaseSelectionList.js';
+} from './BaseSelectionList.tsx';
 
 vi.mock('./BaseSelectionList.js', () => ({
   BaseSelectionList: vi.fn(() => null),

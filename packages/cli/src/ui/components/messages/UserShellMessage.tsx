@@ -6,7 +6,7 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../../semantic-colors.js';
+import { theme } from '../../semantic-colors.ts';
 
 interface UserShellMessageProps {
   text: string;

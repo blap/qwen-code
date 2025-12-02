@@ -7,7 +7,7 @@
 import type { UpdateInfo } from 'update-notifier';
 import updateNotifier from 'update-notifier';
 import semver from 'semver';
-import { getPackageJson } from '../../utils/package.js';
+import { getPackageJson } from '../../utils/package.ts';
 
 export const FETCH_TIMEOUT_MS = 2000;
 

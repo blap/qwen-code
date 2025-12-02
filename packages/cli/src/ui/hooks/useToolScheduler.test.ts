@@ -11,7 +11,7 @@ import { renderHook, act } from '@testing-library/react';
 import {
   useReactToolScheduler,
   mapToDisplay,
-} from './useReactToolScheduler.js';
+} from './useReactToolScheduler.ts';
 import type { PartUnion, FunctionResponse } from '@google/genai';
 import type {
   Config,
@@ -31,7 +31,7 @@ import {
   ApprovalMode,
   MockTool,
 } from '@qwen-code/qwen-code-core';
-import { ToolCallStatus } from '../types.js';
+import { ToolCallStatus } from '../types.ts';
 
 // Mocks
 vi.mock('@qwen-code/qwen-code-core', async () => {
@@ -734,13 +734,11 @@ describe('mapToDisplay', () => {
         expect(toolDisplay.renderOutputAsMarkdown).toBe(
           extraProps?.tool?.isOutputMarkdown ?? false,
         );
-        if (status === 'awaiting_approval') {
-          expect(toolDisplay.confirmationDetails).toBe(
-            extraProps!.confirmationDetails,
-          );
-        } else {
-          expect(toolDisplay.confirmationDetails).toBeUndefined();
-        }
+        expect(toolDisplay.confirmationDetails).toBe(
+          status === 'awaiting_approval'
+            ? extraProps!.confirmationDetails
+            : undefined,
+        );
       });
     },
   );

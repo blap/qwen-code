@@ -7,15 +7,15 @@
 import type React from 'react';
 import { useCallback, useState } from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
+import { theme } from '../semantic-colors.ts';
 import { ApprovalMode, APPROVAL_MODES } from '@qwen-code/qwen-code-core';
-import { RadioButtonSelect } from './shared/RadioButtonSelect.js';
-import type { LoadedSettings } from '../../config/settings.js';
-import { SettingScope } from '../../config/settings.js';
-import { getScopeMessageForSetting } from '../../utils/dialogScopeUtils.js';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { ScopeSelector } from './shared/ScopeSelector.js';
-import { t } from '../../i18n/index.js';
+import { RadioButtonSelect } from './shared/RadioButtonSelect.tsx';
+import type { LoadedSettings } from '../../config/settings.ts';
+import { SettingScope } from '../../config/settings.ts';
+import { getScopeMessageForSetting } from '../../utils/dialogScopeUtils.ts';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { ScopeSelector } from './shared/ScopeSelector.tsx';
+import { t } from '../../i18n/index.ts';
 
 interface ApprovalModeDialogProps {
   /** Callback function when an approval mode is selected */

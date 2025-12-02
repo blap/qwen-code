@@ -23,8 +23,8 @@ import {
   IdeConnectionEvent,
   KittySequenceOverflowEvent,
   IdeConnectionType,
-} from '../types.js';
-import type { RumEvent, RumPayload } from './event-types.js';
+} from '../types.ts';
+import type { RumEvent, RumPayload } from './event-types.ts';
 
 // Mock dependencies
 vi.mock('../../utils/user_id.js', () => ({

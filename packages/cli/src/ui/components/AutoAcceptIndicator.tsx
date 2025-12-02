@@ -6,9 +6,9 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
+import { theme } from '../semantic-colors.ts';
 import { ApprovalMode } from '@qwen-code/qwen-code-core';
-import { t } from '../../i18n/index.js';
+import { t } from '../../i18n/index.ts';
 
 interface AutoAcceptIndicatorProps {
   approvalMode: ApprovalMode;

@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { BaseTokenStorage } from './base-token-storage.js';
-import { FileTokenStorage } from './file-token-storage.js';
-import type { TokenStorage, OAuthCredentials } from './types.js';
-import { TokenStorageType } from './types.js';
+import { BaseTokenStorage } from './base-token-storage.ts';
+import { FileTokenStorage } from './file-token-storage.ts';
+import type { TokenStorage, OAuthCredentials } from './types.ts';
+import { TokenStorageType } from './types.ts';
 
 const FORCE_FILE_STORAGE_ENV_VAR = 'GEMINI_FORCE_FILE_STORAGE';
 
@@ -25,9 +25,8 @@ export class HybridTokenStorage extends BaseTokenStorage {
 
     if (!forceFileStorage) {
       try {
-        const { KeychainTokenStorage } = await import(
-          './keychain-token-storage.js'
-        );
+        const { KeychainTokenStorage } =
+          await import('./keychain-token-storage.js');
         const keychainStorage = new KeychainTokenStorage(this.serviceName);
 
         const isAvailable = await keychainStorage.isAvailable();

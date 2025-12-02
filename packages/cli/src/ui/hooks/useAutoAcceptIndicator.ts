@@ -10,9 +10,9 @@ import {
   type Config,
 } from '@qwen-code/qwen-code-core';
 import { useEffect, useState } from 'react';
-import { useKeypress } from './useKeypress.js';
-import type { HistoryItemWithoutId } from '../types.js';
-import { MessageType } from '../types.js';
+import { useKeypress } from './useKeypress.ts';
+import type { HistoryItemWithoutId } from '../types.ts';
+import { MessageType } from '../types.ts';
 
 export interface UseAutoAcceptIndicatorArgs {
   config: Config;

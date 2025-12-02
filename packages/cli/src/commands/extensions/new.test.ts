@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { newCommand } from './new.js';
+import { newCommand } from './new.ts';
 import yargs from 'yargs';
 import * as fsPromises from 'node:fs/promises';
 import path from 'node:path';

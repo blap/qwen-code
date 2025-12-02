@@ -5,10 +5,10 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { OpenAIContentGenerator } from '../openaiContentGenerator/openaiContentGenerator.js';
+import { OpenAIContentGenerator } from '../openaiContentGenerator/openaiContentGenerator.ts';
 import type { Config } from '../../config/config.js';
 import { AuthType } from '../contentGenerator.js';
-import type { OpenAICompatibleProvider } from '../openaiContentGenerator/provider/index.js';
+import type { OpenAICompatibleProvider } from '../openaiContentGenerator/provider/index.ts';
 import OpenAI from 'openai';
 
 // Mock OpenAI
@@ -114,18 +114,22 @@ describe('OpenAIContentGenerator Timeout Handling', () => {
       for (const error of timeoutErrors) {
         mockOpenAIClient.chat.completions.create.mockRejectedValueOnce(error);
 
+        let caughtError: unknown;
         try {
           await generator.generateContent(request, 'test-prompt-id');
-        } catch (thrownError: unknown) {
-          // Should contain timeout-specific messaging and troubleshooting tips
-          const errorMessage =
-            thrownError instanceof Error
-              ? thrownError.message
-              : String(thrownError);
-          expect(errorMessage).toMatch(
-            /timeout after \d+s|Troubleshooting tips:/,
-          );
+        } catch (e: unknown) {
+          caughtError = e;
         }
+
+        // Check that an error was caught and has the expected pattern
+        expect(caughtError).toBeDefined();
+        const errorMessage =
+          caughtError instanceof Error
+            ? caughtError.message
+            : String(caughtError);
+        expect(errorMessage).toMatch(
+          /timeout after \d+s|Troubleshooting tips:/,
+        );
       }
     });
 
@@ -146,19 +150,23 @@ describe('OpenAIContentGenerator Timeout Handling', () => {
       for (const error of nonTimeoutErrors) {
         mockOpenAIClient.chat.completions.create.mockRejectedValueOnce(error);
 
+        let caughtError: unknown;
         try {
           await generator.generateContent(request, 'test-prompt-id');
-        } catch (thrownError: unknown) {
-          // Should NOT contain timeout-specific messaging
-          const errorMessage =
-            thrownError instanceof Error
-              ? thrownError.message
-              : String(thrownError);
-          expect(errorMessage).not.toMatch(/timeout after \d+s/);
-          expect(errorMessage).not.toMatch(/Troubleshooting tips:/);
-          // Should preserve the original error message
-          expect(errorMessage).toMatch(new RegExp(error.message));
+        } catch (e: unknown) {
+          caughtError = e;
         }
+
+        // Check that an error was caught and has the expected characteristics
+        expect(caughtError).toBeDefined();
+        const errorMessage =
+          caughtError instanceof Error
+            ? caughtError.message
+            : String(caughtError);
+        expect(errorMessage).not.toMatch(/timeout after \d+s/);
+        expect(errorMessage).not.toMatch(/Troubleshooting tips:/);
+        // Should preserve the original error message
+        expect(errorMessage).toMatch(new RegExp(error.message));
       }
     });
   });
@@ -177,7 +185,7 @@ describe('OpenAIContentGenerator Timeout Handling', () => {
       await expect(
         generator.generateContent(request, 'test-prompt-id'),
       ).rejects.toThrow(
-        /Request timeout after \d+s\. Try reducing input length or increasing timeout in config\./,
+        /Request timeout after \d+s. Try reducing input length or increasing timeout in config\./,
       );
     });
 
@@ -205,17 +213,23 @@ describe('OpenAIContentGenerator Timeout Handling', () => {
         model: 'gpt-4',
       };
 
+      let caughtError: unknown;
       try {
         await generator.generateContent(request, 'test-prompt-id');
       } catch (error: unknown) {
-        const errorMessage =
-          error instanceof Error ? error.message : String(error);
-        expect(errorMessage).toContain('Troubleshooting tips:');
-        expect(errorMessage).toContain('Reduce input length or complexity');
-        expect(errorMessage).toContain('Increase timeout in config');
-        expect(errorMessage).toContain('Check network connectivity');
-        expect(errorMessage).toContain('Consider using streaming mode');
+        caughtError = error;
       }
+
+      expect(caughtError).toBeDefined();
+      const errorMessage =
+        caughtError instanceof Error
+          ? caughtError.message
+          : String(caughtError);
+      expect(errorMessage).toContain('Troubleshooting tips:');
+      expect(errorMessage).toContain('Reduce input length or complexity');
+      expect(errorMessage).toContain('Increase timeout in config');
+      expect(errorMessage).toContain('Check network connectivity');
+      expect(errorMessage).toContain('Consider using streaming mode');
     });
   });
 
@@ -232,7 +246,7 @@ describe('OpenAIContentGenerator Timeout Handling', () => {
       await expect(
         generator.generateContentStream(request, 'test-prompt-id'),
       ).rejects.toThrow(
-        /Streaming request timeout after \d+s\. Try reducing input length or increasing timeout in config\./,
+        /Streaming request timeout after \d+s. Try reducing input length or increasing timeout in config\./,
       );
     });
 
@@ -245,15 +259,21 @@ describe('OpenAIContentGenerator Timeout Handling', () => {
         model: 'gpt-4',
       };
 
+      let caughtError: unknown;
       try {
         await generator.generateContentStream(request, 'test-prompt-id');
       } catch (error: unknown) {
-        const errorMessage =
-          error instanceof Error ? error.message : String(error);
-        expect(errorMessage).toContain('Streaming timeout troubleshooting:');
-        expect(errorMessage).toContain('Check network connectivity');
-        expect(errorMessage).toContain('Consider using non-streaming mode');
+        caughtError = error;
       }
+
+      expect(caughtError).toBeDefined();
+      const errorMessage =
+        caughtError instanceof Error
+          ? caughtError.message
+          : String(caughtError);
+      expect(errorMessage).toContain('Streaming timeout troubleshooting:');
+      expect(errorMessage).toContain('Check network connectivity');
+      expect(errorMessage).toContain('Consider using non-streaming mode');
     });
   });
 

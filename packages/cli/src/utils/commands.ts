@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { type SlashCommand } from '../ui/commands/types.js';
+import { type SlashCommand } from '../ui/commands/types.ts';
 
 export type ParsedSlashCommand = {
   commandToExecute: SlashCommand | undefined;

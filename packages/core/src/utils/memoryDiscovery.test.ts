@@ -8,7 +8,7 @@ import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import * as fsPromises from 'node:fs/promises';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { loadServerHierarchicalMemory } from './memoryDiscovery.js';
+import { loadServerHierarchicalMemory } from './memoryDiscovery.ts';
 import {
   setGeminiMdFilename,
   DEFAULT_CONTEXT_FILENAME,

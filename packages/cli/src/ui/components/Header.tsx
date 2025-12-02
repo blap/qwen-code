@@ -7,10 +7,10 @@
 import type React from 'react';
 import { Box, Text } from 'ink';
 import Gradient from 'ink-gradient';
-import { theme } from '../semantic-colors.js';
-import { shortAsciiLogo, longAsciiLogo, tinyAsciiLogo } from './AsciiArt.js';
-import { getAsciiArtWidth } from '../utils/textUtils.js';
-import { useTerminalSize } from '../hooks/useTerminalSize.js';
+import { theme } from '../semantic-colors.ts';
+import { shortAsciiLogo, longAsciiLogo, tinyAsciiLogo } from './AsciiArt.ts';
+import { getAsciiArtWidth } from '../utils/textUtils.ts';
+import { useTerminalSize } from '../hooks/useTerminalSize.ts';
 
 interface HeaderProps {
   customAsciiArt?: string; // For user-defined ASCII art

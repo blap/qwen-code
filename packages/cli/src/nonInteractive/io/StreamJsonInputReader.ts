@@ -12,7 +12,7 @@ import type {
   CLIControlResponse,
   CLIMessage,
   ControlCancelRequest,
-} from '../types.js';
+} from '../types.ts';
 
 export type StreamJsonInputMessage =
   | CLIMessage

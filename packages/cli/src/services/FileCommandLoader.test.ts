@@ -8,21 +8,21 @@ import * as path from 'node:path';
 import type { Config } from '@qwen-code/qwen-code-core';
 import { Storage } from '@qwen-code/qwen-code-core';
 import mock from 'mock-fs';
-import { FileCommandLoader } from './FileCommandLoader.js';
-import { assert, vi } from 'vitest';
-import { createMockCommandContext } from '../test-utils/mockCommandContext.js';
+import { FileCommandLoader } from './FileCommandLoader.ts';
+import { vi } from 'vitest';
+import { createMockCommandContext } from '../test-utils/mockCommandContext.ts';
 import {
   SHELL_INJECTION_TRIGGER,
   SHORTHAND_ARGS_PLACEHOLDER,
   type PromptPipelineContent,
-} from './prompt-processors/types.js';
+} from './prompt-processors/types.ts';
 import {
   ConfirmationRequiredError,
   ShellProcessor,
-} from './prompt-processors/shellProcessor.js';
-import { DefaultArgumentProcessor } from './prompt-processors/argumentProcessor.js';
-import type { CommandContext } from '../ui/commands/types.js';
-import { AtFileProcessor } from './prompt-processors/atFileProcessor.js';
+} from './prompt-processors/shellProcessor.ts';
+import { DefaultArgumentProcessor } from './prompt-processors/argumentProcessor.ts';
+import type { CommandContext } from '../ui/commands/types.ts';
+import { AtFileProcessor } from './prompt-processors/atFileProcessor.ts';
 
 const mockShellProcess = vi.hoisted(() => vi.fn());
 const mockAtFileProcess = vi.hoisted(() => vi.fn());
@@ -130,22 +130,19 @@ describe('FileCommandLoader', () => {
       }),
       '',
     );
-    if (result?.type === 'submit_prompt') {
-      expect(result.content).toEqual([{ text: 'This is a test prompt' }]);
-    } else {
-      assert.fail('Incorrect action type');
-    }
+    const isSubmitPromptType = result?.type === 'submit_prompt';
+    const content = isSubmitPromptType ? result?.content : undefined;
+
+    expect(isSubmitPromptType).toBe(true);
+    expect(content).toEqual([{ text: 'This is a test prompt' }]);
   });
 
   // Symlink creation on Windows requires special permissions that are not
   // available in the standard CI environment. Therefore, we skip these tests
   // on Windows to prevent CI failures. The core functionality is still
   // validated on Linux and macOS.
-  const itif = (condition: boolean) => (condition ? it : it.skip);
-
-  itif(process.platform !== 'win32')(
-    'loads commands from a symlinked directory',
-    async () => {
+  if (process.platform !== 'win32') {
+    it('loads commands from a symlinked directory', async () => {
       const userCommandsDir = Storage.getUserCommandsDir();
       const realCommandsDir = '/real/commands';
       mock({
@@ -165,12 +162,16 @@ describe('FileCommandLoader', () => {
       const command = commands[0];
       expect(command).toBeDefined();
       expect(command.name).toBe('test');
-    },
-  );
+    });
+  } else {
+    it.todo(
+      'loads commands from a symlinked directory - skipped on Windows',
+      () => {},
+    );
+  }
 
-  itif(process.platform !== 'win32')(
-    'loads commands from a symlinked subdirectory',
-    async () => {
+  if (process.platform !== 'win32') {
+    it('loads commands from a symlinked subdirectory', async () => {
       const userCommandsDir = Storage.getUserCommandsDir();
       const realNamespacedDir = '/real/namespaced-commands';
       mock({
@@ -191,8 +192,13 @@ describe('FileCommandLoader', () => {
       const command = commands[0];
       expect(command).toBeDefined();
       expect(command.name).toBe('namespaced:my-test');
-    },
-  );
+    });
+  } else {
+    it.todo(
+      'loads commands from a symlinked subdirectory - skipped on Windows',
+      () => {},
+    );
+  }
 
   it('loads multiple commands', async () => {
     const userCommandsDir = Storage.getUserCommandsDir();
@@ -286,11 +292,13 @@ describe('FileCommandLoader', () => {
       }),
       '',
     );
-    if (userResult?.type === 'submit_prompt') {
-      expect(userResult.content).toEqual([{ text: 'User prompt' }]);
-    } else {
-      assert.fail('Incorrect action type for user command');
-    }
+    const isUserSubmitPromptType = userResult?.type === 'submit_prompt';
+    const userContent = isUserSubmitPromptType
+      ? userResult?.content
+      : undefined;
+
+    expect(isUserSubmitPromptType).toBe(true);
+    expect(userContent).toEqual([{ text: 'User prompt' }]);
     const projectResult = await commands[1].action?.(
       createMockCommandContext({
         invocation: {
@@ -301,11 +309,13 @@ describe('FileCommandLoader', () => {
       }),
       '',
     );
-    if (projectResult?.type === 'submit_prompt') {
-      expect(projectResult.content).toEqual([{ text: 'Project prompt' }]);
-    } else {
-      assert.fail('Incorrect action type for project command');
-    }
+    const isProjectSubmitPromptType = projectResult?.type === 'submit_prompt';
+    const projectContent = isProjectSubmitPromptType
+      ? projectResult?.content
+      : undefined;
+
+    expect(isProjectSubmitPromptType).toBe(true);
+    expect(projectContent).toEqual([{ text: 'Project prompt' }]);
   });
 
   it('ignores files with TOML syntax errors', async () => {
@@ -635,9 +645,9 @@ describe('FileCommandLoader', () => {
         '',
       );
       expect(result0?.type).toBe('submit_prompt');
-      if (result0?.type === 'submit_prompt') {
-        expect(result0.content).toEqual([{ text: 'User deploy command' }]);
-      }
+      const content0 =
+        result0?.type === 'submit_prompt' ? result0.content : undefined;
+      expect(content0).toEqual([{ text: 'User deploy command' }]);
 
       expect(commands[1].name).toBe('deploy');
       expect(commands[1].extensionName).toBeUndefined();
@@ -652,9 +662,9 @@ describe('FileCommandLoader', () => {
         '',
       );
       expect(result1?.type).toBe('submit_prompt');
-      if (result1?.type === 'submit_prompt') {
-        expect(result1.content).toEqual([{ text: 'Project deploy command' }]);
-      }
+      const content1 =
+        result1?.type === 'submit_prompt' ? result1.content : undefined;
+      expect(content1).toEqual([{ text: 'Project deploy command' }]);
 
       expect(commands[2].name).toBe('deploy');
       expect(commands[2].extensionName).toBe('test-ext');
@@ -670,9 +680,9 @@ describe('FileCommandLoader', () => {
         '',
       );
       expect(result2?.type).toBe('submit_prompt');
-      if (result2?.type === 'submit_prompt') {
-        expect(result2.content).toEqual([{ text: 'Extension deploy command' }]);
-      }
+      const content2 =
+        result2?.type === 'submit_prompt' ? result2.content : undefined;
+      expect(content2).toEqual([{ text: 'Extension deploy command' }]);
     });
 
     it('only loads commands from active extensions', async () => {
@@ -819,13 +829,11 @@ describe('FileCommandLoader', () => {
         }),
         '',
       );
-      if (result?.type === 'submit_prompt') {
-        expect(result.content).toEqual([
-          { text: 'Nested command from extension a' },
-        ]);
-      } else {
-        assert.fail('Incorrect action type');
-      }
+      const isSubmitPromptType = result?.type === 'submit_prompt';
+      const content = isSubmitPromptType ? result?.content : undefined;
+
+      expect(isSubmitPromptType).toBe(true);
+      expect(content).toEqual([{ text: 'Nested command from extension a' }]);
     });
   });
 
@@ -855,11 +863,11 @@ describe('FileCommandLoader', () => {
         'do something cool',
       );
       expect(result?.type).toBe('submit_prompt');
-      if (result?.type === 'submit_prompt') {
-        expect(result.content).toEqual([
-          { text: 'The user wants to: do something cool' },
-        ]);
-      }
+      const content =
+        result?.type === 'submit_prompt' ? result?.content : undefined;
+      expect(content).toEqual([
+        { text: 'The user wants to: do something cool' },
+      ]);
     });
   });
 
@@ -889,11 +897,11 @@ describe('FileCommandLoader', () => {
         '1.2.0 added "a feature"',
       );
       expect(result?.type).toBe('submit_prompt');
-      if (result?.type === 'submit_prompt') {
-        const expectedContent =
-          'This is the instruction.\n\n/model_led 1.2.0 added "a feature"';
-        expect(result.content).toEqual([{ text: expectedContent }]);
-      }
+      const content =
+        result?.type === 'submit_prompt' ? result?.content : undefined;
+      const expectedContent =
+        'This is the instruction.\n\n/model_led 1.2.0 added "a feature"';
+      expect(content).toEqual([{ text: expectedContent }]);
     });
   });
 
@@ -961,9 +969,9 @@ describe('FileCommandLoader', () => {
       );
 
       expect(result?.type).toBe('submit_prompt');
-      if (result?.type === 'submit_prompt') {
-        expect(result.content).toEqual([{ text: 'Run hello' }]);
-      }
+      const content =
+        result?.type === 'submit_prompt' ? result?.content : undefined;
+      expect(content).toEqual([{ text: 'Run hello' }]);
     });
 
     it('returns a "confirm_shell_commands" action if shell processing requires it', async () => {
@@ -994,10 +1002,17 @@ describe('FileCommandLoader', () => {
       );
 
       expect(result?.type).toBe('confirm_shell_commands');
-      if (result?.type === 'confirm_shell_commands') {
-        expect(result.commandsToConfirm).toEqual(['rm -rf /']);
-        expect(result.originalInvocation.raw).toBe(rawInvocation);
-      }
+      const isConfirmShellType = result?.type === 'confirm_shell_commands';
+      const commandsToConfirm = isConfirmShellType
+        ? result?.commandsToConfirm
+        : undefined;
+      const originalRaw = isConfirmShellType
+        ? result?.originalInvocation.raw
+        : undefined;
+
+      expect(isConfirmShellType).toBe(true);
+      expect(commandsToConfirm).toEqual(['rm -rf /']);
+      expect(originalRaw).toBe(rawInvocation);
     });
 
     it('re-throws other errors from the processor', async () => {
@@ -1104,25 +1119,27 @@ describe('FileCommandLoader', () => {
         expect.any(Object),
       );
 
-      if (result?.type === 'submit_prompt') {
-        const contentAsArray = Array.isArray(result.content)
-          ? result.content
-          : [result.content];
-        expect(contentAsArray.length).toBeGreaterThan(0);
-        const firstPart = contentAsArray[0];
+      const isSubmitPromptType = result?.type === 'submit_prompt';
+      const contentAsArray =
+        isSubmitPromptType && result?.content
+          ? Array.isArray(result.content)
+            ? result.content
+            : [result.content]
+          : [];
+      expect(contentAsArray.length).toBeGreaterThan(0);
+      const firstPart =
+        contentAsArray.length > 0 ? contentAsArray[0] : undefined;
+      const hasTextProperty =
+        firstPart && typeof firstPart === 'object' && 'text' in firstPart;
+      const firstPartText = hasTextProperty
+        ? (firstPart as { text: string }).text
+        : '';
 
-        if (typeof firstPart === 'object' && firstPart && 'text' in firstPart) {
-          expect(firstPart.text).toContain(
-            '-at-file-processed-shell-processed-default-processed',
-          );
-        } else {
-          assert.fail(
-            'First part of content is not a text part or is a string',
-          );
-        }
-      } else {
-        assert.fail('Incorrect action type');
-      }
+      expect(isSubmitPromptType).toBe(true);
+      expect(hasTextProperty).toBe(true);
+      expect(firstPartText).toContain(
+        '-at-file-processed-shell-processed-default-processed',
+      );
     });
   });
 
@@ -1176,11 +1193,9 @@ describe('FileCommandLoader', () => {
         '',
       );
       expect(result?.type).toBe('submit_prompt');
-      if (result?.type === 'submit_prompt') {
-        expect(result.content).toEqual([
-          { text: 'Context from file: file content' },
-        ]);
-      }
+      const content =
+        result?.type === 'submit_prompt' ? result?.content : undefined;
+      expect(content).toEqual([{ text: 'Context from file: file content' }]);
     });
   });
 

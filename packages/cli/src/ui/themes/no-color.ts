@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { ColorsTheme } from './theme.js';
-import { Theme } from './theme.js';
-import type { SemanticColors } from './semantic-tokens.js';
+import type { ColorsTheme } from './theme.ts';
+import { Theme } from './theme.ts';
+import type { SemanticColors } from './semantic-tokens.ts';
 
 const noColorColorsTheme: ColorsTheme = {
   type: 'ansi',

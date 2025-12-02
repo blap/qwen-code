@@ -5,13 +5,13 @@
  */
 
 import { useEffect, useState } from 'react';
-import { appEvents } from './../../utils/events.js';
+import { appEvents } from '../../utils/events.ts';
 import { Box, Text } from 'ink';
-import { useConfig } from '../contexts/ConfigContext.js';
+import { useConfig } from '../contexts/ConfigContext.tsx';
 import { type McpClient, MCPServerStatus } from '@qwen-code/qwen-code-core';
-import { GeminiSpinner } from './GeminiRespondingSpinner.js';
-import { theme } from '../semantic-colors.js';
-import { t } from '../../i18n/index.js';
+import { GeminiSpinner } from './GeminiRespondingSpinner.tsx';
+import { theme } from '../semantic-colors.ts';
+import { t } from '../../i18n/index.ts';
 
 export const ConfigInitDisplay = () => {
   const config = useConfig();

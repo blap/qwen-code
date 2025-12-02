@@ -5,8 +5,8 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { SubagentValidator } from './validation.js';
-import { type SubagentConfig, SubagentError } from './types.js';
+import { SubagentValidator } from './validation.ts';
+import { type SubagentConfig, SubagentError } from './types.ts';
 
 describe('SubagentValidator', () => {
   let validator: SubagentValidator;
@@ -414,13 +414,15 @@ describe('SubagentValidator', () => {
         name: '',
       };
 
+      let caughtError: unknown;
       try {
         validator.validateOrThrow(invalidConfig, 'custom-name');
         expect.fail('Should have thrown');
       } catch (error) {
-        expect(error).toBeInstanceOf(SubagentError);
-        expect((error as SubagentError).subagentName).toBe('custom-name');
+        caughtError = error;
       }
+      expect(caughtError).toBeInstanceOf(SubagentError);
+      expect((caughtError as SubagentError).subagentName).toBe('custom-name');
     });
   });
 });

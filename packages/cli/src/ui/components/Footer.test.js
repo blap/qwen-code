@@ -1,0 +1,182 @@
+import { jsx as _jsx } from "react/jsx-runtime";
+/**
+ * @license
+ * Copyright 2025 Google LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+import { render } from 'ink-testing-library';
+import { describe, it, expect, vi } from 'vitest';
+import { Footer } from './Footer.tsx';
+import * as useTerminalSize from '../hooks/useTerminalSize.ts';
+import { tildeifyPath } from '@qwen-code/qwen-code-core';
+import { UIStateContext } from '../contexts/UIStateContext.tsx';
+import { ConfigContext } from '../contexts/ConfigContext.tsx';
+import { SettingsContext } from '../contexts/SettingsContext.tsx';
+import { VimModeProvider } from '../contexts/VimModeContext.tsx';
+vi.mock('../hooks/useTerminalSize.js');
+const useTerminalSizeMock = vi.mocked(useTerminalSize.useTerminalSize);
+vi.mock('@qwen-code/qwen-code-core', async (importOriginal) => {
+    const original = await importOriginal();
+    return {
+        ...original,
+        shortenPath: (p, len) => {
+            if (p.length > len) {
+                return '...' + p.slice(p.length - len + 3);
+            }
+            return p;
+        },
+    };
+});
+const defaultProps = {
+    model: 'gemini-pro',
+    targetDir: '/Users/test/project/foo/bar/and/some/more/directories/to/make/it/long',
+    branchName: 'main',
+};
+const createMockConfig = (overrides = {}) => ({
+    getModel: vi.fn(() => defaultProps.model),
+    getTargetDir: vi.fn(() => defaultProps.targetDir),
+    getDebugMode: vi.fn(() => false),
+    ...overrides,
+});
+const createMockUIState = (overrides = {}) => ({
+    sessionStats: {
+        lastPromptTokenCount: 100,
+    },
+    branchName: defaultProps.branchName,
+    ...overrides,
+});
+const createDefaultSettings = (options = {}) => ({
+    merged: {
+        ui: {
+            showMemoryUsage: options.showMemoryUsage,
+            footer: {
+                hideCWD: options.hideCWD,
+                hideSandboxStatus: options.hideSandboxStatus,
+                hideModelInfo: options.hideModelInfo,
+            },
+        },
+    },
+});
+const renderWithWidth = (width, uiState, settings = createDefaultSettings()) => {
+    useTerminalSizeMock.mockReturnValue({ columns: width, rows: 24 });
+    return render(_jsx(ConfigContext.Provider, { value: createMockConfig(), children: _jsx(SettingsContext.Provider, { value: settings, children: _jsx(VimModeProvider, { settings: settings, children: _jsx(UIStateContext.Provider, { value: uiState, children: _jsx(Footer, {}) }) }) }) }));
+};
+describe('<Footer />', () => {
+    it('renders the component', () => {
+        const { lastFrame } = renderWithWidth(120, createMockUIState());
+        expect(lastFrame()).toBeDefined();
+    });
+    describe('path display', () => {
+        it('should display a shortened path on a narrow terminal', () => {
+            const { lastFrame } = renderWithWidth(79, createMockUIState());
+            const tildePath = tildeifyPath(defaultProps.targetDir);
+            const pathLength = Math.max(20, Math.floor(79 * 0.25));
+            const expectedPath = '...' + tildePath.slice(tildePath.length - pathLength + 3);
+            expect(lastFrame()).toContain(expectedPath);
+        });
+        it('should use wide layout at 80 columns', () => {
+            const { lastFrame } = renderWithWidth(80, createMockUIState());
+            const tildePath = tildeifyPath(defaultProps.targetDir);
+            const expectedPath = '...' + tildePath.slice(tildePath.length - 80 * 0.25 + 3);
+            expect(lastFrame()).toContain(expectedPath);
+        });
+    });
+    it('displays the branch name when provided', () => {
+        const { lastFrame } = renderWithWidth(120, createMockUIState());
+        expect(lastFrame()).toContain(`(${defaultProps.branchName}*)`);
+    });
+    it('does not display the branch name when not provided', () => {
+        const { lastFrame } = renderWithWidth(120, createMockUIState({
+            branchName: undefined,
+        }));
+        expect(lastFrame()).not.toContain(`(${defaultProps.branchName}*)`);
+    });
+    it('displays the model name and context percentage', () => {
+        const { lastFrame } = renderWithWidth(120, createMockUIState());
+        expect(lastFrame()).toContain(defaultProps.model);
+        expect(lastFrame()).toMatch(/\(\d+% context left\)/);
+    });
+    it('displays the model name and abbreviated context percentage', () => {
+        const { lastFrame } = renderWithWidth(99, createMockUIState());
+        expect(lastFrame()).toContain(defaultProps.model);
+        expect(lastFrame()).toMatch(/\(\d+%\)/);
+    });
+    describe('sandbox and trust info', () => {
+        it('should display untrusted when isTrustedFolder is false', () => {
+            const { lastFrame } = renderWithWidth(120, createMockUIState({
+                isTrustedFolder: false,
+            }));
+            expect(lastFrame()).toContain('untrusted');
+        });
+        it('should display custom sandbox info when SANDBOX env is set', () => {
+            vi.stubEnv('SANDBOX', 'gemini-cli-test-sandbox');
+            const { lastFrame } = renderWithWidth(120, createMockUIState({
+                isTrustedFolder: undefined,
+            }));
+            expect(lastFrame()).toContain('test');
+            vi.unstubAllEnvs();
+        });
+        it('should display macOS Seatbelt info when SANDBOX is sandbox-exec', () => {
+            vi.stubEnv('SANDBOX', 'sandbox-exec');
+            vi.stubEnv('SEATBELT_PROFILE', 'test-profile');
+            const { lastFrame } = renderWithWidth(120, createMockUIState({
+                isTrustedFolder: true,
+            }));
+            expect(lastFrame()).toMatch(/macOS Seatbelt.*\(test-profile\)/s);
+            vi.unstubAllEnvs();
+        });
+        it('should display "no sandbox" when SANDBOX is not set and folder is trusted', () => {
+            // Clear any SANDBOX env var that might be set.
+            vi.stubEnv('SANDBOX', '');
+            const { lastFrame } = renderWithWidth(120, createMockUIState({
+                isTrustedFolder: true,
+            }));
+            expect(lastFrame()).toContain('no sandbox');
+            vi.unstubAllEnvs();
+        });
+        it('should prioritize untrusted message over sandbox info', () => {
+            vi.stubEnv('SANDBOX', 'gemini-cli-test-sandbox');
+            const { lastFrame } = renderWithWidth(120, createMockUIState({
+                isTrustedFolder: false,
+            }));
+            expect(lastFrame()).toContain('untrusted');
+            expect(lastFrame()).not.toMatch(/test-sandbox/s);
+            vi.unstubAllEnvs();
+        });
+    });
+    describe('footer configuration filtering (golden snapshots)', () => {
+        it('renders complete footer with all sections visible (baseline)', () => {
+            const { lastFrame } = renderWithWidth(120, createMockUIState());
+            expect(lastFrame()).toMatchSnapshot('complete-footer-wide');
+        });
+        it('renders footer with all optional sections hidden (minimal footer)', () => {
+            const { lastFrame } = renderWithWidth(120, createMockUIState(), createDefaultSettings({
+                hideCWD: true,
+                hideSandboxStatus: true,
+                hideModelInfo: true,
+            }));
+            expect(lastFrame()).toMatchSnapshot('footer-minimal');
+        });
+        it('renders footer with only model info hidden (partial filtering)', () => {
+            const { lastFrame } = renderWithWidth(120, createMockUIState(), createDefaultSettings({
+                hideCWD: false,
+                hideSandboxStatus: false,
+                hideModelInfo: true,
+            }));
+            expect(lastFrame()).toMatchSnapshot('footer-no-model');
+        });
+        it('renders footer with CWD and model info hidden to test alignment (only sandbox visible)', () => {
+            const { lastFrame } = renderWithWidth(120, createMockUIState(), createDefaultSettings({
+                hideCWD: true,
+                hideSandboxStatus: false,
+                hideModelInfo: true,
+            }));
+            expect(lastFrame()).toMatchSnapshot('footer-only-sandbox');
+        });
+        it('renders complete footer in narrow terminal (baseline narrow)', () => {
+            const { lastFrame } = renderWithWidth(79, createMockUIState());
+            expect(lastFrame()).toMatchSnapshot('complete-footer-narrow');
+        });
+    });
+});
+//# sourceMappingURL=Footer.test.js.map

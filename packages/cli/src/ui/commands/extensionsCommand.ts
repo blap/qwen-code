@@ -4,22 +4,22 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { requestConsentInteractive } from '../../config/extension.js';
+import { requestConsentInteractive } from '../../config/extension.ts';
 import {
   updateAllUpdatableExtensions,
   type ExtensionUpdateInfo,
   updateExtension,
   checkForAllExtensionUpdates,
-} from '../../config/extensions/update.js';
-import { getErrorMessage } from '../../utils/errors.js';
-import { ExtensionUpdateState } from '../state/extensions.js';
-import { MessageType } from '../types.js';
+} from '../../config/extensions/update.ts';
+import { getErrorMessage } from '../../utils/errors.ts';
+import { ExtensionUpdateState } from '../state/extensions.ts';
+import { MessageType } from '../types.ts';
 import {
   type CommandContext,
   type SlashCommand,
   CommandKind,
-} from './types.js';
-import { t } from '../../i18n/index.js';
+} from './types.ts';
+import { t } from '../../i18n/index.ts';
 
 async function listAction(context: CommandContext) {
   context.ui.addItem(

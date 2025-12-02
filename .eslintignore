@@ -1,0 +1,7 @@
+node_modules/*
+packages/**/dist/**
+bundle/**
+package/bundle/**
+.integration-tests/**
+dist/**
+*.map

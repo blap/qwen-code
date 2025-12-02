@@ -9,14 +9,14 @@ import {
   type CommandContext,
   type SlashCommand,
   CommandKind,
-} from './types.js';
-import { MessageType } from '../types.js';
-import { getExtendedSystemInfo } from '../../utils/systemInfo.js';
+} from './types.ts';
+import { MessageType } from '../types.ts';
+import { getExtendedSystemInfo } from '../../utils/systemInfo.ts';
 import {
   getSystemInfoFields,
   getFieldValue,
-} from '../../utils/systemInfoFields.js';
-import { t } from '../../i18n/index.js';
+} from '../../utils/systemInfoFields.ts';
+import { t } from '../../i18n/index.ts';
 
 export const bugCommand: SlashCommand = {
   name: 'bug',

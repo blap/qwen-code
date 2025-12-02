@@ -19,12 +19,12 @@ vi.mock('fs');
 vi.mock('os');
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { getIdeInstaller } from './ide-installer.js';
+import { getIdeInstaller } from './ide-installer.ts';
 import * as child_process from 'node:child_process';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { IDE_DEFINITIONS, type IdeInfo } from './detect-ide.js';
+import { IDE_DEFINITIONS, type IdeInfo } from './detect-ide.ts';
 
 describe('ide-installer', () => {
   const HOME_DIR = '/home/user';

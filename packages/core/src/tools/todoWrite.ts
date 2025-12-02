@@ -4,17 +4,17 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { ToolResult } from './tools.js';
-import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.js';
+import type { ToolResult } from './tools.ts';
+import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.ts';
 import type { FunctionDeclaration } from '@google/genai';
 import * as fs from 'fs/promises';
 import * as fsSync from 'fs';
 import * as path from 'path';
 import * as process from 'process';
 
-import { QWEN_DIR } from '../utils/paths.js';
+import { QWEN_DIR } from '../utils/paths.ts';
 import type { Config } from '../config/config.js';
-import { ToolDisplayNames, ToolNames } from './tool-names.js';
+import { ToolDisplayNames, ToolNames } from './tool-names.ts';
 
 export interface TodoItem {
   id: string;

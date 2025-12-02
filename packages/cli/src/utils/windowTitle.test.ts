@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { computeWindowTitle } from './windowTitle.js';
+import { computeWindowTitle } from './windowTitle.ts';
 
 describe('computeWindowTitle', () => {
   let originalEnv: NodeJS.ProcessEnv;

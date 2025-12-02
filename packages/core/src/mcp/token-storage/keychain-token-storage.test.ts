@@ -5,8 +5,8 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import type { KeychainTokenStorage } from './keychain-token-storage.js';
-import type { OAuthCredentials } from './types.js';
+import type { KeychainTokenStorage } from './keychain-token-storage.ts';
+import type { OAuthCredentials } from './types.ts';
 
 // Hoist the mock to be available in the vi.mock factory
 const mockKeytar = vi.hoisted(() => ({
@@ -37,9 +37,8 @@ describe('KeychainTokenStorage', () => {
     vi.resetAllMocks();
     // Reset the internal state of the keychain-token-storage module
     vi.resetModules();
-    const { KeychainTokenStorage } = await import(
-      './keychain-token-storage.js'
-    );
+    const { KeychainTokenStorage } =
+      await import('./keychain-token-storage.js');
     storage = new KeychainTokenStorage(mockServiceName);
   });
 

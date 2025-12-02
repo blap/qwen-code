@@ -5,12 +5,12 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { parseAndFormatApiError } from './errorParsing.js';
-import { isProQuotaExceededError } from './quotaErrorDetection.js';
-import { DEFAULT_GEMINI_FLASH_MODEL } from '../config/models.js';
-import { UserTierId } from '../code_assist/types.js';
-import { AuthType } from '../core/contentGenerator.js';
-import type { StructuredError } from '../core/turn.js';
+import { parseAndFormatApiError } from './errorParsing.ts';
+import { isProQuotaExceededError } from './quotaErrorDetection.ts';
+import { DEFAULT_GEMINI_FLASH_MODEL } from '../config/models.ts';
+import { UserTierId } from '../code_assist/types.ts';
+import { AuthType } from '../core/contentGenerator.ts';
+import type { StructuredError } from '../core/turn.ts';
 
 describe('parseAndFormatApiError', () => {
   const vertexMessage = 'request a quota increase through Vertex';

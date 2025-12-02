@@ -17,17 +17,17 @@ import type {
   ToolCallConfirmationDetails,
   ToolResult,
   ToolResultDisplay,
-} from '../tools/tools.js';
-import type { ToolErrorType } from '../tools/tool-error.js';
-import { getResponseText } from '../utils/partUtils.js';
-import { reportError } from '../utils/errorReporting.js';
+} from '../tools/tools.ts';
+import type { ToolErrorType } from '../tools/tool-error.ts';
+import { getResponseText } from '../utils/partUtils.ts';
+import { reportError } from '../utils/errorReporting.ts';
 import {
   getErrorMessage,
   UnauthorizedError,
   toFriendlyError,
-} from '../utils/errors.js';
-import type { GeminiChat } from './geminiChat.js';
-import { parseThought, type ThoughtSummary } from '../utils/thoughtUtils.js';
+} from '../utils/errors.ts';
+import type { GeminiChat } from './geminiChat.ts';
+import { parseThought, type ThoughtSummary } from '../utils/thoughtUtils.ts';
 
 // Define a structure for tools passed to the server
 export interface ServerTool {

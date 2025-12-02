@@ -11,28 +11,28 @@ import { glob } from 'glob';
 import { z } from 'zod';
 import type { Config } from '@qwen-code/qwen-code-core';
 import { Storage } from '@qwen-code/qwen-code-core';
-import type { ICommandLoader } from './types.js';
+import type { ICommandLoader } from './types.ts';
 import type {
   CommandContext,
   SlashCommand,
   SlashCommandActionReturn,
-} from '../ui/commands/types.js';
-import { CommandKind } from '../ui/commands/types.js';
-import { DefaultArgumentProcessor } from './prompt-processors/argumentProcessor.js';
+} from '../ui/commands/types.ts';
+import { CommandKind } from '../ui/commands/types.ts';
+import { DefaultArgumentProcessor } from './prompt-processors/argumentProcessor.ts';
 import type {
   IPromptProcessor,
   PromptPipelineContent,
-} from './prompt-processors/types.js';
+} from './prompt-processors/types.ts';
 import {
   SHORTHAND_ARGS_PLACEHOLDER,
   SHELL_INJECTION_TRIGGER,
   AT_FILE_INJECTION_TRIGGER,
-} from './prompt-processors/types.js';
+} from './prompt-processors/types.ts';
 import {
   ConfirmationRequiredError,
   ShellProcessor,
-} from './prompt-processors/shellProcessor.js';
-import { AtFileProcessor } from './prompt-processors/atFileProcessor.js';
+} from './prompt-processors/shellProcessor.ts';
+import { AtFileProcessor } from './prompt-processors/atFileProcessor.ts';
 
 interface CommandDirectory {
   path: string;
@@ -44,10 +44,7 @@ interface CommandDirectory {
  * single source of truth for both validation and type inference.
  */
 const TomlCommandDefSchema = z.object({
-  prompt: z.string({
-    required_error: "The 'prompt' field is required.",
-    invalid_type_error: "The 'prompt' field must be a string.",
-  }),
+  prompt: z.string().min(1, { message: "The 'prompt' field is required." }),
   description: z.string().optional(),
 });
 

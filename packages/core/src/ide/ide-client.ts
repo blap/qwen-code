@@ -5,16 +5,16 @@
  */
 
 import * as fs from 'node:fs';
-import { isSubpath } from '../utils/paths.js';
-import { detectIde, type IdeInfo } from '../ide/detect-ide.js';
-import { ideContextStore } from './ideContext.js';
+import { isSubpath } from '../utils/paths.ts';
+import { detectIde, type IdeInfo } from './detect-ide.ts';
+import { ideContextStore } from './ideContext.ts';
 import {
   IdeContextNotificationSchema,
   IdeDiffAcceptedNotificationSchema,
   IdeDiffClosedNotificationSchema,
   IdeDiffRejectedNotificationSchema,
-} from './types.js';
-import { getIdeProcessInfo } from './process-utils.js';
+} from './types.ts';
+import { getIdeProcessInfo } from './process-utils.ts';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
@@ -23,7 +23,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { EnvHttpProxyAgent } from 'undici';
 import { ListToolsResultSchema } from '@modelcontextprotocol/sdk/types.js';
-import { IDE_REQUEST_TIMEOUT_MS } from './constants.js';
+import { IDE_REQUEST_TIMEOUT_MS } from './constants.ts';
 
 const logger = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

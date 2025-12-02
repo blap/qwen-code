@@ -5,12 +5,12 @@
  */
 
 import { Box, Static } from 'ink';
-import { HistoryItemDisplay } from './HistoryItemDisplay.js';
-import { ShowMoreLines } from './ShowMoreLines.js';
-import { OverflowProvider } from '../contexts/OverflowContext.js';
-import { useUIState } from '../contexts/UIStateContext.js';
-import { useAppContext } from '../contexts/AppContext.js';
-import { AppHeader } from './AppHeader.js';
+import { HistoryItemDisplay } from './HistoryItemDisplay.tsx';
+import { ShowMoreLines } from './ShowMoreLines.tsx';
+import { OverflowProvider } from '../contexts/OverflowContext.tsx';
+import { useUIState } from '../contexts/UIStateContext.tsx';
+import { useAppContext } from '../contexts/AppContext.tsx';
+import { AppHeader } from './AppHeader.tsx';
 
 // Limit Gemini messages to a very high number of lines to mitigate performance
 // issues in the worst case if we somehow get an enormous response from Gemini.

@@ -6,20 +6,20 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
+import { theme } from '../semantic-colors.ts';
 import { shortenPath, tildeifyPath } from '@qwen-code/qwen-code-core';
-import { ConsoleSummaryDisplay } from './ConsoleSummaryDisplay.js';
+import { ConsoleSummaryDisplay } from './ConsoleSummaryDisplay.tsx';
 import process from 'node:process';
 import Gradient from 'ink-gradient';
-import { MemoryUsageDisplay } from './MemoryUsageDisplay.js';
-import { ContextUsageDisplay } from './ContextUsageDisplay.js';
-import { DebugProfiler } from './DebugProfiler.js';
-import { useTerminalSize } from '../hooks/useTerminalSize.js';
+import { MemoryUsageDisplay } from './MemoryUsageDisplay.tsx';
+import { ContextUsageDisplay } from './ContextUsageDisplay.tsx';
+import { DebugProfiler } from './DebugProfiler.tsx';
+import { useTerminalSize } from '../hooks/useTerminalSize.ts';
 
-import { useUIState } from '../contexts/UIStateContext.js';
-import { useConfig } from '../contexts/ConfigContext.js';
-import { useSettings } from '../contexts/SettingsContext.js';
-import { useVimMode } from '../contexts/VimModeContext.js';
+import { useUIState } from '../contexts/UIStateContext.tsx';
+import { useConfig } from '../contexts/ConfigContext.tsx';
+import { useSettings } from '../contexts/SettingsContext.tsx';
+import { useVimMode } from '../contexts/VimModeContext.tsx';
 
 export const Footer: React.FC = () => {
   const uiState = useUIState();

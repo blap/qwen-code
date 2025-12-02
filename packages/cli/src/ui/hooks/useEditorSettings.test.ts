@@ -15,10 +15,10 @@ import {
 } from 'vitest';
 import { act } from 'react';
 import { renderHook } from '@testing-library/react';
-import { useEditorSettings } from './useEditorSettings.js';
-import type { LoadedSettings } from '../../config/settings.js';
-import { SettingScope } from '../../config/settings.js';
-import { MessageType, type HistoryItem } from '../types.js';
+import { useEditorSettings } from './useEditorSettings.ts';
+import type { LoadedSettings } from '../../config/settings.ts';
+import { SettingScope } from '../../config/settings.ts';
+import { MessageType, type HistoryItem } from '../types.ts';
 import {
   type EditorType,
   checkHasEditorType,

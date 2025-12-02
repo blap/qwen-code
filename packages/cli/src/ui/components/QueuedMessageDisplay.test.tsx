@@ -6,7 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { render } from 'ink-testing-library';
-import { QueuedMessageDisplay } from './QueuedMessageDisplay.js';
+import { QueuedMessageDisplay } from './QueuedMessageDisplay.tsx';
 
 describe('QueuedMessageDisplay', () => {
   it('renders nothing when message queue is empty', () => {

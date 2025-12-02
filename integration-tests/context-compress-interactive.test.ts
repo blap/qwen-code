@@ -5,7 +5,7 @@
  */
 
 import { expect, describe, it, beforeEach, afterEach } from 'vitest';
-import { TestRig, type } from './test-helper.js';
+import { TestRig } from './test-helper.js';
 
 describe('Interactive Mode', () => {
   let rig: TestRig;
@@ -34,7 +34,7 @@ describe('Interactive Mode', () => {
       const { ptyProcess } = rig.runInteractive();
 
       let fullOutput = '';
-      ptyProcess.onData((data) => (fullOutput += data));
+      ptyProcess.onData((data: string) => (fullOutput += data));
 
       // Wait for the app to be ready
       const isReady = await rig.waitForText('Type your message', 15000);
@@ -46,15 +46,15 @@ describe('Interactive Mode', () => {
       const longPrompt =
         'Dont do anything except returning a 1000 token long paragragh with the <name of the scientist who discovered theory of relativity> at the end to indicate end of response. This is a moderately long sentence.';
 
-      await type(ptyProcess, longPrompt);
-      await type(ptyProcess, '\r');
+      await rig.type(ptyProcess, longPrompt);
+      await rig.type(ptyProcess, '\r');
 
       await rig.waitForText('einstein', 25000);
 
-      await type(ptyProcess, '/compress');
+      await rig.type(ptyProcess, '/compress');
       // A small delay to allow React to re-render the command list.
       await new Promise((resolve) => setTimeout(resolve, 100));
-      await type(ptyProcess, '\r');
+      await rig.type(ptyProcess, '\r');
 
       const foundEvent = await rig.waitForTelemetryEvent(
         'chat_compression',
@@ -66,7 +66,7 @@ describe('Interactive Mode', () => {
     },
   );
 
-  it.skip('should handle compression failure on token inflation', async () => {
+  it.todo('should handle compression failure on token inflation', async () => {
     await rig.setup('interactive-compress-test', {
       settings: {
         security: {
@@ -80,7 +80,7 @@ describe('Interactive Mode', () => {
     const { ptyProcess } = rig.runInteractive();
 
     let fullOutput = '';
-    ptyProcess.onData((data) => (fullOutput += data));
+    ptyProcess.onData((data: string) => (fullOutput += data));
 
     // Wait for the app to be ready
     const isReady = await rig.waitForText('Type your message', 25000);
@@ -88,9 +88,9 @@ describe('Interactive Mode', () => {
       true,
     );
 
-    await type(ptyProcess, '/compress');
+    await rig.type(ptyProcess, '/compress');
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    await type(ptyProcess, '\r');
+    await rig.type(ptyProcess, '\r');
 
     const foundEvent = await rig.waitForTelemetryEvent(
       'chat_compression',

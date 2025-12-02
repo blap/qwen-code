@@ -8,13 +8,13 @@ import type {
   ToolCallRequestInfo,
   ToolCallResponseInfo,
   Config,
-} from '../index.js';
+} from '../index.ts';
 import {
   CoreToolScheduler,
   type AllToolCallsCompleteHandler,
   type OutputUpdateHandler,
   type ToolCallsUpdateHandler,
-} from './coreToolScheduler.js';
+} from './coreToolScheduler.ts';
 
 export interface ExecuteToolCallOptions {
   outputUpdateHandler?: OutputUpdateHandler;

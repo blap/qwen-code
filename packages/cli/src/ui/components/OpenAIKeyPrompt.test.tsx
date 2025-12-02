@@ -6,7 +6,7 @@
 
 import { render } from 'ink-testing-library';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { OpenAIKeyPrompt } from './OpenAIKeyPrompt.js';
+import { OpenAIKeyPrompt } from './OpenAIKeyPrompt.tsx';
 
 // Mock useKeypress hook
 vi.mock('../hooks/useKeypress.js', () => ({

@@ -20,8 +20,8 @@ import type {
 } from '@google/genai';
 import { GenerateContentResponse, FinishReason } from '@google/genai';
 import type OpenAI from 'openai';
-import { safeJsonParse } from '../../utils/safeJsonParse.js';
-import { StreamingToolCallParser } from './streamingToolCallParser.js';
+import { safeJsonParse } from '../../utils/safeJsonParse.ts';
+import { StreamingToolCallParser } from './streamingToolCallParser.ts';
 
 /**
  * Extended usage type that supports both OpenAI standard format and alternative formats

@@ -8,8 +8,8 @@
 
 import { describe, it, expect } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useReverseSearchCompletion } from './useReverseSearchCompletion.js';
-import { useTextBuffer } from '../components/shared/text-buffer.js';
+import { useReverseSearchCompletion } from './useReverseSearchCompletion.tsx';
+import { useTextBuffer } from '../components/shared/text-buffer.ts';
 
 describe('useReverseSearchCompletion', () => {
   function useTextBufferForTest(text: string) {

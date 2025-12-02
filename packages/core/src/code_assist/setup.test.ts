@@ -5,11 +5,11 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { setupUser, ProjectIdRequiredError } from './setup.js';
-import { CodeAssistServer } from '../code_assist/server.js';
+import { setupUser, ProjectIdRequiredError } from './setup.ts';
+import { CodeAssistServer } from './server.ts';
 import type { OAuth2Client } from 'google-auth-library';
-import type { GeminiUserTier } from './types.js';
-import { UserTierId } from './types.js';
+import type { GeminiUserTier } from './types.ts';
+import { UserTierId } from './types.ts';
 
 vi.mock('../code_assist/server.js');
 

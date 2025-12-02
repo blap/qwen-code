@@ -11,11 +11,11 @@ import type {
   SubagentStatsSummary,
   Config,
 } from '@qwen-code/qwen-code-core';
-import { theme } from '../../../semantic-colors.js';
-import { useKeypress } from '../../../hooks/useKeypress.js';
-import { COLOR_OPTIONS } from '../constants.js';
-import { fmtDuration } from '../utils.js';
-import { ToolConfirmationMessage } from '../../messages/ToolConfirmationMessage.js';
+import { theme } from '../../../semantic-colors.ts';
+import { useKeypress } from '../../../hooks/useKeypress.ts';
+import { COLOR_OPTIONS } from '../constants.ts';
+import { fmtDuration } from '../utils.ts';
+import { ToolConfirmationMessage } from '../../messages/ToolConfirmationMessage.tsx';
 
 export type DisplayMode = 'compact' | 'default' | 'verbose';
 

@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { SubagentConfig } from './types.js';
+import type { SubagentConfig } from './types.ts';
 
 /**
  * Registry of built-in subagents that are always available to all users.

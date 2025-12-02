@@ -12,10 +12,10 @@ import {
 import path from 'node:path';
 import os from 'os';
 import fs from 'fs/promises';
-import { MessageType } from '../types.js';
-import type { SlashCommand, SlashCommandActionReturn } from './types.js';
-import { CommandKind } from './types.js';
-import { t } from '../../i18n/index.js';
+import { MessageType } from '../types.ts';
+import type { SlashCommand, SlashCommandActionReturn } from './types.ts';
+import { CommandKind } from './types.ts';
+import { t } from '../../i18n/index.ts';
 
 export const memoryCommand: SlashCommand = {
   name: 'memory',

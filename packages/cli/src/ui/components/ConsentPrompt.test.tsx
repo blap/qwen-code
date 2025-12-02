@@ -7,9 +7,9 @@
 import { Text } from 'ink';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render } from 'ink-testing-library';
-import { ConsentPrompt } from './ConsentPrompt.js';
-import { RadioButtonSelect } from './shared/RadioButtonSelect.js';
-import { MarkdownDisplay } from '../utils/MarkdownDisplay.js';
+import { ConsentPrompt } from './ConsentPrompt.tsx';
+import { RadioButtonSelect } from './shared/RadioButtonSelect.tsx';
+import { MarkdownDisplay } from '../utils/MarkdownDisplay.tsx';
 
 vi.mock('./shared/RadioButtonSelect.js', () => ({
   RadioButtonSelect: vi.fn(() => null),

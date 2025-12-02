@@ -8,8 +8,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type {
   OAuthAuthorizationServerMetadata,
   OAuthProtectedResourceMetadata,
-} from './oauth-utils.js';
-import { OAuthUtils } from './oauth-utils.js';
+} from './oauth-utils.ts';
+import { OAuthUtils } from './oauth-utils.ts';
 
 // Mock fetch globally
 const mockFetch = vi.fn();

@@ -9,7 +9,7 @@ import {
   initializeTelemetry,
   shutdownTelemetry,
   isTelemetrySdkInitialized,
-} from './sdk.js';
+} from './sdk.ts';
 import { Config } from '../config/config.js';
 import { NodeSDK } from '@opentelemetry/sdk-node';
 

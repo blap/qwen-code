@@ -10,12 +10,12 @@ import type {
   CommandContext,
   SlashCommand,
   SlashCommandActionReturn,
-} from './types.js';
+} from './types.ts';
 import { getCurrentGeminiMdFilename } from '@qwen-code/qwen-code-core';
-import { CommandKind } from './types.js';
+import { CommandKind } from './types.ts';
 import { Text } from 'ink';
 import React from 'react';
-import { t } from '../../i18n/index.js';
+import { t } from '../../i18n/index.ts';
 
 export const initCommand: SlashCommand = {
   name: 'init',

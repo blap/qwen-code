@@ -9,13 +9,13 @@ import {
   isGenericQuotaExceededError,
   isApiError,
   isStructuredError,
-} from './quotaErrorDetection.js';
+} from './quotaErrorDetection.ts';
 import {
   DEFAULT_GEMINI_MODEL,
   DEFAULT_GEMINI_FLASH_MODEL,
-} from '../config/models.js';
-import { UserTierId } from '../code_assist/types.js';
-import { AuthType } from '../core/contentGenerator.js';
+} from '../config/models.ts';
+import { UserTierId } from '../code_assist/types.ts';
+import { AuthType } from '../core/contentGenerator.ts';
 
 // Free Tier message functions
 const getRateLimitErrorMessageGoogleFree = (

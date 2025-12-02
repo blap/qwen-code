@@ -8,12 +8,12 @@ import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import type {
   ModifyContext,
   ModifiableDeclarativeTool,
-} from './modifiable-tool.js';
+} from './modifiable-tool.ts';
 import {
   modifyWithEditor,
   isModifiableDeclarativeTool,
-} from './modifiable-tool.js';
-import type { EditorType } from '../utils/editor.js';
+} from './modifiable-tool.ts';
+import type { EditorType } from '../utils/editor.ts';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';

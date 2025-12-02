@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/// <reference types="node" />
+
 import type {
   FileFilteringOptions,
   MCPServerConfig,

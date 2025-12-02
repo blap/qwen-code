@@ -6,7 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { render } from 'ink-testing-library';
-import { PrepareLabel, MAX_WIDTH } from './PrepareLabel.js';
+import { PrepareLabel, MAX_WIDTH } from './PrepareLabel.tsx';
 
 describe('PrepareLabel', () => {
   const color = 'white';

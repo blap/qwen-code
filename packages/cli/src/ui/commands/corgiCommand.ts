@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { CommandKind, type SlashCommand } from './types.js';
+import { CommandKind, type SlashCommand } from './types.ts';
 
 export const corgiCommand: SlashCommand = {
   name: 'corgi',

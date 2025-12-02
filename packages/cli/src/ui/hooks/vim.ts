@@ -5,9 +5,9 @@
  */
 
 import { useCallback, useReducer, useEffect } from 'react';
-import type { Key } from './useKeypress.js';
-import type { TextBuffer } from '../components/shared/text-buffer.js';
-import { useVimMode } from '../contexts/VimModeContext.js';
+import type { Key } from './useKeypress.ts';
+import type { TextBuffer } from '../components/shared/text-buffer.ts';
+import { useVimMode } from '../contexts/VimModeContext.tsx';
 
 export type VimMode = 'NORMAL' | 'INSERT';
 

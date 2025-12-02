@@ -6,12 +6,12 @@
 
 import { useState, useCallback } from 'react';
 import { Box, Text } from 'ink';
-import { RadioButtonSelect } from '../../shared/RadioButtonSelect.js';
-import { MANAGEMENT_STEPS } from '../types.js';
-import { theme } from '../../../semantic-colors.js';
-import { useLaunchEditor } from '../../../hooks/useLaunchEditor.js';
+import { RadioButtonSelect } from '../../shared/RadioButtonSelect.tsx';
+import { MANAGEMENT_STEPS } from '../types.ts';
+import { theme } from '../../../semantic-colors.ts';
+import { useLaunchEditor } from '../../../hooks/useLaunchEditor.ts';
 import { type SubagentConfig } from '@qwen-code/qwen-code-core';
-import { t } from '../../../../i18n/index.js';
+import { t } from '../../../../i18n/index.ts';
 
 interface EditOption {
   id: string;

@@ -39,8 +39,8 @@ import type {
   ExtensionDisableEvent,
   AuthEvent,
   RipgrepFallbackEvent,
-} from '../types.js';
-import { EndSessionEvent } from '../types.js';
+} from '../types.ts';
+import { EndSessionEvent } from '../types.ts';
 import type {
   RumEvent,
   RumViewEvent,
@@ -49,12 +49,12 @@ import type {
   RumExceptionEvent,
   RumPayload,
   RumOS,
-} from './event-types.js';
+} from './event-types.ts';
 import type { Config } from '../../config/config.js';
-import { safeJsonStringify } from '../../utils/safeJsonStringify.js';
-import { InstallationManager } from '../../utils/installationManager.js';
+import { safeJsonStringify } from '../../utils/safeJsonStringify.ts';
+import { InstallationManager } from '../../utils/installationManager.ts';
 import { FixedDeque } from 'mnemonist';
-import { AuthType } from '../../core/contentGenerator.js';
+import { AuthType } from '../../core/contentGenerator.ts';
 
 // Usage statistics collection endpoint
 const USAGE_STATS_HOSTNAME = 'gb4w8c3ygj-default-sea.rum.aliyuncs.com';

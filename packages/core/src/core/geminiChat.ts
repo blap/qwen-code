@@ -317,6 +317,7 @@ export class GeminiChat {
                   ),
                 );
                 await new Promise((res) =>
+                   
                   setTimeout(
                     res,
                     INVALID_CONTENT_RETRY_OPTIONS.initialDelayMs *
@@ -431,6 +432,7 @@ export class GeminiChat {
       : this.history;
     // Deep copy the history to avoid mutating the history outside of the
     // chat session.
+    // Note: structuredClone is a global function available in modern JavaScript environments
     return structuredClone(history);
   }
 

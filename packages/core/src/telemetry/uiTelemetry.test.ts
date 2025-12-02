@@ -5,24 +5,24 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { UiTelemetryService } from './uiTelemetry.js';
-import { ToolCallDecision } from './tool-call-decision.js';
-import type { ApiErrorEvent, ApiResponseEvent } from './types.js';
-import { ToolCallEvent } from './types.js';
+import { UiTelemetryService } from './uiTelemetry.ts';
+import { ToolCallDecision } from './tool-call-decision.ts';
+import type { ApiErrorEvent, ApiResponseEvent } from './types.ts';
+import { ToolCallEvent } from './types.ts';
 import {
   EVENT_API_ERROR,
   EVENT_API_RESPONSE,
   EVENT_TOOL_CALL,
-} from './constants.js';
+} from './constants.ts';
 import type {
   CancelledToolCall,
   CompletedToolCall,
   ErroredToolCall,
   SuccessfulToolCall,
-} from '../core/coreToolScheduler.js';
-import { ToolErrorType } from '../tools/tool-error.js';
-import { ToolConfirmationOutcome } from '../tools/tools.js';
-import { MockTool } from '../test-utils/mock-tool.js';
+} from '../core/coreToolScheduler.ts';
+import { ToolErrorType } from '../tools/tool-error.ts';
+import { ToolConfirmationOutcome } from '../tools/tools.ts';
+import { MockTool } from '../test-utils/mock-tool.ts';
 
 const createFakeCompletedToolCall = (
   name: string,

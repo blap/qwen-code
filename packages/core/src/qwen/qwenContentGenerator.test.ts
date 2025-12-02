@@ -5,8 +5,8 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import type { IQwenOAuth2Client } from './qwenOAuth2.js';
-import { type QwenCredentials, type ErrorData } from './qwenOAuth2.js';
+import type { IQwenOAuth2Client } from './qwenOAuth2.ts';
+import { type QwenCredentials, type ErrorData } from './qwenOAuth2.ts';
 import type {
   GenerateContentParameters,
   GenerateContentResponse,
@@ -16,8 +16,8 @@ import type {
   EmbedContentResponse,
 } from '@google/genai';
 import { FinishReason } from '@google/genai';
-import { QwenContentGenerator } from './qwenContentGenerator.js';
-import { SharedTokenManager } from './sharedTokenManager.js';
+import { QwenContentGenerator } from './qwenContentGenerator.ts';
+import { SharedTokenManager } from './sharedTokenManager.ts';
 import type { Config } from '../config/config.js';
 import { AuthType } from '../core/contentGenerator.js';
 
@@ -787,11 +787,13 @@ describe('QwenContentGenerator', () => {
         contents: [{ role: 'user', parts: [{ text: 'Hello' }] }],
       };
 
+      let caughtError: unknown;
       try {
         await qwenContentGenerator.generateContent(request, 'test-prompt-id');
       } catch (error) {
-        expect(error).toBe(mockError);
+        caughtError = error;
       }
+      expect(caughtError).toBe(mockError);
 
       // Credentials should still be set before the error occurred
       expect(client.apiKey).toBe('temp-token');
@@ -1412,14 +1414,16 @@ describe('QwenContentGenerator', () => {
         contents: [{ role: 'user', parts: [{ text: 'Stream test' }] }],
       };
 
+      let caughtError: unknown;
       try {
         await qwenContentGenerator.generateContentStream(
           request,
           'test-prompt-id',
         );
       } catch (error) {
-        expect(error).toBeInstanceOf(Error);
+        caughtError = error;
       }
+      expect(caughtError).toBeInstanceOf(Error);
 
       // Credentials should be set before the error occurred
       expect(client.apiKey).toBe('stream-token');

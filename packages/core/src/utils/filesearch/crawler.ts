@@ -6,8 +6,8 @@
 
 import path from 'node:path';
 import { fdir } from 'fdir';
-import type { Ignore } from './ignore.js';
-import * as cache from './crawlCache.js';
+import type { Ignore } from './ignore.ts';
+import * as cache from './crawlCache.ts';
 
 export interface CrawlOptions {
   // The directory to start the crawl from.

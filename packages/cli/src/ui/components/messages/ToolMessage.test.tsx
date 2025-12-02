@@ -6,11 +6,11 @@
 
 import React from 'react';
 import { render } from 'ink-testing-library';
-import type { ToolMessageProps } from './ToolMessage.js';
-import { ToolMessage } from './ToolMessage.js';
-import { StreamingState, ToolCallStatus } from '../../types.js';
+import type { ToolMessageProps } from './ToolMessage.tsx';
+import { ToolMessage } from './ToolMessage.tsx';
+import { StreamingState, ToolCallStatus } from '../../types.ts';
 import { Text } from 'ink';
-import { StreamingContext } from '../../contexts/StreamingContext.js';
+import { StreamingContext } from '../../contexts/StreamingContext.tsx';
 import type {
   AnsiOutput,
   AnsiOutputDisplay,

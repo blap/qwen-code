@@ -6,16 +6,16 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import type { ToolInvocation, ToolResult } from './tools.js';
-import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.js';
-import { ToolNames } from './tool-names.js';
-import { resolveAndValidatePath } from '../utils/paths.js';
-import { getErrorMessage } from '../utils/errors.js';
+import type { ToolInvocation, ToolResult } from './tools.ts';
+import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.ts';
+import { ToolNames } from './tool-names.ts';
+import { resolveAndValidatePath } from '../utils/paths.ts';
+import { getErrorMessage } from '../utils/errors.ts';
 import type { Config } from '../config/config.js';
-import { runRipgrep } from '../utils/ripgrepUtils.js';
-import { SchemaValidator } from '../utils/schemaValidator.js';
-import type { FileFilteringOptions } from '../config/constants.js';
-import { DEFAULT_FILE_FILTERING_OPTIONS } from '../config/constants.js';
+import { runRipgrep } from '../utils/ripgrepUtils.ts';
+import { SchemaValidator } from '../utils/schemaValidator.ts';
+import type { FileFilteringOptions } from '../config/constants.ts';
+import { DEFAULT_FILE_FILTERING_OPTIONS } from '../config/constants.ts';
 
 /**
  * Parameters for the GrepTool (Simplified)

@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { ImageTokenizer } from './imageTokenizer.js';
+import { ImageTokenizer } from './imageTokenizer.ts';
 
 describe('ImageTokenizer', () => {
   const tokenizer = new ImageTokenizer();

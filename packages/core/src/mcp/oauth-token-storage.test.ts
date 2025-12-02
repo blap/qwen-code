@@ -7,10 +7,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { promises as fs } from 'node:fs';
 import * as path from 'node:path';
-import { MCPOAuthTokenStorage } from './oauth-token-storage.js';
-import { FORCE_ENCRYPTED_FILE_ENV_VAR } from './token-storage/index.js';
-import type { OAuthCredentials, OAuthToken } from './token-storage/types.js';
-import { QWEN_DIR } from '../utils/paths.js';
+import { MCPOAuthTokenStorage } from './oauth-token-storage.ts';
+import { FORCE_ENCRYPTED_FILE_ENV_VAR } from './token-storage/index.ts';
+import type { OAuthCredentials, OAuthToken } from './token-storage/types.ts';
+import { QWEN_DIR } from '../utils/paths.ts';
 
 // Mock dependencies
 vi.mock('node:fs', () => ({

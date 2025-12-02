@@ -9,18 +9,17 @@ import * as fs from 'node:fs';
 import { Writable } from 'node:stream';
 import { ProxyAgent } from 'undici';
 
-import type { CommandContext } from '../../ui/commands/types.js';
+import type { CommandContext , SlashCommand, SlashCommandActionReturn } from './types.ts';
 import {
   getGitRepoRoot,
   getLatestGitHubRelease,
   isGitHubRepository,
   getGitHubRepoInfo,
-} from '../../utils/gitUtils.js';
+} from '../../utils/gitUtils.ts';
 
-import type { SlashCommand, SlashCommandActionReturn } from './types.js';
-import { CommandKind } from './types.js';
-import { getUrlOpenCommand } from '../../ui/utils/commandUtils.js';
-import { t } from '../../i18n/index.js';
+import { CommandKind } from './types.ts';
+import { getUrlOpenCommand } from '../utils/commandUtils.ts';
+import { t } from '../../i18n/index.ts';
 
 export const GITHUB_WORKFLOW_PATHS = [
   'gemini-dispatch/gemini-dispatch.yml',

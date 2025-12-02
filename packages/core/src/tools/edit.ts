@@ -13,33 +13,33 @@ import type {
   ToolInvocation,
   ToolLocation,
   ToolResult,
-} from './tools.js';
-import { BaseDeclarativeTool, Kind, ToolConfirmationOutcome } from './tools.js';
-import { ToolErrorType } from './tool-error.js';
-import { makeRelative, shortenPath } from '../utils/paths.js';
-import { isNodeError } from '../utils/errors.js';
+} from './tools.ts';
+import { BaseDeclarativeTool, Kind, ToolConfirmationOutcome } from './tools.ts';
+import { ToolErrorType } from './tool-error.ts';
+import { makeRelative, shortenPath } from '../utils/paths.ts';
+import { isNodeError } from '../utils/errors.ts';
 import type { Config } from '../config/config.js';
 import { ApprovalMode } from '../config/config.js';
-import { DEFAULT_DIFF_OPTIONS, getDiffStat } from './diffOptions.js';
-import { ReadFileTool } from './read-file.js';
-import { ToolNames, ToolDisplayNames } from './tool-names.js';
-import { logFileOperation } from '../telemetry/loggers.js';
-import { FileOperationEvent } from '../telemetry/types.js';
-import { FileOperation } from '../telemetry/metrics.js';
-import { getSpecificMimeType } from '../utils/fileUtils.js';
-import { getLanguageFromFilePath } from '../utils/language-detection.js';
+import { DEFAULT_DIFF_OPTIONS, getDiffStat } from './diffOptions.ts';
+import { ReadFileTool } from './read-file.ts';
+import { ToolNames, ToolDisplayNames } from './tool-names.ts';
+import { logFileOperation } from '../telemetry/loggers.ts';
+import { FileOperationEvent } from '../telemetry/types.ts';
+import { FileOperation } from '../telemetry/metrics.ts';
+import { getSpecificMimeType } from '../utils/fileUtils.ts';
+import { getLanguageFromFilePath } from '../utils/language-detection.ts';
 import type {
   ModifiableDeclarativeTool,
   ModifyContext,
-} from './modifiable-tool.js';
-import { IdeClient } from '../ide/ide-client.js';
-import { safeLiteralReplace } from '../utils/textUtils.js';
+} from './modifiable-tool.ts';
+import { IdeClient } from '../ide/ide-client.ts';
+import { safeLiteralReplace } from '../utils/textUtils.ts';
 import {
   countOccurrences,
   extractEditSnippet,
   maybeAugmentOldStringForDeletion,
   normalizeEditStrings,
-} from '../utils/editHelper.js';
+} from '../utils/editHelper.ts';
 
 export function applyReplacement(
   currentContent: string | null,
@@ -295,7 +295,7 @@ class EditToolInvocation implements ToolInvocation<EditToolParams, ToolResult> {
 
         if (ideConfirmation) {
           const result = await ideConfirmation;
-          if (result.status === 'accepted' && result.content) {
+          if (result && result.status === 'accepted' && result.content) {
             // TODO(chrstn): See https://github.com/google-gemini/gemini-cli/pull/5618#discussion_r2255413084
             // for info on a possible race condition where the file is modified on disk while being edited.
             this.params.old_string = editData.currentContent ?? '';

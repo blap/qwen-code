@@ -9,15 +9,15 @@ import type {
   CommandContext,
   SlashCommandActionReturn,
   MessageActionReturn,
-} from './types.js';
-import { CommandKind } from './types.js';
-import { SettingScope } from '../../config/settings.js';
+} from './types.ts';
+import { CommandKind } from './types.ts';
+import { SettingScope } from '../../config/settings.ts';
 import {
   setLanguageAsync,
   getCurrentLanguage,
   type SupportedLanguage,
   t,
-} from '../../i18n/index.js';
+} from '../../i18n/index.ts';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { Storage } from '@qwen-code/qwen-code-core';
@@ -82,7 +82,7 @@ function getCurrentLlmOutputLanguage(): string | null {
     try {
       const content = fs.readFileSync(filePath, 'utf-8');
       // Extract language name from the first line (e.g., "# Chinese Response Rules" -> "Chinese")
-      const match = content.match(/^#\s+(.+?)\s+Response Rules/i);
+      const match = content.match(/^#s+(.+?)s+Response Rules/i);
       if (match) {
         return match[1];
       }

@@ -6,14 +6,14 @@
 
 import React from 'react';
 import { Box, Text } from 'ink';
-import type { IndividualToolCallDisplay } from '../../types.js';
-import { ToolCallStatus } from '../../types.js';
-import { DiffRenderer } from './DiffRenderer.js';
-import { MarkdownDisplay } from '../../utils/MarkdownDisplay.js';
-import { AnsiOutputText } from '../AnsiOutput.js';
-import { GeminiRespondingSpinner } from '../GeminiRespondingSpinner.js';
-import { MaxSizedBox } from '../shared/MaxSizedBox.js';
-import { TodoDisplay } from '../TodoDisplay.js';
+import type { IndividualToolCallDisplay } from '../../types.ts';
+import { ToolCallStatus } from '../../types.ts';
+import { DiffRenderer } from './DiffRenderer.tsx';
+import { MarkdownDisplay } from '../../utils/MarkdownDisplay.tsx';
+import { AnsiOutputText } from '../AnsiOutput.tsx';
+import { GeminiRespondingSpinner } from '../GeminiRespondingSpinner.tsx';
+import { MaxSizedBox } from '../shared/MaxSizedBox.tsx';
+import { TodoDisplay } from '../TodoDisplay.tsx';
 import type {
   TodoResultDisplay,
   TaskResultDisplay,
@@ -21,15 +21,15 @@ import type {
   AnsiOutput,
   Config,
 } from '@qwen-code/qwen-code-core';
-import { AgentExecutionDisplay } from '../subagents/index.js';
-import { PlanSummaryDisplay } from '../PlanSummaryDisplay.js';
-import { ShellInputPrompt } from '../ShellInputPrompt.js';
+import { AgentExecutionDisplay } from '../subagents/index.ts';
+import { PlanSummaryDisplay } from '../PlanSummaryDisplay.tsx';
+import { ShellInputPrompt } from '../ShellInputPrompt.tsx';
 import {
   SHELL_COMMAND_NAME,
   SHELL_NAME,
   TOOL_STATUS,
-} from '../../constants.js';
-import { theme } from '../../semantic-colors.js';
+} from '../../constants.ts';
+import { theme } from '../../semantic-colors.ts';
 
 const STATIC_HEIGHT = 1;
 const RESERVED_LINE_COUNT = 5; // for tool name, status, padding etc.

@@ -21,6 +21,8 @@
     "declaration": true,
     "allowSyntheticDefaultImports": true,
     "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "emitDeclarationOnly": true,
     "lib": ["ES2023"],
     "module": "NodeNext",
     "moduleResolution": "nodenext",

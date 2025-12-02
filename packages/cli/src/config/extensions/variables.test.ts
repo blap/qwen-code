@@ -5,7 +5,7 @@
  */
 
 import { expect, describe, it } from 'vitest';
-import { hydrateString } from './variables.js';
+import { hydrateString } from './variables.ts';
 
 describe('hydrateString', () => {
   it('should replace a single variable', () => {

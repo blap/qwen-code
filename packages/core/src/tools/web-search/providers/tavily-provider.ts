@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { BaseWebSearchProvider } from '../base-provider.js';
+import { BaseWebSearchProvider } from '../base-provider.ts';
 import type {
   WebSearchResult,
   WebSearchResultItem,
   TavilyProviderConfig,
-} from '../types.js';
+} from '../types.ts';
 
 interface TavilyResultItem {
   title: string;

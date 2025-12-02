@@ -6,12 +6,12 @@
 
 import type { Mock } from 'vitest';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { getInstallationInfo, PackageManager } from './installationInfo.js';
-import { updateEventEmitter } from './updateEventEmitter.js';
-import type { UpdateObject } from '../ui/utils/updateCheck.js';
-import type { LoadedSettings } from '../config/settings.js';
+import { getInstallationInfo, PackageManager } from './installationInfo.ts';
+import { updateEventEmitter } from './updateEventEmitter.ts';
+import type { UpdateObject } from '../ui/utils/updateCheck.ts';
+import type { LoadedSettings } from '../config/settings.ts';
 import EventEmitter from 'node:events';
-import { handleAutoUpdate } from './handleAutoUpdate.js';
+import { handleAutoUpdate } from './handleAutoUpdate.ts';
 
 vi.mock('./installationInfo.js', async () => {
   const actual = await vi.importActual('./installationInfo.js');

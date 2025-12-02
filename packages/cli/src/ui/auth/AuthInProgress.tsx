@@ -8,9 +8,9 @@ import type React from 'react';
 import { useState, useEffect } from 'react';
 import { Box, Text } from 'ink';
 import Spinner from 'ink-spinner';
-import { theme } from '../semantic-colors.js';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { t } from '../../i18n/index.js';
+import { theme } from '../semantic-colors.ts';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { t } from '../../i18n/index.ts';
 
 interface AuthInProgressProps {
   onTimeout: () => void;

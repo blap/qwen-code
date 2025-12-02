@@ -5,8 +5,8 @@
  */
 
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { mcpCommand } from './mcpCommand.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
+import { mcpCommand } from './mcpCommand.ts';
+import { createMockCommandContext } from '../../test-utils/mockCommandContext.ts';
 import {
   MCPServerStatus,
   MCPDiscoveryState,
@@ -17,7 +17,7 @@ import {
 
 import type { CallableTool } from '@google/genai';
 import { Type } from '@google/genai';
-import { MessageType } from '../types.js';
+import { MessageType } from '../../types.ts';
 
 vi.mock('@qwen-code/qwen-code-core', async (importOriginal) => {
   const actual =

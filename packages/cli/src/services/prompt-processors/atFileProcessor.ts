@@ -8,14 +8,14 @@ import {
   flatMapTextParts,
   readPathFromWorkspace,
 } from '@qwen-code/qwen-code-core';
-import type { CommandContext } from '../../ui/commands/types.js';
-import { MessageType } from '../../ui/types.js';
+import type { CommandContext } from '../../ui/commands/types.ts';
+import { MessageType } from '../../ui/types.ts';
 import {
   AT_FILE_INJECTION_TRIGGER,
   type IPromptProcessor,
   type PromptPipelineContent,
-} from './types.js';
-import { extractInjections } from './injectionParser.js';
+} from './types.ts';
+import { extractInjections } from './injectionParser.ts';
 
 export class AtFileProcessor implements IPromptProcessor {
   constructor(private readonly commandName?: string) {}

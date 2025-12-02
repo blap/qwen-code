@@ -5,8 +5,8 @@
  */
 
 import * as crypto from 'node:crypto';
-import { BaseTokenStorage } from './base-token-storage.js';
-import type { OAuthCredentials } from './types.js';
+import { BaseTokenStorage } from './base-token-storage.ts';
+import type { OAuthCredentials } from './types.ts';
 
 interface Keytar {
   getPassword(service: string, account: string): Promise<string | null>;

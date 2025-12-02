@@ -16,13 +16,13 @@ import {
   type MockInstance,
   vi,
 } from 'vitest';
-import type { Config } from '../config/config.js';
-import { getProjectHash } from '../utils/paths.js';
+import type { Config } from '../config/config.ts';
+import { getProjectHash } from '../utils/paths.ts';
 import {
   ChatRecordingService,
   type ConversationRecord,
   type ToolCallRecord,
-} from './chatRecordingService.js';
+} from './chatRecordingService.ts';
 
 vi.mock('node:fs');
 vi.mock('node:path');

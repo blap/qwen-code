@@ -7,10 +7,10 @@
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { Text, Box } from 'ink';
-import { theme } from '../../semantic-colors.js';
-import { useSelectionList } from '../../hooks/useSelectionList.js';
+import { theme } from '../../semantic-colors.ts';
+import { useSelectionList } from '../../hooks/useSelectionList.ts';
 
-import type { SelectionListItem } from '../../hooks/useSelectionList.js';
+import type { SelectionListItem } from '../../hooks/useSelectionList.ts';
 
 export interface RenderItemContext {
   isSelected: boolean;

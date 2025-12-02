@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { safeLiteralReplace } from './textUtils.js';
+import { safeLiteralReplace } from './textUtils.ts';
 
 describe('safeLiteralReplace', () => {
   it('returns original string when oldString empty or not found', () => {

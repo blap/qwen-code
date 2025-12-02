@@ -36,14 +36,14 @@ vi.mock('tiktoken', () => ({
 }));
 
 // Now import the modules that depend on the mocked modules
-import { OpenAIContentGenerator } from './openaiContentGenerator.js';
+import { OpenAIContentGenerator } from './openaiContentGenerator.ts';
 import type { Config } from '../../config/config.js';
-import { AuthType } from '../contentGenerator.js';
+import { AuthType } from '../contentGenerator.ts';
 import type {
   GenerateContentParameters,
   CountTokensParameters,
 } from '@google/genai';
-import type { OpenAICompatibleProvider } from './provider/index.js';
+import type { OpenAICompatibleProvider } from './provider/index.ts';
 import type OpenAI from 'openai';
 
 describe('OpenAIContentGenerator (Refactored)', () => {

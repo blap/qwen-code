@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { themeManager } from '../ui/themes/theme-manager.js';
-import { type LoadedSettings } from '../config/settings.js';
-import { t } from '../i18n/index.js';
+import { themeManager } from '../ui/themes/theme-manager.ts';
+import { type LoadedSettings } from '../config/settings.ts';
+import { t } from '../i18n/index.ts';
 
 /**
  * Validates the configured theme.

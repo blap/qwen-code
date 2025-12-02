@@ -9,10 +9,10 @@ import type {
   CommandContext,
   OpenDialogActionReturn,
   MessageActionReturn,
-} from './types.js';
-import { CommandKind } from './types.js';
-import { getAvailableModelsForAuthType } from '../models/availableModels.js';
-import { t } from '../../i18n/index.js';
+} from './types.ts';
+import { CommandKind } from './types.ts';
+import { getAvailableModelsForAuthType } from '../models/availableModels.ts';
+import { t } from '../../i18n/index.ts';
 
 export const modelCommand: SlashCommand = {
   name: 'model',

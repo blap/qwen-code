@@ -7,7 +7,7 @@
 import React from 'react';
 import { render } from 'ink-testing-library';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { ModelSwitchDialog, VisionSwitchOutcome } from './ModelSwitchDialog.js';
+import { ModelSwitchDialog, VisionSwitchOutcome } from './ModelSwitchDialog.tsx';
 
 // Mock the useKeypress hook
 const mockUseKeypress = vi.hoisted(() => vi.fn());

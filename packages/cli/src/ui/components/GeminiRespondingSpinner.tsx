@@ -8,13 +8,13 @@ import type React from 'react';
 import { Text, useIsScreenReaderEnabled } from 'ink';
 import Spinner from 'ink-spinner';
 import type { SpinnerName } from 'cli-spinners';
-import { useStreamingContext } from '../contexts/StreamingContext.js';
-import { StreamingState } from '../types.js';
+import { useStreamingContext } from '../contexts/StreamingContext.tsx';
+import { StreamingState } from '../types.ts';
 import {
   SCREEN_READER_LOADING,
   SCREEN_READER_RESPONDING,
-} from '../textConstants.js';
-import { theme } from '../semantic-colors.js';
+} from '../textConstants.ts';
+import { theme } from '../semantic-colors.ts';
 
 interface GeminiRespondingSpinnerProps {
   /**

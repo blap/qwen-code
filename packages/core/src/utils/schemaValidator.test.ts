@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { SchemaValidator } from './schemaValidator.js';
+import { SchemaValidator } from './schemaValidator.ts';
 
 describe('SchemaValidator', () => {
   it('should allow any params if schema is undefined', () => {

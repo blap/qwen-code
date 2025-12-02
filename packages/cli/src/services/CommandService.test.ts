@@ -5,9 +5,9 @@
  */
 
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { CommandService } from './CommandService.js';
-import { type ICommandLoader } from './types.js';
-import { CommandKind, type SlashCommand } from '../ui/commands/types.js';
+import { CommandService } from './CommandService.ts';
+import { type ICommandLoader } from './types.ts';
+import { CommandKind, type SlashCommand } from '../ui/commands/types.ts';
 
 const createMockCommand = (name: string, kind: CommandKind): SlashCommand => ({
   name,

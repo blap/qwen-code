@@ -13,7 +13,7 @@ import {
   isApiError,
   isStructuredError,
   type ApiError,
-} from './quotaErrorDetection.js';
+} from './quotaErrorDetection.ts';
 
 describe('quotaErrorDetection', () => {
   describe('isQwenQuotaExceededError', () => {

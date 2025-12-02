@@ -5,11 +5,11 @@
  */
 
 import { Box } from 'ink';
-import { Header } from './Header.js';
-import { Tips } from './Tips.js';
-import { useSettings } from '../contexts/SettingsContext.js';
-import { useConfig } from '../contexts/ConfigContext.js';
-import { useUIState } from '../contexts/UIStateContext.js';
+import { Header } from './Header.tsx';
+import { Tips } from './Tips.tsx';
+import { useSettings } from '../contexts/SettingsContext.tsx';
+import { useConfig } from '../contexts/ConfigContext.tsx';
+import { useUIState } from '../contexts/UIStateContext.tsx';
 
 interface AppHeaderProps {
   version: string;

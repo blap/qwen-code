@@ -5,21 +5,21 @@
  */
 
 import type { GeminiCLIExtension } from '@qwen-code/qwen-code-core';
-import { getErrorMessage } from '../../utils/errors.js';
+import { getErrorMessage } from '../../utils/errors.ts';
 import {
   ExtensionUpdateState,
   extensionUpdatesReducer,
   initialExtensionUpdatesState,
-} from '../state/extensions.js';
+} from '../state/extensions.ts';
 import { useCallback, useEffect, useMemo, useReducer } from 'react';
-import type { UseHistoryManagerReturn } from './useHistoryManager.js';
-import { MessageType, type ConfirmationRequest } from '../types.js';
+import type { UseHistoryManagerReturn } from './useHistoryManager.ts';
+import { MessageType, type ConfirmationRequest } from '../types.ts';
 import {
   checkForAllExtensionUpdates,
   updateExtension,
-} from '../../config/extensions/update.js';
-import { requestConsentInteractive } from '../../config/extension.js';
-import { checkExhaustive } from '../../utils/checks.js';
+} from '../../config/extensions/update.ts';
+import { requestConsentInteractive } from '../../config/extension.ts';
+import { checkExhaustive } from '../../utils/checks.ts';
 
 type ConfirmationRequestWrapper = {
   prompt: React.ReactNode;

@@ -14,9 +14,9 @@ import {
   UserTierId,
 } from '@qwen-code/qwen-code-core';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { type UseHistoryManagerReturn } from './useHistoryManager.js';
-import { AuthState, MessageType } from '../types.js';
-import { type ProQuotaDialogRequest } from '../contexts/UIStateContext.js';
+import { type UseHistoryManagerReturn } from './useHistoryManager.ts';
+import { AuthState, MessageType } from '../types.ts';
+import { type ProQuotaDialogRequest } from '../contexts/UIStateContext.tsx';
 
 interface UseQuotaAndFallbackArgs {
   config: Config;

@@ -46,12 +46,11 @@ import {
   afterEach,
   type Mocked,
   type Mock,
-  fail,
 } from 'vitest';
 import * as fs from 'node:fs'; // fs will be mocked separately
 import stripJsonComments from 'strip-json-comments'; // Will be mocked separately
-import { isWorkspaceTrusted } from './trustedFolders.js';
-import { disableExtension } from './extension.js';
+import { isWorkspaceTrusted } from './trustedFolders.ts';
+import { disableExtension } from './extension.ts';
 
 // These imports will get the versions from the vi.mock('./settings.js', ...) factory.
 import {
@@ -68,7 +67,7 @@ import {
   SettingScope,
   SETTINGS_VERSION,
   SETTINGS_VERSION_KEY,
-} from './settings.js';
+} from './settings.ts';
 import { FatalConfigError, QWEN_DIR } from '@qwen-code/qwen-code-core';
 
 const MOCK_WORKSPACE_DIR = '/mock/workspace';
@@ -1440,22 +1439,27 @@ describe('Settings Loading and Merging', () => {
         },
       );
 
+      let caughtError: unknown;
       try {
         loadSettings(MOCK_WORKSPACE_DIR);
         fail('loadSettings should have thrown a FatalConfigError');
       } catch (e) {
-        expect(e).toBeInstanceOf(FatalConfigError);
-        const error = e as FatalConfigError;
-        expect(error.message).toContain(
-          `Error in ${USER_SETTINGS_PATH}: ${userReadError.message}`,
-        );
-        expect(error.message).toContain(
-          `Error in ${MOCK_WORKSPACE_SETTINGS_PATH}: ${workspaceReadError.message}`,
-        );
-        expect(error.message).toContain(
-          'Please fix the configuration file(s) and try again.',
-        );
+        caughtError = e;
       }
+
+      expect(caughtError).toBeInstanceOf(FatalConfigError);
+      const error = caughtError as FatalConfigError;
+      const errorMessage = error.message;
+
+      expect(errorMessage).toContain(
+        `Error in ${USER_SETTINGS_PATH}: ${userReadError.message}`,
+      );
+      expect(errorMessage).toContain(
+        `Error in ${MOCK_WORKSPACE_SETTINGS_PATH}: ${workspaceReadError.message}`,
+      );
+      expect(errorMessage).toContain(
+        'Please fix the configuration file(s) and try again.',
+      );
 
       // Restore JSON.parse mock if it was spied on specifically for this test
       vi.restoreAllMocks(); // Or more targeted restore if needed

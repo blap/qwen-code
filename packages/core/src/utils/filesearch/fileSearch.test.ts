@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { FileSearchFactory, AbortError, filter } from './fileSearch.js';
+import { FileSearchFactory, AbortError, filter } from './fileSearch.ts';
 import { createTmpDir, cleanupTmpDir } from '@qwen-code/qwen-code-test-utils';
 
 describe('FileSearch', () => {

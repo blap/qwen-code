@@ -10,7 +10,7 @@ import {
   DEFAULT_GEMINI_MODEL,
   DEFAULT_GEMINI_FLASH_MODEL,
   DEFAULT_GEMINI_FLASH_LITE_MODEL,
-} from './models.js';
+} from './models.ts';
 
 describe('getEffectiveModel', () => {
   describe('When NOT in fallback mode', () => {

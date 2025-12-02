@@ -14,7 +14,7 @@
 
 import type { Assertion } from 'vitest';
 import { expect } from 'vitest';
-import type { TextBuffer } from '../ui/components/shared/text-buffer.js';
+import type { TextBuffer } from '../ui/components/shared/text-buffer.ts';
 
 // RegExp to detect invalid characters: backspace, and ANSI escape codes
 // eslint-disable-next-line no-control-regex

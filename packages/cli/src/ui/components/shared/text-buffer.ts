@@ -16,9 +16,9 @@ import {
   cpSlice,
   stripUnsafeCharacters,
   getCachedStringWidth,
-} from '../../utils/textUtils.js';
-import type { VimAction } from './vim-buffer-actions.js';
-import { handleVimAction } from './vim-buffer-actions.js';
+} from '../../utils/textUtils.ts';
+import type { VimAction } from './vim-buffer-actions.ts';
+import { handleVimAction } from './vim-buffer-actions.ts';
 
 export type Direction =
   | 'left'

@@ -12,13 +12,13 @@
  * - mcp_server_status: Return MCP server status
  */
 
-import { BaseController } from './baseController.js';
+import { BaseController } from './baseController.ts';
 import type { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { ResultSchema } from '@modelcontextprotocol/sdk/types.js';
 import type {
   ControlRequestPayload,
   CLIControlMcpMessageRequest,
-} from '../../types.js';
+} from '../../types.ts';
 import type {
   MCPServerConfig,
   WorkspaceContext,

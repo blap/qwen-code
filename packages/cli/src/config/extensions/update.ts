@@ -8,7 +8,7 @@ import {
   type ExtensionUpdateAction,
   ExtensionUpdateState,
   type ExtensionUpdateStatus,
-} from '../../ui/state/extensions.js';
+} from '../../ui/state/extensions.ts';
 import {
   copyExtension,
   installExtension,
@@ -17,11 +17,11 @@ import {
   loadInstallMetadata,
   ExtensionStorage,
   loadExtensionConfig,
-} from '../extension.js';
-import { checkForExtensionUpdate } from './github.js';
+} from '../extension.ts';
+import { checkForExtensionUpdate } from './github.ts';
 import type { GeminiCLIExtension } from '@qwen-code/qwen-code-core';
 import * as fs from 'node:fs';
-import { getErrorMessage } from '../../utils/errors.js';
+import { getErrorMessage } from '../../utils/errors.ts';
 
 export interface ExtensionUpdateInfo {
   name: string;

@@ -13,8 +13,8 @@ import {
   USER_AGREEMENT_RATE_MEDIUM,
   CACHE_EFFICIENCY_HIGH,
   CACHE_EFFICIENCY_MEDIUM,
-} from './displayUtils.js';
-import { theme } from '../semantic-colors.js';
+} from './displayUtils.ts';
+import { theme } from '../semantic-colors.ts';
 
 describe('displayUtils', () => {
   describe('getStatusColor', () => {

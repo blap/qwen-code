@@ -6,10 +6,10 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../../../semantic-colors.js';
-import { useKeypress } from '../../../hooks/useKeypress.js';
+import { theme } from '../../../semantic-colors.ts';
+import { useKeypress } from '../../../hooks/useKeypress.ts';
 import { type SubagentConfig } from '@qwen-code/qwen-code-core';
-import { t } from '../../../../i18n/index.js';
+import { t } from '../../../../i18n/index.ts';
 
 interface NavigationState {
   currentBlock: 'project' | 'user' | 'builtin';

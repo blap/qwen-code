@@ -7,9 +7,9 @@
 import type {
   ContentGenerator,
   ContentGeneratorConfig,
-} from '../contentGenerator.js';
+} from '../contentGenerator.ts';
 import type { Config } from '../../config/config.js';
-import { OpenAIContentGenerator } from './openaiContentGenerator.js';
+import { OpenAIContentGenerator } from './openaiContentGenerator.ts';
 import {
   DashScopeOpenAICompatibleProvider,
   DeepSeekOpenAICompatibleProvider,
@@ -17,19 +17,19 @@ import {
   OpenRouterOpenAICompatibleProvider,
   type OpenAICompatibleProvider,
   DefaultOpenAICompatibleProvider,
-} from './provider/index.js';
+} from './provider/index.ts';
 
-export { OpenAIContentGenerator } from './openaiContentGenerator.js';
-export { ContentGenerationPipeline, type PipelineConfig } from './pipeline.js';
+export { OpenAIContentGenerator } from './openaiContentGenerator.ts';
+export { ContentGenerationPipeline, type PipelineConfig } from './pipeline.ts';
 
 export {
   type OpenAICompatibleProvider,
   DashScopeOpenAICompatibleProvider,
   DeepSeekOpenAICompatibleProvider,
   OpenRouterOpenAICompatibleProvider,
-} from './provider/index.js';
+} from './provider/index.ts';
 
-export { OpenAIContentConverter } from './converter.js';
+export { OpenAIContentConverter } from './converter.ts';
 
 /**
  * Create an OpenAI-compatible content generator with the appropriate provider
@@ -96,6 +96,6 @@ export {
   type TelemetryService,
   type RequestContext,
   DefaultTelemetryService,
-} from './telemetryService.js';
+} from './telemetryService.ts';
 
-export { type ErrorHandler, EnhancedErrorHandler } from './errorHandler.js';
+export { type ErrorHandler, EnhancedErrorHandler } from './errorHandler.ts';

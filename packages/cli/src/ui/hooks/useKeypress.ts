@@ -5,8 +5,8 @@
  */
 
 import { useEffect } from 'react';
-import type { KeypressHandler, Key } from '../contexts/KeypressContext.js';
-import { useKeypressContext } from '../contexts/KeypressContext.js';
+import type { KeypressHandler, Key } from '../contexts/KeypressContext.tsx';
+import { useKeypressContext } from '../contexts/KeypressContext.tsx';
 
 export type { Key };
 

@@ -6,11 +6,11 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import { Box, Text } from 'ink';
-import { RadioButtonSelect } from '../../shared/RadioButtonSelect.js';
-import type { ToolCategory } from '../types.js';
+import { RadioButtonSelect } from '../../shared/RadioButtonSelect.tsx';
+import type { ToolCategory } from '../types.ts';
 import { Kind, type Config } from '@qwen-code/qwen-code-core';
-import { theme } from '../../../semantic-colors.js';
-import { t } from '../../../../i18n/index.js';
+import { theme } from '../../../semantic-colors.ts';
+import { t } from '../../../../i18n/index.ts';
 
 interface ToolOption {
   label: string;

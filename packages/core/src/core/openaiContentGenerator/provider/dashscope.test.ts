@@ -13,12 +13,12 @@ import {
   type MockedFunction,
 } from 'vitest';
 import OpenAI from 'openai';
-import { DashScopeOpenAICompatibleProvider } from './dashscope.js';
-import type { Config } from '../../../config/config.js';
-import type { ContentGeneratorConfig } from '../../contentGenerator.js';
-import { AuthType } from '../../contentGenerator.js';
-import type { ChatCompletionToolWithCache } from './types.js';
-import { DEFAULT_TIMEOUT, DEFAULT_MAX_RETRIES } from '../constants.js';
+import { DashScopeOpenAICompatibleProvider } from './dashscope.ts';
+import type { Config } from '../../../config/config.ts';
+import type { ContentGeneratorConfig } from '../../contentGenerator.ts';
+import { AuthType } from '../../contentGenerator.ts';
+import type { ChatCompletionToolWithCache } from './types.ts';
+import { DEFAULT_TIMEOUT, DEFAULT_MAX_RETRIES } from '../constants.ts';
 
 // Mock OpenAI
 vi.mock('openai', () => ({

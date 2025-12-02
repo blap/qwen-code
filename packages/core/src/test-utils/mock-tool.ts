@@ -7,17 +7,17 @@
 import type {
   ModifiableDeclarativeTool,
   ModifyContext,
-} from '../tools/modifiable-tool.js';
+} from '../tools/modifiable-tool.ts';
 import type {
   ToolCallConfirmationDetails,
   ToolInvocation,
   ToolResult,
-} from '../tools/tools.js';
+} from '../tools/tools.ts';
 import {
   BaseDeclarativeTool,
   BaseToolInvocation,
   Kind,
-} from '../tools/tools.js';
+} from '../tools/tools.ts';
 
 interface MockToolOptions {
   name: string;

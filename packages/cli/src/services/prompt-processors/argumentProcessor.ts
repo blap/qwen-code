@@ -5,8 +5,8 @@
  */
 
 import { appendToLastTextPart } from '@qwen-code/qwen-code-core';
-import type { IPromptProcessor, PromptPipelineContent } from './types.js';
-import type { CommandContext } from '../../ui/commands/types.js';
+import type { IPromptProcessor, PromptPipelineContent } from './types.ts';
+import type { CommandContext } from '../../ui/commands/types.ts';
 
 /**
  * Appends the user's full command invocation to the prompt if arguments are

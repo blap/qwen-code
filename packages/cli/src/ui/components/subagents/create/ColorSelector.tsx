@@ -6,10 +6,10 @@
 
 import { useState, useEffect } from 'react';
 import { Box, Text } from 'ink';
-import { RadioButtonSelect } from '../../shared/RadioButtonSelect.js';
-import { type ColorOption } from '../types.js';
-import { theme } from '../../../semantic-colors.js';
-import { COLOR_OPTIONS } from '../constants.js';
+import { RadioButtonSelect } from '../../shared/RadioButtonSelect.tsx';
+import { type ColorOption } from '../types.ts';
+import { theme } from '../../../semantic-colors.ts';
+import { COLOR_OPTIONS } from '../constants.ts';
 
 const colorOptions: ColorOption[] = COLOR_OPTIONS;
 

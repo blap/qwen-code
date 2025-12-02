@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { AnyToolInvocation } from '../index.js';
+import type { AnyToolInvocation } from '../index.ts';
 import type { Config } from '../config/config.js';
 import os from 'node:os';
 import { quote } from 'shell-quote';
-import { doesToolInvocationMatch } from './tool-utils.js';
-import { isShellCommandReadOnly } from './shellReadOnlyChecker.js';
+import { doesToolInvocationMatch } from './tool-utils.ts';
+import { isShellCommandReadOnly } from './shellReadOnlyChecker.ts';
 import {
   execFile,
   execFileSync,
@@ -491,14 +491,18 @@ export function execCommand(
             reject(error);
           } else {
             resolve({
-              stdout: stdout ?? '',
-              stderr: stderr ?? '',
+              stdout: stdout ? stdout.toString() : '',
+              stderr: stderr ? stderr.toString() : '',
               code: typeof error.code === 'number' ? error.code : 1,
             });
           }
           return;
         }
-        resolve({ stdout: stdout ?? '', stderr: stderr ?? '', code: 0 });
+        resolve({
+          stdout: stdout ? stdout.toString() : '',
+          stderr: stderr ? stderr.toString() : '',
+          code: 0,
+        });
       },
     );
     child.on('error', reject);

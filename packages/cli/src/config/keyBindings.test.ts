@@ -5,8 +5,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import type { KeyBindingConfig } from './keyBindings.js';
-import { Command, defaultKeyBindings } from './keyBindings.js';
+import type { KeyBindingConfig } from './keyBindings.ts';
+import { Command, defaultKeyBindings } from './keyBindings.ts';
 
 describe('keyBindings config', () => {
   describe('defaultKeyBindings', () => {
@@ -29,18 +29,23 @@ describe('keyBindings config', () => {
           expect(hasKey || hasSequence).toBe(true);
           expect(hasKey && hasSequence).toBe(false);
 
-          // Modifier properties should be boolean or undefined
-          if (binding.ctrl !== undefined) {
-            expect(typeof binding.ctrl).toBe('boolean');
-          }
-          if (binding.shift !== undefined) {
-            expect(typeof binding.shift).toBe('boolean');
-          }
-          if (binding.command !== undefined) {
-            expect(typeof binding.command).toBe('boolean');
-          }
-          if (binding.paste !== undefined) {
-            expect(typeof binding.paste).toBe('boolean');
+          // Check modifier properties by collecting them first
+          const ctrlValue = binding.ctrl;
+          const shiftValue = binding.shift;
+          const commandValue = binding.command;
+          const pasteValue = binding.paste;
+
+          // Collect all values that need type checking
+          const valuesToCheck = [
+            { value: ctrlValue, name: 'ctrl' },
+            { value: shiftValue, name: 'shift' },
+            { value: commandValue, name: 'command' },
+            { value: pasteValue, name: 'paste' },
+          ].filter((item) => item.value !== undefined);
+
+          // Validate all collected values
+          for (const item of valuesToCheck) {
+            expect(typeof item.value).toBe('boolean');
           }
         }
       }

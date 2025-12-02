@@ -8,15 +8,15 @@ import type {
   Settings,
   SettingScope,
   LoadedSettings,
-} from '../config/settings.js';
+} from '../config/settings.ts';
 import type {
   SettingDefinition,
   SettingsSchema,
   SettingsType,
   SettingsValue,
-} from '../config/settingsSchema.js';
-import { getSettingsSchema } from '../config/settingsSchema.js';
-import { t } from '../i18n/index.js';
+} from '../config/settingsSchema.ts';
+import { getSettingsSchema } from '../config/settingsSchema.ts';
+import { t } from '../i18n/index.ts';
 
 // The schema is now nested, but many parts of the UI and logic work better
 // with a flattened structure and dot-notation keys. This section flattens the

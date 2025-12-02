@@ -10,7 +10,7 @@ import type {
   ServerGeminiStreamEvent,
   SessionMetrics,
 } from '@qwen-code/qwen-code-core';
-import type { CLIUserMessage } from './nonInteractive/types.js';
+import type { CLIUserMessage } from './nonInteractive/types.ts';
 import {
   executeToolCall,
   ToolErrorType,
@@ -22,10 +22,10 @@ import {
   ApprovalMode,
 } from '@qwen-code/qwen-code-core';
 import type { Part } from '@google/genai';
-import { runNonInteractive } from './nonInteractiveCli.js';
+import { runNonInteractive } from './nonInteractiveCli.ts';
 import { vi, type Mock, type MockInstance } from 'vitest';
-import type { LoadedSettings } from './config/settings.js';
-import { CommandKind } from './ui/commands/types.js';
+import type { LoadedSettings } from './config/settings.ts';
+import { CommandKind } from './ui/commands/types.ts';
 
 // Mock core modules
 vi.mock('./ui/hooks/atCommandProcessor.js');
@@ -161,9 +161,8 @@ describe('runNonInteractive', () => {
       computeMergedSettings: vi.fn(),
     } as unknown as LoadedSettings;
 
-    const { handleAtCommand } = await import(
-      './ui/hooks/atCommandProcessor.js'
-    );
+    const { handleAtCommand } =
+      await import('./ui/hooks/atCommandProcessor.js');
     vi.mocked(handleAtCommand).mockImplementation(async ({ query }) => ({
       processedQuery: [{ text: query }],
       shouldProceed: true,
@@ -457,9 +456,8 @@ describe('runNonInteractive', () => {
 
   it('should preprocess @include commands before sending to the model', async () => {
     // 1. Mock the imported atCommandProcessor
-    const { handleAtCommand } = await import(
-      './ui/hooks/atCommandProcessor.js'
-    );
+    const { handleAtCommand } =
+      await import('./ui/hooks/atCommandProcessor.js');
     const mockHandleAtCommand = vi.mocked(handleAtCommand);
 
     // 2. Define the raw input and the expected processed output
@@ -1010,62 +1008,65 @@ describe('runNonInteractive', () => {
     });
   });
 
-  it.skip('should emit a single user envelope when userEnvelope is provided', async () => {
-    (mockConfig.getOutputFormat as Mock).mockReturnValue('stream-json');
-    (mockConfig.getIncludePartialMessages as Mock).mockReturnValue(false);
+  it.todo(
+    'should emit a single user envelope when userEnvelope is provided',
+    async () => {
+      (mockConfig.getOutputFormat as Mock).mockReturnValue('stream-json');
+      (mockConfig.getIncludePartialMessages as Mock).mockReturnValue(false);
 
-    const writes: string[] = [];
-    processStdoutSpy.mockImplementation((chunk: string | Uint8Array) => {
-      if (typeof chunk === 'string') {
-        writes.push(chunk);
-      } else {
-        writes.push(Buffer.from(chunk).toString('utf8'));
-      }
-      return true;
-    });
+      const writes: string[] = [];
+      processStdoutSpy.mockImplementation((chunk: string | Uint8Array) => {
+        if (typeof chunk === 'string') {
+          writes.push(chunk);
+        } else {
+          writes.push(Buffer.from(chunk).toString('utf8'));
+        }
+        return true;
+      });
 
-    mockGeminiClient.sendMessageStream.mockReturnValue(
-      createStreamFromEvents([
-        { type: GeminiEventType.Content, value: 'Handled once' },
-        {
-          type: GeminiEventType.Finished,
-          value: { reason: undefined, usageMetadata: { totalTokenCount: 2 } },
-        },
-      ]),
-    );
-
-    const userEnvelope = {
-      type: 'user',
-      message: {
-        role: 'user',
-        content: [
+      mockGeminiClient.sendMessageStream.mockReturnValue(
+        createStreamFromEvents([
+          { type: GeminiEventType.Content, value: 'Handled once' },
           {
-            type: 'text',
-            text: '来自 envelope 的消息',
+            type: GeminiEventType.Finished,
+            value: { reason: undefined, usageMetadata: { totalTokenCount: 2 } },
           },
-        ],
-      },
-    } as unknown as CLIUserMessage;
+        ]),
+      );
 
-    await runNonInteractive(
-      mockConfig,
-      mockSettings,
-      'ignored input',
-      'prompt-envelope',
-      {
-        userMessage: userEnvelope,
-      },
-    );
+      const userEnvelope = {
+        type: 'user',
+        message: {
+          role: 'user',
+          content: [
+            {
+              type: 'text',
+              text: '来自 envelope 的消息',
+            },
+          ],
+        },
+      } as unknown as CLIUserMessage;
 
-    const envelopes = writes
-      .join('')
-      .split('\n')
-      .filter((line) => line.trim().length > 0)
-      .map((line) => JSON.parse(line));
+      await runNonInteractive(
+        mockConfig,
+        mockSettings,
+        'ignored input',
+        'prompt-envelope',
+        {
+          userMessage: userEnvelope,
+        },
+      );
 
-    const userEnvelopes = envelopes.filter((env) => env.type === 'user');
-    expect(userEnvelopes).toHaveLength(0);
-  });
+      const envelopes = writes
+        .join('')
+        .split('\n')
+        .filter((line) => line.trim().length > 0)
+        .map((line) => JSON.parse(line));
+
+      const userEnvelopes = envelopes.filter((env) => env.type === 'user');
+      expect(userEnvelopes).toHaveLength(0);
+    },
+  );
 
   it('should include usage metadata and API duration in stream-json result', async () => {
     (mockConfig.getOutputFormat as Mock).mockReturnValue('stream-json');

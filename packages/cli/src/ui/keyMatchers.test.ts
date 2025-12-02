@@ -5,10 +5,10 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { keyMatchers, Command, createKeyMatchers } from './keyMatchers.js';
-import type { KeyBindingConfig } from '../config/keyBindings.js';
-import { defaultKeyBindings } from '../config/keyBindings.js';
-import type { Key } from './hooks/useKeypress.js';
+import { keyMatchers, Command, createKeyMatchers } from './keyMatchers.ts';
+import type { KeyBindingConfig } from '../config/keyBindings.ts';
+import { defaultKeyBindings } from '../config/keyBindings.ts';
+import type { Key } from './hooks/useKeypress.ts';
 
 describe('keyMatchers', () => {
   const createKey = (name: string, mods: Partial<Key> = {}): Key => ({

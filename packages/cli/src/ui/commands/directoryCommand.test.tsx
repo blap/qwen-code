@@ -5,10 +5,10 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { directoryCommand, expandHomeDir } from './directoryCommand.js';
+import { directoryCommand, expandHomeDir } from './directoryCommand.tsx';
 import type { Config, WorkspaceContext } from '@qwen-code/qwen-code-core';
-import type { CommandContext } from './types.js';
-import { MessageType } from '../types.js';
+import type { CommandContext } from './types.ts';
+import { MessageType } from '../types.ts';
 import * as os from 'node:os';
 import * as path from 'node:path';
 

@@ -35,14 +35,14 @@ import type {
   MCPOAuthConfig,
   OAuthTokenResponse,
   OAuthClientRegistrationResponse,
-} from './oauth-provider.js';
-import { MCPOAuthProvider } from './oauth-provider.js';
-import type { OAuthToken } from './token-storage/types.js';
-import { MCPOAuthTokenStorage } from './oauth-token-storage.js';
+} from './oauth-provider.ts';
+import { MCPOAuthProvider } from './oauth-provider.ts';
+import type { OAuthToken } from './token-storage/types.ts';
+import { MCPOAuthTokenStorage } from './oauth-token-storage.ts';
 import type {
   OAuthAuthorizationServerMetadata,
   OAuthProtectedResourceMetadata,
-} from './oauth-utils.js';
+} from './oauth-utils.ts';
 
 // Mock fetch globally
 const mockFetch = vi.fn();

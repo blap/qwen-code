@@ -7,7 +7,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import type { DeviceAuthorizationData } from '@qwen-code/qwen-code-core';
-import { useQwenAuth } from './useQwenAuth.js';
+import { useQwenAuth } from './useQwenAuth.ts';
 import {
   AuthType,
   qwenOAuth2Events,

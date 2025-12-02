@@ -11,7 +11,7 @@ import type {
 } from '@qwen-code/qwen-code-core';
 import { GeminiEventType } from '@qwen-code/qwen-code-core';
 import type { Part } from '@google/genai';
-import { JsonOutputAdapter } from './JsonOutputAdapter.js';
+import { JsonOutputAdapter } from './JsonOutputAdapter.ts';
 
 function createMockConfig(): Config {
   return {
@@ -557,13 +557,16 @@ describe('JsonOutputAdapter', () => {
 
       expect(userMessage).toBeDefined();
       expect(Array.isArray(userMessage.message.content)).toBe(true);
-      if (Array.isArray(userMessage.message.content)) {
-        expect(userMessage.message.content).toHaveLength(1);
-        expect(userMessage.message.content[0]).toEqual({
-          type: 'text',
-          text: 'Hello user',
-        });
-      }
+      const contentArray = Array.isArray(userMessage.message.content)
+        ? userMessage.message.content
+        : undefined;
+      const firstContent = contentArray ? contentArray[0] : undefined;
+
+      expect(contentArray).toHaveLength(1);
+      expect(firstContent).toEqual({
+        type: 'text',
+        text: 'Hello user',
+      });
     });
 
     it('should handle parent_tool_use_id', () => {

@@ -10,7 +10,7 @@ import {
   IdeContextNotificationSchema,
   OpenDiffRequestSchema,
 } from '@qwen-code/qwen-code-core/src/ide/types.js';
-import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
+import { isInitializeRequest, type JSONRPCNotification } from '@modelcontextprotocol/sdk/types.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import express, {
@@ -24,7 +24,6 @@ import { type Server as HTTPServer } from 'node:http';
 import * as path from 'node:path';
 import * as fs from 'node:fs/promises';
 import * as os from 'node:os';
-import type { z } from 'zod';
 import type { DiffManager } from './diff-manager.js';
 import { OpenFilesManager } from './open-files-manager.js';
 
@@ -198,7 +197,7 @@ export class IDEServer {
       });
       context.subscriptions.push(onDidChangeSubscription);
       const onDidChangeDiffSubscription = this.diffManager.onDidChange(
-        (notification) => {
+        (notification: JSONRPCNotification) => {
           for (const transport of Object.values(this.transports)) {
             transport.send(notification);
           }
@@ -436,7 +435,7 @@ const createMcpServer = (diffManager: DiffManager) => {
         '(IDE Tool) Open a diff view to create or modify a file. Returns a notification once the diff has been accepted or rejcted.',
       inputSchema: OpenDiffRequestSchema.shape,
     },
-    async ({ filePath, newContent }: z.infer<typeof OpenDiffRequestSchema>) => {
+    async ({ filePath, newContent }: { filePath: string; newContent: string }) => {
       await diffManager.showDiff(filePath, newContent);
       return { content: [] };
     },
@@ -450,7 +449,7 @@ const createMcpServer = (diffManager: DiffManager) => {
     async ({
       filePath,
       suppressNotification,
-    }: z.infer<typeof CloseDiffRequestSchema>) => {
+    }: { filePath: string; suppressNotification?: boolean }) => {
       const content = await diffManager.closeDiff(
         filePath,
         suppressNotification,

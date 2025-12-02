@@ -4,15 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { HistoryItemStats } from '../types.js';
-import { MessageType } from '../types.js';
-import { formatDuration } from '../utils/formatters.js';
+import type { HistoryItemStats } from '../types.ts';
+import { MessageType } from '../types.ts';
+import { formatDuration } from '../utils/formatters.ts';
 import {
   type CommandContext,
   type SlashCommand,
   CommandKind,
-} from './types.js';
-import { t } from '../../i18n/index.js';
+} from './types.ts';
+import { t } from '../../i18n/index.ts';
 
 export const statsCommand: SlashCommand = {
   name: 'stats',

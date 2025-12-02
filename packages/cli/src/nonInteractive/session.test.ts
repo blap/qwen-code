@@ -6,19 +6,19 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Config } from '@qwen-code/qwen-code-core';
-import { runNonInteractiveStreamJson } from './session.js';
+import { runNonInteractiveStreamJson } from './session.ts';
 import type {
   CLIUserMessage,
   CLIControlRequest,
   CLIControlResponse,
   ControlCancelRequest,
-} from './types.js';
-import { StreamJsonInputReader } from './io/StreamJsonInputReader.js';
-import { StreamJsonOutputAdapter } from './io/StreamJsonOutputAdapter.js';
-import { ControlDispatcher } from './control/ControlDispatcher.js';
-import { ControlContext } from './control/ControlContext.js';
-import { ControlService } from './control/ControlService.js';
-import { ConsolePatcher } from '../ui/utils/ConsolePatcher.js';
+} from './types.ts';
+import { StreamJsonInputReader } from './io/StreamJsonInputReader.ts';
+import { StreamJsonOutputAdapter } from './io/StreamJsonOutputAdapter.ts';
+import { ControlDispatcher } from './control/ControlDispatcher.ts';
+import { ControlContext } from './control/ControlContext.ts';
+import { ControlService } from './control/ControlService.ts';
+import { ConsolePatcher } from '../ui/utils/ConsolePatcher.ts';
 
 const runNonInteractiveMock = vi.fn();
 

@@ -6,18 +6,18 @@
 
 import { promises as fs } from 'node:fs';
 import * as path from 'node:path';
-import { Storage } from '../config/storage.js';
-import { getErrorMessage } from '../utils/errors.js';
+import { Storage } from '../config/storage.ts';
+import { getErrorMessage } from '../utils/errors.ts';
 import type {
   OAuthToken,
   OAuthCredentials,
   TokenStorage,
-} from './token-storage/types.js';
-import { HybridTokenStorage } from './token-storage/hybrid-token-storage.js';
+} from './token-storage/types.ts';
+import { HybridTokenStorage } from './token-storage/hybrid-token-storage.ts';
 import {
   DEFAULT_SERVICE_NAME,
   FORCE_ENCRYPTED_FILE_ENV_VAR,
-} from './token-storage/index.js';
+} from './token-storage/index.ts';
 
 /**
  * Class for managing MCP OAuth token storage and retrieval.

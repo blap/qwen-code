@@ -34,14 +34,14 @@ import {
   isDefaultValue,
   isValueInherited,
   getEffectiveDisplayValue,
-} from './settingsUtils.js';
+} from './settingsUtils.ts';
 import {
   getSettingsSchema,
   type SettingDefinition,
   type Settings,
   type SettingsSchema,
   type SettingsSchemaType,
-} from '../config/settingsSchema.js';
+} from '../config/settingsSchema.ts';
 
 vi.mock('../config/settingsSchema.js', async (importOriginal) => {
   const original =

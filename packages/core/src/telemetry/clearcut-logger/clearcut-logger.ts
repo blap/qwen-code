@@ -30,19 +30,19 @@ import type {
   ExtensionEnableEvent,
   ModelSlashCommandEvent,
   ExtensionDisableEvent,
-} from '../types.js';
-import { EventMetadataKey } from './event-metadata-key.js';
+} from '../types.ts';
+import { EventMetadataKey } from './event-metadata-key.ts';
 import type { Config } from '../../config/config.js';
-import { InstallationManager } from '../../utils/installationManager.js';
-import { UserAccountManager } from '../../utils/userAccountManager.js';
-import { safeJsonStringify } from '../../utils/safeJsonStringify.js';
+import { InstallationManager } from '../../utils/installationManager.ts';
+import { UserAccountManager } from '../../utils/userAccountManager.ts';
+import { safeJsonStringify } from '../../utils/safeJsonStringify.ts';
 import { FixedDeque } from 'mnemonist';
-import { GIT_COMMIT_INFO, CLI_VERSION } from '../../generated/git-commit.js';
+import { GIT_COMMIT_INFO, CLI_VERSION } from '../../generated/git-commit.ts';
 import {
   IDE_DEFINITIONS,
   detectIdeFromEnv,
   isCloudShell,
-} from '../../ide/detect-ide.js';
+} from '../../ide/detect-ide.ts';
 
 export enum EventNames {
   START_SESSION = 'start_session',

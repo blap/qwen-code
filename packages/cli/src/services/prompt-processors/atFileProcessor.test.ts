@@ -5,10 +5,10 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import { type CommandContext } from '../../ui/commands/types.js';
-import { AtFileProcessor } from './atFileProcessor.js';
-import { MessageType } from '../../ui/types.js';
+import { createMockCommandContext } from '../../test-utils/mockCommandContext.ts';
+import { type CommandContext } from '../../ui/commands/types.ts';
+import { AtFileProcessor } from './atFileProcessor.ts';
+import { MessageType } from '../../ui/types.ts';
 import type { Config } from '@qwen-code/qwen-code-core';
 import type { PartUnion } from '@google/genai';
 

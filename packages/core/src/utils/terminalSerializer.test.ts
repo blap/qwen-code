@@ -10,7 +10,7 @@ import {
   serializeTerminalToObject,
   convertColorToHex,
   ColorMode,
-} from './terminalSerializer.js';
+} from './terminalSerializer.ts';
 
 const RED_FG = '\x1b[31m';
 const RESET = '\x1b[0m';
@@ -31,11 +31,10 @@ describe('terminalSerializer', () => {
       });
       const result = serializeTerminalToObject(terminal);
       expect(result).toHaveLength(24);
-      result.forEach((line) => {
-        // Expect each line to be either empty or contain a single token with spaces
-        if (line.length > 0) {
-          expect(line[0].text.trim()).toBe('');
-        }
+      // Filter lines that have content and verify they meet the expected criteria
+      const linesWithContent = result.filter((line) => line.length > 0);
+      linesWithContent.forEach((line) => {
+        expect(line[0].text.trim()).toBe('');
       });
     });
 

@@ -5,9 +5,9 @@
  */
 
 import type { Config } from '../../config/config.js';
-import { logApiError, logApiResponse } from '../../telemetry/loggers.js';
-import { ApiErrorEvent, ApiResponseEvent } from '../../telemetry/types.js';
-import { OpenAILogger } from '../../utils/openaiLogger.js';
+import { logApiError, logApiResponse } from '../../telemetry/loggers.ts';
+import { ApiErrorEvent, ApiResponseEvent } from '../../telemetry/types.ts';
+import { OpenAILogger } from '../../utils/openaiLogger.ts';
 import type { GenerateContentResponse } from '@google/genai';
 import type OpenAI from 'openai';
 
@@ -61,6 +61,15 @@ export class DefaultTelemetryService implements TelemetryService {
     openaiRequest?: OpenAI.Chat.ChatCompletionCreateParams,
     openaiResponse?: OpenAI.Chat.ChatCompletion,
   ): Promise<void> {
+    // Define a type that includes optional usageMetadata
+    type ResponseWithUsageMetadata = GenerateContentResponse & {
+      usageMetadata?: {
+        promptTokenCount: number;
+        candidatesTokenCount: number;
+        totalTokenCount: number;
+      };
+    };
+
     // Log API response event for UI telemetry
     const responseEvent = new ApiResponseEvent(
       response.responseId || 'unknown',
@@ -68,7 +77,7 @@ export class DefaultTelemetryService implements TelemetryService {
       context.duration,
       context.userPromptId,
       context.authType,
-      response.usageMetadata,
+      (response as ResponseWithUsageMetadata).usageMetadata, // Note: usageMetadata might not be present in all response versions
     );
 
     logApiResponse(this.config, responseEvent);
@@ -86,19 +95,23 @@ export class DefaultTelemetryService implements TelemetryService {
   ): Promise<void> {
     const errorMessage = error instanceof Error ? error.message : String(error);
 
+    // Define a type that includes optional error properties
+    type ExtendedErrorObject = {
+      requestID?: string;
+      type?: string;
+      code?: string;
+    };
+
     // Log API error event for UI telemetry
     const errorEvent = new ApiErrorEvent(
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (error as any)?.requestID || 'unknown',
+      (error as Error & ExtendedErrorObject)?.requestID || 'unknown',
       context.model,
       errorMessage,
       context.duration,
       context.userPromptId,
       context.authType,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (error as any)?.type,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (error as any)?.code,
+      (error as Error & ExtendedErrorObject)?.type,
+      (error as Error & ExtendedErrorObject)?.code,
     );
     logApiError(this.config, errorEvent);
 
@@ -118,12 +131,6 @@ export class DefaultTelemetryService implements TelemetryService {
     openaiRequest?: OpenAI.Chat.ChatCompletionCreateParams,
     openaiChunks?: OpenAI.Chat.ChatCompletionChunk[],
   ): Promise<void> {
-    // Get final usage metadata from the last response that has it
-    const finalUsageMetadata = responses
-      .slice()
-      .reverse()
-      .find((r) => r.usageMetadata)?.usageMetadata;
-
     // Log API response event for UI telemetry
     const responseEvent = new ApiResponseEvent(
       responses[responses.length - 1]?.responseId || 'unknown',
@@ -131,7 +138,15 @@ export class DefaultTelemetryService implements TelemetryService {
       context.duration,
       context.userPromptId,
       context.authType,
-      finalUsageMetadata,
+      (
+        responses[responses.length - 1] as GenerateContentResponse & {
+          usageMetadata?: {
+            promptTokenCount: number;
+            candidatesTokenCount: number;
+            totalTokenCount: number;
+          };
+        }
+      )?.usageMetadata, // Using specific type instead of any for usageMetadata
     );
 
     logApiResponse(this.config, responseEvent);

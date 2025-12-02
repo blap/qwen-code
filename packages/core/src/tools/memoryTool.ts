@@ -4,26 +4,26 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { ToolEditConfirmationDetails, ToolResult } from './tools.js';
+import type { ToolEditConfirmationDetails, ToolResult } from './tools.ts';
 import {
   BaseDeclarativeTool,
   BaseToolInvocation,
   Kind,
   ToolConfirmationOutcome,
-} from './tools.js';
+} from './tools.ts';
 import type { FunctionDeclaration } from '@google/genai';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-import { Storage } from '../config/storage.js';
+import { Storage } from '../config/storage.ts';
 import * as Diff from 'diff';
-import { DEFAULT_DIFF_OPTIONS } from './diffOptions.js';
-import { tildeifyPath } from '../utils/paths.js';
-import { ToolDisplayNames, ToolNames } from './tool-names.js';
+import { DEFAULT_DIFF_OPTIONS } from './diffOptions.ts';
+import { tildeifyPath } from '../utils/paths.ts';
+import { ToolDisplayNames, ToolNames } from './tool-names.ts';
 import type {
   ModifiableDeclarativeTool,
   ModifyContext,
-} from './modifiable-tool.js';
-import { ToolErrorType } from './tool-error.js';
+} from './modifiable-tool.ts';
+import { ToolErrorType } from './tool-error.ts';
 
 const memoryToolSchemaData: FunctionDeclaration = {
   name: 'save_memory',

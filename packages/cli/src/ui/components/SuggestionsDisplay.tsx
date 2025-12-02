@@ -5,10 +5,10 @@
  */
 
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
-import { PrepareLabel, MAX_WIDTH } from './PrepareLabel.js';
-import { CommandKind } from '../commands/types.js';
-import { Colors } from '../colors.js';
+import { theme } from '../semantic-colors.ts';
+import { PrepareLabel, MAX_WIDTH } from './PrepareLabel.tsx';
+import { CommandKind } from '../commands/types.ts';
+import { Colors } from '../colors.ts';
 export interface Suggestion {
   label: string;
   value: string;

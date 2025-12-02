@@ -7,11 +7,11 @@
 import { describe, it, expect, afterEach, vi, beforeEach } from 'vitest';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-import * as cache from './crawlCache.js';
-import { crawl } from './crawler.js';
+import * as cache from './crawlCache.ts';
+import { crawl } from './crawler.ts';
 import { createTmpDir, cleanupTmpDir } from '@qwen-code/qwen-code-test-utils';
-import type { Ignore } from './ignore.js';
-import { loadIgnoreRules } from './ignore.js';
+import type { Ignore } from './ignore.ts';
+import { loadIgnoreRules } from './ignore.ts';
 
 describe('crawler', () => {
   let tmpDir: string;

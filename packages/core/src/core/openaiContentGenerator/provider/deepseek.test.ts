@@ -6,9 +6,9 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type OpenAI from 'openai';
-import { DeepSeekOpenAICompatibleProvider } from './deepseek.js';
-import type { ContentGeneratorConfig } from '../../contentGenerator.js';
-import type { Config } from '../../../config/config.js';
+import { DeepSeekOpenAICompatibleProvider } from './deepseek.ts';
+import type { ContentGeneratorConfig } from '../../contentGenerator.ts';
+import type { Config } from '../../../config/config.ts';
 
 // Mock OpenAI client to avoid real network calls
 vi.mock('openai', () => ({

@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { SlashCommand, CommandContext } from './types.js';
-import { CommandKind } from './types.js';
-import { MessageType } from '../types.js';
+import type { SlashCommand, CommandContext } from './types.ts';
+import { CommandKind } from './types.ts';
+import { MessageType } from '../types.ts';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { loadServerHierarchicalMemory } from '@qwen-code/qwen-code-core';
-import { t } from '../../i18n/index.js';
+import { t } from '../../i18n/index.ts';
 
 export function expandHomeDir(p: string): string {
   if (!p) {

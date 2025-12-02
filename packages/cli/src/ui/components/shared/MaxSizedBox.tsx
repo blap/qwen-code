@@ -7,9 +7,9 @@
 import React, { Fragment, useEffect, useId } from 'react';
 import { Box, Text } from 'ink';
 import stringWidth from 'string-width';
-import { theme } from '../../semantic-colors.js';
-import { toCodePoints } from '../../utils/textUtils.js';
-import { useOverflowActions } from '../../contexts/OverflowContext.js';
+import { theme } from '../../semantic-colors.ts';
+import { toCodePoints } from '../../utils/textUtils.ts';
+import { useOverflowActions } from '../../contexts/OverflowContext.tsx';
 
 let enableDebugLog = false;
 

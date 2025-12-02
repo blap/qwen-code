@@ -1,0 +1,9 @@
+{
+  "rules": {
+    "no-useless-escape": "error"
+  },
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "module"
+  }
+}

@@ -7,10 +7,10 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
-import { ToolNames } from '../tools/tool-names.js';
+import { ToolNames } from '../tools/tool-names.ts';
 import process from 'node:process';
-import { isGitRepository } from '../utils/gitUtils.js';
-import { QWEN_CONFIG_DIR } from '../tools/memoryTool.js';
+import { isGitRepository } from '../utils/gitUtils.ts';
+import { QWEN_CONFIG_DIR } from '../tools/memoryTool.ts';
 import type { GenerateContentConfig } from '@google/genai';
 
 export function resolvePathFromEnv(envVar?: string): {

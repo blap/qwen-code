@@ -23,17 +23,17 @@
 
 import { render } from 'ink-testing-library';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { SettingsDialog } from './SettingsDialog.js';
-import { LoadedSettings, SettingScope } from '../../config/settings.js';
-import { VimModeProvider } from '../contexts/VimModeContext.js';
-import { KeypressProvider } from '../contexts/KeypressContext.js';
+import { SettingsDialog } from './SettingsDialog.tsx';
+import { LoadedSettings, SettingScope } from '../../config/settings.ts';
+import { VimModeProvider } from '../contexts/VimModeContext.tsx';
+import { KeypressProvider } from '../contexts/KeypressContext.tsx';
 import { act } from 'react';
-import { saveModifiedSettings, TEST_ONLY } from '../../utils/settingsUtils.js';
+import { saveModifiedSettings, TEST_ONLY } from '../../utils/settingsUtils.ts';
 import {
   getSettingsSchema,
   type SettingDefinition,
   type SettingsSchemaType,
-} from '../../config/settingsSchema.js';
+} from '../../config/settingsSchema.ts';
 
 // Mock the VimModeContext
 const mockToggleVimEnabled = vi.fn();

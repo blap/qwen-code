@@ -5,14 +5,14 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { AuthDialog } from './AuthDialog.js';
-import { LoadedSettings, SettingScope } from '../../config/settings.js';
+import { AuthDialog } from './AuthDialog.tsx';
+import { LoadedSettings, SettingScope } from '../../config/settings.ts';
 import { AuthType } from '@qwen-code/qwen-code-core';
-import { renderWithProviders } from '../../test-utils/render.js';
-import { UIStateContext } from '../contexts/UIStateContext.js';
-import { UIActionsContext } from '../contexts/UIActionsContext.js';
-import type { UIState } from '../contexts/UIStateContext.js';
-import type { UIActions } from '../contexts/UIActionsContext.js';
+import { renderWithProviders } from '../../test-utils/render.tsx';
+import { UIStateContext } from '../contexts/UIStateContext.tsx';
+import { UIActionsContext } from '../contexts/UIActionsContext.tsx';
+import type { UIState } from '../contexts/UIStateContext.tsx';
+import type { UIActions } from '../contexts/UIActionsContext.tsx';
 
 const createMockUIState = (overrides: Partial<UIState> = {}): UIState => {
   // AuthDialog only uses authError and pendingAuthType

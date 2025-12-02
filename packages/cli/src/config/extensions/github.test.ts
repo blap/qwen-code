@@ -11,9 +11,9 @@ import {
   extractFile,
   findReleaseAsset,
   parseGitHubRepoForReleases,
-} from './github.js';
+} from './github.ts';
 import { simpleGit, type SimpleGit } from 'simple-git';
-import { ExtensionUpdateState } from '../../ui/state/extensions.js';
+import { ExtensionUpdateState } from '../../ui/state/extensions.ts';
 import * as os from 'node:os';
 import * as fs from 'node:fs/promises';
 import * as fsSync from 'node:fs';

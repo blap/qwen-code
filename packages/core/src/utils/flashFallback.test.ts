@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { Config } from '../config/config.js';
+import { Config } from '../config/config.ts';
 import fs from 'node:fs';
 import {
   setSimulate429,
@@ -13,9 +13,9 @@ import {
   shouldSimulate429,
   createSimulated429Error,
   resetRequestCounter,
-} from './testUtils.js';
-import { DEFAULT_GEMINI_FLASH_MODEL } from '../config/models.js';
-import { retryWithBackoff } from './retry.js';
+} from './testUtils.ts';
+import { DEFAULT_GEMINI_FLASH_MODEL } from '../config/models.ts';
+import { retryWithBackoff } from './retry.ts';
 import { AuthType } from '../core/contentGenerator.js';
 // Import the new types (Assuming this test file is in packages/core/src/utils/)
 import type { FallbackModelHandler } from '../fallback/types.js';
@@ -107,6 +107,7 @@ describe('Retry Utility Fallback Integration', () => {
 
   it('should not trigger onPersistent429 for API key users', async () => {
     let fallbackCalled = false;
+    let caughtError;
 
     // Mock function that simulates 429 errors
     const mockApiCall = vi.fn().mockRejectedValue(createSimulated429Error());
@@ -132,8 +133,9 @@ describe('Retry Utility Fallback Integration', () => {
       });
     } catch (error) {
       // Expected to throw after max attempts
-      expect((error as Error).message).toContain('Rate limit exceeded');
+      caughtError = error;
     }
+    expect((caughtError as Error).message).toContain('Rate limit exceeded');
 
     // Verify fallback was NOT triggered for API key users
     expect(fallbackCalled).toBe(false);

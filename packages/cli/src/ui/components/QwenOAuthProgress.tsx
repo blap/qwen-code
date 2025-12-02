@@ -10,10 +10,10 @@ import { Box, Text } from 'ink';
 import Spinner from 'ink-spinner';
 import Link from 'ink-link';
 import qrcode from 'qrcode-terminal';
-import { Colors } from '../colors.js';
+import { Colors } from '../colors.ts';
 import type { DeviceAuthorizationData } from '@qwen-code/qwen-code-core';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { t } from '../../i18n/index.js';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { t } from '../../i18n/index.ts';
 
 interface QwenOAuthProgressProps {
   onTimeout: () => void;

@@ -5,8 +5,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { handleVimAction } from './vim-buffer-actions.js';
-import type { TextBufferState } from './text-buffer.js';
+import { handleVimAction } from './vim-buffer-actions.ts';
+import type { TextBufferState } from './text-buffer.ts';
 
 // Helper to create test state
 const createTestState = (

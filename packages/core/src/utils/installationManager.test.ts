@@ -6,7 +6,7 @@
 
 import type { Mock } from 'vitest';
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { InstallationManager } from './installationManager.js';
+import { InstallationManager } from './installationManager.ts';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import path from 'node:path';

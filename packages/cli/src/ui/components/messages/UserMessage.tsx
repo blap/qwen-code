@@ -6,9 +6,9 @@
 
 import type React from 'react';
 import { Text, Box } from 'ink';
-import { theme } from '../../semantic-colors.js';
-import { SCREEN_READER_USER_PREFIX } from '../../textConstants.js';
-import { isSlashCommand as checkIsSlashCommand } from '../../utils/commandUtils.js';
+import { theme } from '../../semantic-colors.ts';
+import { SCREEN_READER_USER_PREFIX } from '../../textConstants.ts';
+import { isSlashCommand as checkIsSlashCommand } from '../../utils/commandUtils.ts';
 
 interface UserMessageProps {
   text: string;

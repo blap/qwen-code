@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { DefaultArgumentProcessor } from './argumentProcessor.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
+import { DefaultArgumentProcessor } from './argumentProcessor.ts';
+import { createMockCommandContext } from '../../test-utils/mockCommandContext.ts';
 import { describe, it, expect } from 'vitest';
 
 describe('Argument Processors', () => {

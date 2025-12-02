@@ -5,7 +5,7 @@
  */
 
 import { useReducer, useRef, useEffect } from 'react';
-import { useKeypress } from './useKeypress.js';
+import { useKeypress } from './useKeypress.ts';
 
 export interface SelectionListItem<T> {
   key: string;

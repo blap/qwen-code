@@ -5,8 +5,8 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import type { ToolCallParseResult } from './streamingToolCallParser.js';
-import { StreamingToolCallParser } from './streamingToolCallParser.js';
+import type { ToolCallParseResult } from './streamingToolCallParser.ts';
+import { StreamingToolCallParser } from './streamingToolCallParser.ts';
 
 describe('StreamingToolCallParser', () => {
   let parser: StreamingToolCallParser;
@@ -493,6 +493,7 @@ describe('StreamingToolCallParser', () => {
       ];
 
       let result: ToolCallParseResult = { complete: false };
+      const intermediateResults = [];
       for (let i = 0; i < chunks.length; i++) {
         result = parser.addChunk(
           0,
@@ -501,8 +502,12 @@ describe('StreamingToolCallParser', () => {
           i === 0 ? 'get_weather' : undefined,
         );
         if (i < chunks.length - 1) {
-          expect(result.complete).toBe(false);
+          intermediateResults.push(result.complete);
         }
+      }
+      // Verify that all intermediate results were incomplete
+      for (const complete of intermediateResults) {
+        expect(complete).toBe(false);
       }
 
       expect(result.complete).toBe(true);

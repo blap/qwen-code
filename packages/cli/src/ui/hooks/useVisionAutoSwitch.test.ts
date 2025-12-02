@@ -35,10 +35,10 @@ import {
   processVisionSwitchOutcome,
   getVisionSwitchGuidanceMessage,
   useVisionAutoSwitch,
-} from './useVisionAutoSwitch.js';
-import { VisionSwitchOutcome } from '../components/ModelSwitchDialog.js';
-import { MessageType } from '../types.js';
-import { getDefaultVisionModel } from '../models/availableModels.js';
+} from './useVisionAutoSwitch.ts';
+import { VisionSwitchOutcome } from '../components/ModelSwitchDialog.tsx';
+import { MessageType } from '../types.ts';
+import { getDefaultVisionModel } from '../models/availableModels.ts';
 
 describe('useVisionAutoSwitch helpers', () => {
   describe('shouldOfferVisionSwitch', () => {

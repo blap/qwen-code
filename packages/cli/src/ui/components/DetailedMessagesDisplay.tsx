@@ -4,11 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+  // TypeScript provides type checking
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
-import type { ConsoleMessageItem } from '../types.js';
-import { MaxSizedBox } from './shared/MaxSizedBox.js';
+import { theme } from '../semantic-colors.ts';
+import type { ConsoleMessageItem } from '../types.ts';
+import { MaxSizedBox } from './shared/MaxSizedBox.tsx';
 
 interface DetailedMessagesDisplayProps {
   messages: ConsoleMessageItem[];

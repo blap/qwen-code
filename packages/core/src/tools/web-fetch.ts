@@ -8,22 +8,22 @@ import { convert } from 'html-to-text';
 import { ProxyAgent, setGlobalDispatcher } from 'undici';
 import type { Config } from '../config/config.js';
 import { ApprovalMode } from '../config/config.js';
-import { fetchWithTimeout, isPrivateIp } from '../utils/fetch.js';
-import { getResponseText } from '../utils/partUtils.js';
-import { ToolErrorType } from './tool-error.js';
+import { fetchWithTimeout, isPrivateIp } from '../utils/fetch.ts';
+import { getResponseText } from '../utils/partUtils.ts';
+import { ToolErrorType } from './tool-error.ts';
 import type {
   ToolCallConfirmationDetails,
   ToolInvocation,
   ToolResult,
-} from './tools.js';
+} from './tools.ts';
 import {
   BaseDeclarativeTool,
   BaseToolInvocation,
   Kind,
   ToolConfirmationOutcome,
-} from './tools.js';
-import { DEFAULT_QWEN_MODEL } from '../config/models.js';
-import { ToolNames, ToolDisplayNames } from './tool-names.js';
+} from './tools.ts';
+import { DEFAULT_QWEN_MODEL } from '../config/models.ts';
+import { ToolNames, ToolDisplayNames } from './tool-names.ts';
 
 const URL_FETCH_TIMEOUT_MS = 10000;
 const MAX_CONTENT_LENGTH = 100000;

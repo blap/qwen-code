@@ -5,9 +5,9 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { MarkdownDisplay } from './MarkdownDisplay.js';
-import { LoadedSettings } from '../../config/settings.js';
-import { renderWithProviders } from '../../test-utils/render.js';
+import { MarkdownDisplay } from './MarkdownDisplay.tsx';
+import { LoadedSettings } from '../../config/settings.ts';
+import { renderWithProviders } from '../../test-utils/render.tsx';
 
 describe('<MarkdownDisplay />', () => {
   const baseProps = {

@@ -4,9 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import yargs from 'yargs';
-import { addCommand } from './add.js';
-import { loadSettings, SettingScope } from '../../config/settings.js';
+import yargs, { type Argv } from 'yargs';
+import { vi, type Mock } from 'vitest';
+import { addCommand } from './add.ts';
+import { loadSettings, SettingScope } from '../../config/settings.ts';
 
 vi.mock('fs/promises', () => ({
   readFile: vi.fn(),
@@ -31,12 +32,12 @@ vi.mock('../../config/settings.js', async () => {
   };
 });
 
-const mockedLoadSettings = loadSettings as vi.Mock;
+const mockedLoadSettings = loadSettings as Mock;
 
 describe('mcp add command', () => {
-  let parser: yargs.Argv;
-  let mockSetValue: vi.Mock;
-  let mockConsoleError: vi.Mock;
+  let parser: Argv;
+  let mockSetValue: Mock;
+  let mockConsoleError: Mock;
 
   beforeEach(() => {
     vi.resetAllMocks();
@@ -207,7 +208,7 @@ describe('mcp add command', () => {
           .spyOn(process, 'exit')
           .mockImplementation((() => {
             throw new Error('process.exit called');
-          }) as (code?: number) => never);
+          }) as (code?: string | number | null) => never);
 
         await expect(
           parser.parseAsync(`add ${serverName} ${command}`),
@@ -225,7 +226,7 @@ describe('mcp add command', () => {
           .spyOn(process, 'exit')
           .mockImplementation((() => {
             throw new Error('process.exit called');
-          }) as (code?: number) => never);
+          }) as (code?: string | number | null) => never);
 
         await expect(
           parser.parseAsync(`add --scope project ${serverName} ${command}`),

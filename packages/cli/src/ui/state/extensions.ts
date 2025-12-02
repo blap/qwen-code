@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { checkExhaustive } from '../../utils/checks.js';
+import { checkExhaustive } from '../../utils/checks.ts';
 
 export enum ExtensionUpdateState {
   CHECKING_FOR_UPDATES = 'checking for updates',

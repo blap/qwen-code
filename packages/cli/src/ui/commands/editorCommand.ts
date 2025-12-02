@@ -8,8 +8,8 @@ import {
   CommandKind,
   type OpenDialogActionReturn,
   type SlashCommand,
-} from './types.js';
-import { t } from '../../i18n/index.js';
+} from './types.ts';
+import { t } from '../../i18n/index.ts';
 
 export const editorCommand: SlashCommand = {
   name: 'editor',

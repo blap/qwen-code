@@ -8,7 +8,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { WorkspaceContext } from './workspaceContext.js';
+import { WorkspaceContext } from './workspaceContext.ts';
 
 describe('WorkspaceContext with real filesystem', () => {
   let tempDir: string;

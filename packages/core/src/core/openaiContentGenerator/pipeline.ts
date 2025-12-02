@@ -5,16 +5,16 @@
  */
 
 import type OpenAI from 'openai';
-import {
-  type GenerateContentParameters,
+import type {
+  GenerateContentParameters,
   GenerateContentResponse,
 } from '@google/genai';
 import type { Config } from '../../config/config.js';
-import type { ContentGeneratorConfig } from '../contentGenerator.js';
-import type { OpenAICompatibleProvider } from './provider/index.js';
-import { OpenAIContentConverter } from './converter.js';
-import type { TelemetryService, RequestContext } from './telemetryService.js';
-import type { ErrorHandler } from './errorHandler.js';
+import type { ContentGeneratorConfig } from '../contentGenerator.ts';
+import type { OpenAICompatibleProvider } from './provider/index.ts';
+import { OpenAIContentConverter } from './converter.ts';
+import type { TelemetryService, RequestContext } from './telemetryService.ts';
+import type { ErrorHandler } from './errorHandler.ts';
 
 export interface PipelineConfig {
   cliConfig: Config;
@@ -215,23 +215,26 @@ export class ContentGenerationPipeline {
       // We have a pending finish chunk, merge this chunk's data into it
       const lastResponse =
         collectedGeminiResponses[collectedGeminiResponses.length - 1];
-      const mergedResponse = new GenerateContentResponse();
-
-      // Keep the finish reason from the previous chunk
-      mergedResponse.candidates = lastResponse.candidates;
-
-      // Merge usage metadata if this chunk has it
-      if (response.usageMetadata) {
-        mergedResponse.usageMetadata = response.usageMetadata;
-      } else {
-        mergedResponse.usageMetadata = lastResponse.usageMetadata;
-      }
-
-      // Copy other essential properties from the current response
-      mergedResponse.responseId = response.responseId;
-      mergedResponse.createTime = response.createTime;
-      mergedResponse.modelVersion = response.modelVersion;
-      mergedResponse.promptFeedback = response.promptFeedback;
+      // Create an empty Gemini response object
+      const mergedResponse: GenerateContentResponse = {
+        candidates: lastResponse.candidates,
+        usageMetadata: response.usageMetadata || lastResponse.usageMetadata,
+        responseId: response.responseId || lastResponse.responseId,
+        createTime: response.createTime || lastResponse.createTime,
+        modelVersion: response.modelVersion || lastResponse.modelVersion,
+        promptFeedback: response.promptFeedback || lastResponse.promptFeedback,
+        text:
+          typeof lastResponse.text === 'function'
+            ? lastResponse.text
+            : undefined,
+        data: lastResponse.data ? lastResponse.data : undefined,
+        functionCalls:
+          typeof lastResponse.functionCalls === 'function'
+            ? lastResponse.functionCalls
+            : undefined,
+        executableCode: lastResponse.executableCode,
+        codeExecutionResult: lastResponse.codeExecutionResult,
+      };
 
       // Update the collected responses with the merged response
       collectedGeminiResponses[collectedGeminiResponses.length - 1] =

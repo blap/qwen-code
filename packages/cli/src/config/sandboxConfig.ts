@@ -8,8 +8,8 @@ import type { SandboxConfig } from '@qwen-code/qwen-code-core';
 import { FatalSandboxError } from '@qwen-code/qwen-code-core';
 import commandExists from 'command-exists';
 import * as os from 'node:os';
-import { getPackageJson } from '../utils/package.js';
-import type { Settings } from './settings.js';
+import { getPackageJson } from '../utils/package.ts';
+import type { Settings } from './settings.ts';
 
 // This is a stripped-down version of the CliArgs interface from config.ts
 // to avoid circular dependencies.

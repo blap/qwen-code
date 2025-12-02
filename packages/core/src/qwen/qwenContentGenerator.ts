@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { OpenAIContentGenerator } from '../core/openaiContentGenerator/index.js';
-import { DashScopeOpenAICompatibleProvider } from '../core/openaiContentGenerator/provider/dashscope.js';
-import type { IQwenOAuth2Client } from './qwenOAuth2.js';
-import { SharedTokenManager } from './sharedTokenManager.js';
+import { OpenAIContentGenerator } from '../core/openaiContentGenerator/index.ts';
+import { DashScopeOpenAICompatibleProvider } from '../core/openaiContentGenerator/provider/dashscope.ts';
+import type { IQwenOAuth2Client } from './qwenOAuth2.ts';
+import { SharedTokenManager } from './sharedTokenManager.ts';
 import { type Config } from '../config/config.js';
 import type {
   GenerateContentParameters,
@@ -17,8 +17,8 @@ import type {
   EmbedContentParameters,
   EmbedContentResponse,
 } from '@google/genai';
-import type { ContentGeneratorConfig } from '../core/contentGenerator.js';
-import { DEFAULT_DASHSCOPE_BASE_URL } from '../core/openaiContentGenerator/constants.js';
+import type { ContentGeneratorConfig } from '../core/contentGenerator.ts';
+import { DEFAULT_DASHSCOPE_BASE_URL } from '../core/openaiContentGenerator/constants.ts';
 
 /**
  * Qwen Content Generator that uses Qwen OAuth tokens with automatic refresh

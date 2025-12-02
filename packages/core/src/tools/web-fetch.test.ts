@@ -5,12 +5,12 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { WebFetchTool } from './web-fetch.js';
-import type { Config } from '../config/config.js';
-import { ApprovalMode } from '../config/config.js';
-import { ToolConfirmationOutcome } from './tools.js';
-import { ToolErrorType } from './tool-error.js';
-import * as fetchUtils from '../utils/fetch.js';
+import { WebFetchTool } from './web-fetch.ts';
+import type { Config } from '../config/config.ts';
+import { ApprovalMode } from '../config/config.ts';
+import { ToolConfirmationOutcome } from './tools.ts';
+import { ToolErrorType } from './tool-error.ts';
+import * as fetchUtils from '../utils/fetch.ts';
 
 const mockGenerateContent = vi.fn();
 const mockGetGeminiClient = vi.fn(() => ({

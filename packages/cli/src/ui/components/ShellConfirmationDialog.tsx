@@ -7,12 +7,12 @@
 import { ToolConfirmationOutcome } from '@qwen-code/qwen-code-core';
 import { Box, Text } from 'ink';
 import type React from 'react';
-import { theme } from '../semantic-colors.js';
-import { RenderInline } from '../utils/InlineMarkdownRenderer.js';
-import type { RadioSelectItem } from './shared/RadioButtonSelect.js';
-import { RadioButtonSelect } from './shared/RadioButtonSelect.js';
-import { useKeypress } from '../hooks/useKeypress.js';
-import { t } from '../../i18n/index.js';
+import { theme } from '../semantic-colors.ts';
+import { RenderInline } from '../utils/InlineMarkdownRenderer.tsx';
+import type { RadioSelectItem } from './shared/RadioButtonSelect.tsx';
+import { RadioButtonSelect } from './shared/RadioButtonSelect.tsx';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import { t } from '../../i18n/index.ts';
 
 export interface ShellConfirmationRequest {
   commands: string[];

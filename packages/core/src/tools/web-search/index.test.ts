@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { WebSearchTool } from './index.js';
+import { WebSearchTool } from './index.ts';
 import type { Config } from '../../config/config.js';
 import type { WebSearchConfig } from './types.js';
 import { ApprovalMode } from '../../config/config.js';

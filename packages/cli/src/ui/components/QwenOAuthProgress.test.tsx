@@ -7,10 +7,10 @@
 // React import not needed for test files
 import { render } from 'ink-testing-library';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { QwenOAuthProgress } from './QwenOAuthProgress.js';
+import { QwenOAuthProgress } from './QwenOAuthProgress.tsx';
 import type { DeviceAuthorizationData } from '@qwen-code/qwen-code-core';
-import { useKeypress } from '../hooks/useKeypress.js';
-import type { Key } from '../contexts/KeypressContext.js';
+import { useKeypress } from '../hooks/useKeypress.ts';
+import type { Key } from '../contexts/KeypressContext.tsx';
 
 // Mock useKeypress hook
 vi.mock('../hooks/useKeypress.js', () => ({

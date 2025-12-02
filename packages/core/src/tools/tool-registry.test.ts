@@ -7,18 +7,18 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Mocked } from 'vitest';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import type { ConfigParameters } from '../config/config.js';
-import { Config, ApprovalMode } from '../config/config.js';
-import { ToolRegistry, DiscoveredTool } from './tool-registry.js';
-import { DiscoveredMCPTool } from './mcp-tool.js';
+import type { ConfigParameters } from '../config/config.ts';
+import { Config, ApprovalMode } from '../config/config.ts';
+import { ToolRegistry, DiscoveredTool } from './tool-registry.ts';
+import { DiscoveredMCPTool } from './mcp-tool.ts';
 import type { FunctionDeclaration, CallableTool } from '@google/genai';
 import { mcpToTool } from '@google/genai';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
-import { MockTool } from '../test-utils/mock-tool.js';
+import { MockTool } from '../test-utils/mock-tool.ts';
 
-import { McpClientManager } from './mcp-client-manager.js';
-import { ToolErrorType } from './tool-error.js';
+import { McpClientManager } from './mcp-client-manager.ts';
+import { ToolErrorType } from './tool-error.ts';
 
 vi.mock('node:fs');
 

@@ -10,9 +10,9 @@ import {
   type CommandContext,
   type SlashCommand,
   CommandKind,
-} from './types.js';
-import { MessageType } from '../types.js';
-import { t, getCurrentLanguage } from '../../i18n/index.js';
+} from './types.ts';
+import { MessageType } from '../types.ts';
+import { t, getCurrentLanguage } from '../../i18n/index.ts';
 
 export const docsCommand: SlashCommand = {
   name: 'docs',

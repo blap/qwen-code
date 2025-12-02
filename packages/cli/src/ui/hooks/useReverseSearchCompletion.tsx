@@ -5,9 +5,9 @@
  */
 
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { useCompletion } from './useCompletion.js';
-import type { TextBuffer } from '../components/shared/text-buffer.js';
-import type { Suggestion } from '../components/SuggestionsDisplay.js';
+import { useCompletion } from './useCompletion.ts';
+import type { TextBuffer } from '../components/shared/text-buffer.ts';
+import type { Suggestion } from '../components/SuggestionsDisplay.tsx';
 
 function useDebouncedValue<T>(value: T, delay = 200): T {
   const [debounced, setDebounced] = useState(value);

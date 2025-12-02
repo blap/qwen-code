@@ -6,14 +6,14 @@
 
 import { render } from 'ink-testing-library';
 import { describe, it, expect, vi } from 'vitest';
-import { Footer } from './Footer.js';
-import * as useTerminalSize from '../hooks/useTerminalSize.js';
+import { Footer } from './Footer.tsx';
+import * as useTerminalSize from '../hooks/useTerminalSize.ts';
 import { tildeifyPath } from '@qwen-code/qwen-code-core';
-import { type UIState, UIStateContext } from '../contexts/UIStateContext.js';
-import { ConfigContext } from '../contexts/ConfigContext.js';
-import { SettingsContext } from '../contexts/SettingsContext.js';
-import type { LoadedSettings } from '../../config/settings.js';
-import { VimModeProvider } from '../contexts/VimModeContext.js';
+import { type UIState, UIStateContext } from '../contexts/UIStateContext.tsx';
+import { ConfigContext } from '../contexts/ConfigContext.tsx';
+import { SettingsContext } from '../contexts/SettingsContext.tsx';
+import type { LoadedSettings } from '../../config/settings.ts';
+import { VimModeProvider } from '../contexts/VimModeContext.tsx';
 
 vi.mock('../hooks/useTerminalSize.js');
 const useTerminalSizeMock = vi.mocked(useTerminalSize.useTerminalSize);

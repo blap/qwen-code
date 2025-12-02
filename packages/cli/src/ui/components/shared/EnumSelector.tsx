@@ -7,8 +7,8 @@
 import { useState, useEffect } from 'react';
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { Colors } from '../../colors.js';
-import type { SettingEnumOption } from '../../../config/settingsSchema.js';
+import { Colors } from '../../colors.ts';
+import type { SettingEnumOption } from '../../../config/settingsSchema.ts';
 
 interface EnumSelectorProps {
   options: readonly SettingEnumOption[];

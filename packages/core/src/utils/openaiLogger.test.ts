@@ -8,7 +8,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import * as path from 'node:path';
 import * as os from 'os';
 import { promises as fs } from 'node:fs';
-import { OpenAILogger } from './openaiLogger.js';
+import { OpenAILogger } from './openaiLogger.ts';
 
 describe('OpenAILogger', () => {
   let originalCwd: string;

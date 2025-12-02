@@ -9,19 +9,20 @@ import * as vscode from 'vscode';
 import { OpenFilesManager, MAX_FILES } from './open-files-manager.js';
 
 vi.mock('vscode', () => ({
-  EventEmitter: vi.fn(() => {
-    const listeners: Array<(e: void) => unknown> = [];
-    return {
-      event: vi.fn((listener) => {
-        listeners.push(listener);
-        return { dispose: vi.fn() };
-      }),
-      fire: vi.fn(() => {
-        listeners.forEach((listener) => listener(undefined));
-      }),
-      dispose: vi.fn(),
-    };
-  }),
+  EventEmitter: class {
+    private listeners: Array<(e: void) => unknown> = [];
+
+    event = vi.fn((listener: (e: void) => unknown) => {
+      this.listeners.push(listener);
+      return { dispose: vi.fn() };
+    });
+
+    fire = vi.fn(() => {
+      this.listeners.forEach((listener) => listener(undefined));
+    });
+
+    dispose = vi.fn();
+  },
   window: {
     onDidChangeActiveTextEditor: vi.fn(),
     onDidChangeTextEditorSelection: vi.fn(),
@@ -414,7 +415,7 @@ describe('OpenFilesManager', () => {
     await vi.advanceTimersByTimeAsync(100);
 
     file1 = manager.state.workspaceState!.openFiles!.find(
-      (f) => f.path === '/test/file1.txt',
+      (f: { path: string }) => f.path === '/test/file1.txt',
     )!;
     const file2 = manager.state.workspaceState!.openFiles![0];
 

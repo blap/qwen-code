@@ -6,8 +6,8 @@
 
 import { render } from 'ink-testing-library';
 import { describe, it, expect } from 'vitest';
-import type { TodoItem } from './TodoDisplay.js';
-import { TodoDisplay } from './TodoDisplay.js';
+import type { TodoItem } from './TodoDisplay.tsx';
+import { TodoDisplay } from './TodoDisplay.tsx';
 
 describe('TodoDisplay', () => {
   const mockTodos: TodoItem[] = [

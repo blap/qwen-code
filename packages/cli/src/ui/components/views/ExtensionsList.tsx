@@ -5,8 +5,8 @@
  */
 
 import { Box, Text } from 'ink';
-import { useUIState } from '../../contexts/UIStateContext.js';
-import { ExtensionUpdateState } from '../../state/extensions.js';
+import { useUIState } from '../../contexts/UIStateContext.tsx';
+import { ExtensionUpdateState } from '../../state/extensions.ts';
 
 export const ExtensionsList = () => {
   const { commandContext, extensionsUpdateState } = useUIState();

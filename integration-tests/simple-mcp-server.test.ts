@@ -11,7 +11,7 @@
  */
 
 import { describe, it, beforeAll, expect } from 'vitest';
-import { TestRig, validateModelOutput } from './test-helper.js';
+import { TestRig, validateModelOutput } from './test-helper.ts';
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
 

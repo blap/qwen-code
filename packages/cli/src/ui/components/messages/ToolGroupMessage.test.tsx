@@ -8,15 +8,15 @@ import { render } from 'ink-testing-library';
 import { describe, it, expect, vi } from 'vitest';
 import { Text } from 'ink';
 import type React from 'react';
-import { ToolGroupMessage } from './ToolGroupMessage.js';
-import type { IndividualToolCallDisplay } from '../../types.js';
-import { ToolCallStatus } from '../../types.js';
+import { ToolGroupMessage } from './ToolGroupMessage.tsx';
+import type { IndividualToolCallDisplay } from '../../types.ts';
+import { ToolCallStatus } from '../../types.ts';
 import type {
   Config,
   ToolCallConfirmationDetails,
 } from '@qwen-code/qwen-code-core';
-import { TOOL_STATUS } from '../../constants.js';
-import { ConfigContext } from '../../contexts/ConfigContext.js';
+import { TOOL_STATUS } from '../../constants.ts';
+import { ConfigContext } from '../../contexts/ConfigContext.tsx';
 
 // Mock child components to isolate ToolGroupMessage behavior
 vi.mock('./ToolMessage.js', () => ({

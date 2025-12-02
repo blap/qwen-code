@@ -6,18 +6,18 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
-import { formatDuration } from '../utils/formatters.js';
+import { theme } from '../semantic-colors.ts';
+import { formatDuration } from '../utils/formatters.ts';
 import {
   getStatusColor,
   TOOL_SUCCESS_RATE_HIGH,
   TOOL_SUCCESS_RATE_MEDIUM,
   USER_AGREEMENT_RATE_HIGH,
   USER_AGREEMENT_RATE_MEDIUM,
-} from '../utils/displayUtils.js';
-import { useSessionStats } from '../contexts/SessionContext.js';
+} from '../utils/displayUtils.ts';
+import { useSessionStats } from '../contexts/SessionContext.tsx';
 import type { ToolCallStats } from '@qwen-code/qwen-code-core';
-import { t } from '../../i18n/index.js';
+import { t } from '../../i18n/index.ts';
 
 const TOOL_NAME_COL_WIDTH = 25;
 const CALLS_COL_WIDTH = 8;

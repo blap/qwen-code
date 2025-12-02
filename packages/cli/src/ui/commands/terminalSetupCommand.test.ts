@@ -5,9 +5,9 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { terminalSetupCommand } from './terminalSetupCommand.js';
-import * as terminalSetupModule from '../utils/terminalSetup.js';
-import type { CommandContext } from './types.js';
+import { terminalSetupCommand } from './terminalSetupCommand.ts';
+import * as terminalSetupModule from '../../utils/terminalSetup.ts';
+import type { CommandContext } from './types.ts';
 
 vi.mock('../utils/terminalSetup.js');
 
@@ -28,7 +28,9 @@ describe('terminalSetupCommand', () => {
       message: 'Terminal configured successfully',
     });
 
-    const result = await terminalSetupCommand.action({} as CommandContext, '');
+    const action = terminalSetupCommand.action;
+    if (!action) throw new Error('Action not defined');
+    const result = await action({} as CommandContext, '');
 
     expect(result).toEqual({
       type: 'message',
@@ -44,7 +46,9 @@ describe('terminalSetupCommand', () => {
       requiresRestart: true,
     });
 
-    const result = await terminalSetupCommand.action({} as CommandContext, '');
+    const action = terminalSetupCommand.action;
+    if (!action) throw new Error('Action not defined');
+    const result = await action({} as CommandContext, '');
 
     expect(result).toEqual({
       type: 'message',
@@ -60,7 +64,9 @@ describe('terminalSetupCommand', () => {
       message: 'Failed to detect terminal',
     });
 
-    const result = await terminalSetupCommand.action({} as CommandContext, '');
+    const action = terminalSetupCommand.action;
+    if (!action) throw new Error('Action not defined');
+    const result = await action({} as CommandContext, '');
 
     expect(result).toEqual({
       type: 'message',
@@ -74,7 +80,9 @@ describe('terminalSetupCommand', () => {
       new Error('Unexpected error'),
     );
 
-    const result = await terminalSetupCommand.action({} as CommandContext, '');
+    const action = terminalSetupCommand.action;
+    if (!action) throw new Error('Action not defined');
+    const result = await action({} as CommandContext, '');
 
     expect(result).toEqual({
       type: 'message',

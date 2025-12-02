@@ -18,9 +18,9 @@ import {
   getEnvironmentContext,
   getDirectoryContextString,
   getInitialChatHistory,
-} from './environmentContext.js';
-import type { Config } from '../config/config.js';
-import { getFolderStructure } from './getFolderStructure.js';
+} from './environmentContext.ts';
+import type { Config } from '../config/config.ts';
+import { getFolderStructure } from './getFolderStructure.ts';
 
 vi.mock('../config/config.js');
 vi.mock('./getFolderStructure.js', () => ({

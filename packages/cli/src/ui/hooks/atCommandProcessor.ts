@@ -13,9 +13,9 @@ import {
   isNodeError,
   unescapePath,
 } from '@qwen-code/qwen-code-core';
-import type { HistoryItem, IndividualToolCallDisplay } from '../types.js';
-import { ToolCallStatus } from '../types.js';
-import type { UseHistoryManagerReturn } from './useHistoryManager.js';
+import type { HistoryItem, IndividualToolCallDisplay } from '../types.ts';
+import { ToolCallStatus } from '../types.ts';
+import type { UseHistoryManagerReturn } from './useHistoryManager.ts';
 
 interface HandleAtCommandParams {
   query: string;

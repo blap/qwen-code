@@ -9,7 +9,7 @@ import {
   detectCommandSubstitution,
   splitCommands,
   stripShellWrapper,
-} from './shell-utils.js';
+} from './shell-utils.ts';
 
 const READ_ONLY_ROOT_COMMANDS = new Set([
   'awk',

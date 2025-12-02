@@ -6,7 +6,7 @@
 
 import { useState, useCallback } from 'react';
 import type { ApprovalMode, Config } from '@qwen-code/qwen-code-core';
-import type { LoadedSettings, SettingScope } from '../../config/settings.js';
+import type { LoadedSettings, SettingScope } from '../../config/settings.ts';
 
 interface UseApprovalModeCommandReturn {
   isApprovalModeDialogOpen: boolean;

@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { GitIgnoreFilter } from '../utils/gitIgnoreParser.js';
-import type { QwenIgnoreFilter } from '../utils/qwenIgnoreParser.js';
-import { GitIgnoreParser } from '../utils/gitIgnoreParser.js';
-import { QwenIgnoreParser } from '../utils/qwenIgnoreParser.js';
-import { isGitRepository } from '../utils/gitUtils.js';
+import type { GitIgnoreFilter } from '../utils/gitIgnoreParser.ts';
+import type { QwenIgnoreFilter } from '../utils/qwenIgnoreParser.ts';
+import { GitIgnoreParser } from '../utils/gitIgnoreParser.ts';
+import { QwenIgnoreParser } from '../utils/qwenIgnoreParser.ts';
+import { isGitRepository } from '../utils/gitUtils.ts';
 import * as path from 'node:path';
 
 export interface FilterFilesOptions {

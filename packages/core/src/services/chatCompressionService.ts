@@ -6,15 +6,15 @@
 
 import type { Content } from '@google/genai';
 import type { Config } from '../config/config.js';
-import type { GeminiChat } from '../core/geminiChat.js';
-import { type ChatCompressionInfo, CompressionStatus } from '../core/turn.js';
-import { uiTelemetryService } from '../telemetry/uiTelemetry.js';
-import { tokenLimit } from '../core/tokenLimits.js';
-import { getCompressionPrompt } from '../core/prompts.js';
-import { getResponseText } from '../utils/partUtils.js';
-import { logChatCompression } from '../telemetry/loggers.js';
-import { makeChatCompressionEvent } from '../telemetry/types.js';
-import { getInitialChatHistory } from '../utils/environmentContext.js';
+import type { GeminiChat } from '../core/geminiChat.ts';
+import { type ChatCompressionInfo, CompressionStatus } from '../core/turn.ts';
+import { uiTelemetryService } from '../telemetry/uiTelemetry.ts';
+import { tokenLimit } from '../core/tokenLimits.ts';
+import { getCompressionPrompt } from '../core/prompts.ts';
+import { getResponseText } from '../utils/partUtils.ts';
+import { logChatCompression } from '../telemetry/loggers.ts';
+import { makeChatCompressionEvent } from '../telemetry/types.ts';
+import { getInitialChatHistory } from '../utils/environmentContext.ts';
 
 /**
  * Threshold for compression token count as a fraction of the model's token limit.

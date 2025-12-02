@@ -6,7 +6,7 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { Colors } from '../colors.js';
+import { Colors } from '../colors.ts';
 
 export interface TodoItem {
   id: string;

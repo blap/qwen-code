@@ -6,11 +6,11 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import open from 'open';
-import { bugCommand } from './bugCommand.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import { GIT_COMMIT_INFO } from '../../generated/git-commit.js';
+import { bugCommand } from './bugCommand.ts';
+import { createMockCommandContext } from '../../test-utils/mockCommandContext.ts';
+import { GIT_COMMIT_INFO } from '../../generated/git-commit.ts';
 import { AuthType } from '@qwen-code/qwen-code-core';
-import * as systemInfoUtils from '../../utils/systemInfo.js';
+import * as systemInfoUtils from '../../utils/systemInfo.ts';
 
 // Mock dependencies
 vi.mock('open');

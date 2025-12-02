@@ -9,10 +9,10 @@ import { renderHook, act } from '@testing-library/react';
 import {
   useSelectionList,
   type SelectionListItem,
-} from './useSelectionList.js';
-import { useKeypress } from './useKeypress.js';
+} from './useSelectionList.ts';
+import { useKeypress } from './useKeypress.ts';
 
-import type { KeypressHandler, Key } from '../contexts/KeypressContext.js';
+import type { KeypressHandler, Key } from '../contexts/KeypressContext.tsx';
 
 type UseKeypressMockOptions = { isActive: boolean };
 

@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { Message } from '../types.js';
-import { MessageType } from '../types.js';
+import type { Message } from '../types.ts';
+import { MessageType } from '../types.ts';
 import type { Config } from '@qwen-code/qwen-code-core';
-import type { LoadedSettings } from '../../config/settings.js';
+import type { LoadedSettings } from '../../config/settings.ts';
 
 export function createShowMemoryAction(
   config: Config | null,

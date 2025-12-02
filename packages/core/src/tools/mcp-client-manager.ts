@@ -5,16 +5,16 @@
  */
 
 import type { Config, MCPServerConfig } from '../config/config.js';
-import type { ToolRegistry } from './tool-registry.js';
-import type { PromptRegistry } from '../prompts/prompt-registry.js';
+import type { ToolRegistry } from './tool-registry.ts';
+import type { PromptRegistry } from '../prompts/prompt-registry.ts';
 import {
   McpClient,
   MCPDiscoveryState,
   populateMcpServerCommand,
-} from './mcp-client.js';
-import { getErrorMessage } from '../utils/errors.js';
+} from './mcp-client.ts';
+import { getErrorMessage } from '../utils/errors.ts';
 import type { EventEmitter } from 'node:events';
-import type { WorkspaceContext } from '../utils/workspaceContext.js';
+import type { WorkspaceContext } from '../utils/workspaceContext.ts';
 
 /**
  * Manages the lifecycle of multiple MCP clients, including local child processes.

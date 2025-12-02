@@ -13,12 +13,12 @@ import type {
   Tool,
   Schema,
 } from '@google/genai';
-import type { Config } from '../config/config.js';
-import type { ContentGenerator } from './contentGenerator.js';
-import { reportError } from '../utils/errorReporting.js';
-import { getErrorMessage } from '../utils/errors.js';
-import { retryWithBackoff } from '../utils/retry.js';
-import { getFunctionCalls } from '../utils/generateContentResponseUtilities.js';
+import type { Config } from '../config/config.ts';
+import type { ContentGenerator } from './contentGenerator.ts';
+import { reportError } from '../utils/errorReporting.ts';
+import { getErrorMessage } from '../utils/errors.ts';
+import { retryWithBackoff } from '../utils/retry.ts';
+import { getFunctionCalls } from '../utils/generateContentResponseUtilities.ts';
 
 const DEFAULT_MAX_ATTEMPTS = 5;
 

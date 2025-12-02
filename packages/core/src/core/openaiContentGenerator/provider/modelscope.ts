@@ -1,6 +1,6 @@
 import type OpenAI from 'openai';
-import { DefaultOpenAICompatibleProvider } from './default.js';
-import type { ContentGeneratorConfig } from '../../contentGenerator.js';
+import { DefaultOpenAICompatibleProvider } from './default.ts';
+import type { ContentGeneratorConfig } from '../../contentGenerator.ts';
 
 /**
  * Provider for ModelScope API

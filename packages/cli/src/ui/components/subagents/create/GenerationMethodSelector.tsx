@@ -5,9 +5,9 @@
  */
 
 import { Box } from 'ink';
-import { RadioButtonSelect } from '../../shared/RadioButtonSelect.js';
-import type { WizardStepProps } from '../types.js';
-import { t } from '../../../../i18n/index.js';
+import { RadioButtonSelect } from '../../shared/RadioButtonSelect.tsx';
+import type { WizardStepProps } from '../types.ts';
+import { t } from '../../../../i18n/index.ts';
 
 interface GenerationOption {
   label: string;

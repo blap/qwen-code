@@ -7,8 +7,8 @@
 /* ACP defines a schema for a simple (experimental) JSON-RPC protocol that allows GUI applications to interact with agents. */
 
 import { z } from 'zod';
-import * as schema from './schema.js';
-export * from './schema.js';
+import * as schema from './schema.ts';
+export * from './schema.ts';
 
 import type { WritableStream, ReadableStream } from 'node:stream/web';
 

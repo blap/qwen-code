@@ -4,15 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { ToolResult } from '../tools/tools.js';
+import type { ToolResult } from '../tools/tools.ts';
 import type {
   Content,
   GenerateContentConfig,
   GenerateContentResponse,
 } from '@google/genai';
-import type { GeminiClient } from '../core/client.js';
-import { DEFAULT_GEMINI_FLASH_LITE_MODEL } from '../config/models.js';
-import { getResponseText, partToString } from './partUtils.js';
+import type { GeminiClient } from '../core/client.ts';
+import { DEFAULT_GEMINI_FLASH_LITE_MODEL } from '../config/models.ts';
+import { getResponseText, partToString } from './partUtils.ts';
 
 /**
  * A function that summarizes the result of a tool execution.

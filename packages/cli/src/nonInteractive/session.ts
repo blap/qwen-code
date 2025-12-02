@@ -16,18 +16,18 @@
  */
 
 import type { Config } from '@qwen-code/qwen-code-core';
-import { StreamJsonInputReader } from './io/StreamJsonInputReader.js';
-import { StreamJsonOutputAdapter } from './io/StreamJsonOutputAdapter.js';
-import { ControlContext } from './control/ControlContext.js';
-import { ControlDispatcher } from './control/ControlDispatcher.js';
-import { ControlService } from './control/ControlService.js';
+import { StreamJsonInputReader } from './io/StreamJsonInputReader.ts';
+import { StreamJsonOutputAdapter } from './io/StreamJsonOutputAdapter.ts';
+import { ControlContext } from './control/ControlContext.ts';
+import { ControlDispatcher } from './control/ControlDispatcher.ts';
+import { ControlService } from './control/ControlService.ts';
 import type {
   CLIMessage,
   CLIUserMessage,
   CLIControlRequest,
   CLIControlResponse,
   ControlCancelRequest,
-} from './types.js';
+} from './types.ts';
 import {
   isCLIUserMessage,
   isCLIAssistantMessage,
@@ -37,10 +37,10 @@ import {
   isControlRequest,
   isControlResponse,
   isControlCancel,
-} from './types.js';
-import { createMinimalSettings } from '../config/settings.js';
-import { runNonInteractive } from '../nonInteractiveCli.js';
-import { ConsolePatcher } from '../ui/utils/ConsolePatcher.js';
+} from './types.ts';
+import { createMinimalSettings } from '../config/settings.ts';
+import { runNonInteractive } from '../nonInteractiveCli.ts';
+import { ConsolePatcher } from '../ui/utils/ConsolePatcher.ts';
 
 const SESSION_STATE = {
   INITIALIZING: 'initializing',

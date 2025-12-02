@@ -30,8 +30,8 @@ import type {
   ToolResultBlock,
   ToolUseBlock,
   Usage,
-} from '../types.js';
-import { functionResponsePartsToString } from '../../utils/nonInteractiveHelpers.js';
+} from '../types.ts';
+import { functionResponsePartsToString } from '../../utils/nonInteractiveHelpers.ts';
 
 /**
  * Internal state for managing a single message context (main agent or subagent).

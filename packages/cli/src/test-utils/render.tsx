@@ -6,10 +6,10 @@
 
 import { render } from 'ink-testing-library';
 import type React from 'react';
-import { LoadedSettings } from '../config/settings.js';
-import { KeypressProvider } from '../ui/contexts/KeypressContext.js';
-import { SettingsContext } from '../ui/contexts/SettingsContext.js';
-import { ShellFocusContext } from '../ui/contexts/ShellFocusContext.js';
+import { LoadedSettings } from '../config/settings.ts';
+import { KeypressProvider } from '../ui/contexts/KeypressContext.tsx';
+import { SettingsContext } from '../ui/contexts/SettingsContext.tsx';
+import { ShellFocusContext } from '../ui/contexts/ShellFocusContext.tsx';
 
 const mockSettings = new LoadedSettings(
   { path: '', settings: {}, originalSettings: {} },

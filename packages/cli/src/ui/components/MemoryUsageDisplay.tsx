@@ -7,9 +7,9 @@
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
+import { theme } from '../semantic-colors.ts';
 import process from 'node:process';
-import { formatMemoryUsage } from '../utils/formatters.js';
+import { formatMemoryUsage } from '../utils/formatters.ts';
 
 export const MemoryUsageDisplay: React.FC = () => {
   const [memoryUsage, setMemoryUsage] = useState<string>('');

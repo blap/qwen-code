@@ -6,9 +6,9 @@
 
 import { render } from 'ink-testing-library';
 import { describe, it, expect, vi } from 'vitest';
-import { SessionSummaryDisplay } from './SessionSummaryDisplay.js';
-import * as SessionContext from '../contexts/SessionContext.js';
-import type { SessionMetrics } from '../contexts/SessionContext.js';
+import { SessionSummaryDisplay } from './SessionSummaryDisplay.tsx';
+import * as SessionContext from '../contexts/SessionContext.tsx';
+import type { SessionMetrics } from '../contexts/SessionContext.tsx';
 
 vi.mock('../contexts/SessionContext.js', async (importOriginal) => {
   const actual = await importOriginal<typeof SessionContext>();

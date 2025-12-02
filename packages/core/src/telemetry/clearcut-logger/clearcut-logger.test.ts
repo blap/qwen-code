@@ -14,25 +14,25 @@ import {
   beforeAll,
   afterAll,
 } from 'vitest';
-import type { LogEvent, LogEventEntry } from './clearcut-logger.js';
-import { ClearcutLogger, EventNames, TEST_ONLY } from './clearcut-logger.js';
-import type { ContentGeneratorConfig } from '../../core/contentGenerator.js';
-import { AuthType } from '../../core/contentGenerator.js';
-import type { SuccessfulToolCall } from '../../core/coreToolScheduler.js';
+import type { LogEvent, LogEventEntry } from './clearcut-logger.ts';
+import { ClearcutLogger, EventNames, TEST_ONLY } from './clearcut-logger.ts';
+import type { ContentGeneratorConfig } from '../../core/contentGenerator.ts';
+import { AuthType } from '../../core/contentGenerator.ts';
+import type { SuccessfulToolCall } from '../../core/coreToolScheduler.ts';
 import type { ConfigParameters } from '../../config/config.js';
-import { EventMetadataKey } from './event-metadata-key.js';
-import { makeFakeConfig } from '../../test-utils/config.js';
+import { EventMetadataKey } from './event-metadata-key.ts';
+import { makeFakeConfig } from '../../test-utils/config.ts';
 import { http, HttpResponse } from 'msw';
-import { server } from '../../mocks/msw.js';
+import { server } from '../../mocks/msw.ts';
 import {
   UserPromptEvent,
   makeChatCompressionEvent,
   ToolCallEvent,
-} from '../types.js';
-import { GIT_COMMIT_INFO, CLI_VERSION } from '../../generated/git-commit.js';
-import { UserAccountManager } from '../../utils/userAccountManager.js';
-import { InstallationManager } from '../../utils/installationManager.js';
-import { safeJsonStringify } from '../../utils/safeJsonStringify.js';
+} from '../types.ts';
+import { GIT_COMMIT_INFO, CLI_VERSION } from '../../generated/git-commit.ts';
+import { UserAccountManager } from '../../utils/userAccountManager.ts';
+import { InstallationManager } from '../../utils/installationManager.ts';
+import { safeJsonStringify } from '../../utils/safeJsonStringify.ts';
 
 interface CustomMatchers<R = unknown> {
   toHaveMetadataValue: ([key, value]: [EventMetadataKey, string]) => R;

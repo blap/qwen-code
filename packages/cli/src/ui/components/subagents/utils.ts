@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { COLOR_OPTIONS, TOTAL_WIZARD_STEPS } from './constants.js';
+import { COLOR_OPTIONS, TOTAL_WIZARD_STEPS } from './constants.ts';
 
 export const shouldShowColor = (color?: string): boolean =>
   color !== undefined && color !== 'auto';

@@ -5,10 +5,10 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { ControlDispatcher } from './ControlDispatcher.js';
-import type { IControlContext } from './ControlContext.js';
-import type { SystemController } from './controllers/systemController.js';
-import type { StreamJsonOutputAdapter } from '../io/StreamJsonOutputAdapter.js';
+import { ControlDispatcher } from './ControlDispatcher.ts';
+import type { IControlContext } from './ControlContext.ts';
+import type { SystemController } from './controllers/systemController.ts';
+import type { StreamJsonOutputAdapter } from '../io/StreamJsonOutputAdapter.ts';
 import type {
   CLIControlRequest,
   CLIControlResponse,
@@ -18,7 +18,7 @@ import type {
   CLIControlInterruptRequest,
   CLIControlSetModelRequest,
   CLIControlSupportedCommandsRequest,
-} from '../types.js';
+} from '../types.ts';
 
 /**
  * Creates a mock control context for testing

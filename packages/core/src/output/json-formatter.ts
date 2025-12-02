@@ -5,8 +5,8 @@
  */
 
 import stripAnsi from 'strip-ansi';
-import type { SessionMetrics } from '../telemetry/uiTelemetry.js';
-import type { JsonError, JsonOutput } from './types.js';
+import type { SessionMetrics } from '../telemetry/uiTelemetry.ts';
+import type { JsonError, JsonOutput } from './types.ts';
 
 export class JsonFormatter {
   format(response?: string, stats?: SessionMetrics, error?: JsonError): string {

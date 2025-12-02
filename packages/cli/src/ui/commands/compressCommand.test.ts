@@ -10,9 +10,9 @@ import {
   type GeminiClient,
 } from '@qwen-code/qwen-code-core';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { compressCommand } from './compressCommand.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import { MessageType } from '../types.js';
+import { compressCommand } from './compressCommand.ts';
+import { createMockCommandContext } from '../../../test-utils/mockCommandContext.ts';
+import { MessageType } from '../types.ts';
 
 describe('compressCommand', () => {
   let context: ReturnType<typeof createMockCommandContext>;

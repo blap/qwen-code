@@ -7,8 +7,8 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
-import { fileExists } from './fileUtils.js';
-import { execCommand, isCommandAvailable } from './shell-utils.js';
+import { fileExists } from './fileUtils.ts';
+import { execCommand, isCommandAvailable } from './shell-utils.ts';
 
 const RIPGREP_COMMAND = 'rg';
 const RIPGREP_BUFFER_LIMIT = 20_000_000; // Keep buffers aligned with the original bundle.

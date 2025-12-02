@@ -5,18 +5,18 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Config } from '../config/config.js';
-import type { GeminiClient } from '../core/client.js';
-import type { BaseLlmClient } from '../core/baseLlmClient.js';
+import type { Config } from '../config/config.ts';
+import type { GeminiClient } from '../core/client.ts';
+import type { BaseLlmClient } from '../core/baseLlmClient.ts';
 import type {
   ServerGeminiContentEvent,
   ServerGeminiStreamEvent,
   ServerGeminiToolCallRequestEvent,
-} from '../core/turn.js';
-import { GeminiEventType } from '../core/turn.js';
-import * as loggers from '../telemetry/loggers.js';
-import { LoopType } from '../telemetry/types.js';
-import { LoopDetectionService } from './loopDetectionService.js';
+} from '../core/turn.ts';
+import { GeminiEventType } from '../core/turn.ts';
+import * as loggers from '../telemetry/loggers.ts';
+import { LoopType } from '../telemetry/types.ts';
+import { LoopDetectionService } from './loopDetectionService.ts';
 
 vi.mock('../telemetry/loggers.js', () => ({
   logLoopDetected: vi.fn(),

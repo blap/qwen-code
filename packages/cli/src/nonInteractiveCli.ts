@@ -5,8 +5,8 @@
  */
 
 import type { Config, ToolCallRequestInfo } from '@qwen-code/qwen-code-core';
-import { isSlashCommand } from './ui/utils/commandUtils.js';
-import type { LoadedSettings } from './config/settings.js';
+import { isSlashCommand } from './ui/utils/commandUtils.ts';
+import type { LoadedSettings } from './config/settings.ts';
 import {
   executeToolCall,
   shutdownTelemetry,
@@ -18,27 +18,27 @@ import {
   uiTelemetryService,
 } from '@qwen-code/qwen-code-core';
 import type { Content, Part, PartListUnion } from '@google/genai';
-import type { CLIUserMessage, PermissionMode } from './nonInteractive/types.js';
-import type { JsonOutputAdapterInterface } from './nonInteractive/io/BaseJsonOutputAdapter.js';
-import { JsonOutputAdapter } from './nonInteractive/io/JsonOutputAdapter.js';
-import { StreamJsonOutputAdapter } from './nonInteractive/io/StreamJsonOutputAdapter.js';
-import type { ControlService } from './nonInteractive/control/ControlService.js';
+import type { CLIUserMessage, PermissionMode } from './nonInteractive/types.ts';
+import type { JsonOutputAdapterInterface } from './nonInteractive/io/BaseJsonOutputAdapter.ts';
+import { JsonOutputAdapter } from './nonInteractive/io/JsonOutputAdapter.ts';
+import { StreamJsonOutputAdapter } from './nonInteractive/io/StreamJsonOutputAdapter.ts';
+import type { ControlService } from './nonInteractive/control/ControlService.ts';
 
-import { handleSlashCommand } from './nonInteractiveCliCommands.js';
-import { handleAtCommand } from './ui/hooks/atCommandProcessor.js';
+import { handleSlashCommand } from './nonInteractiveCliCommands.ts';
+import { handleAtCommand } from './ui/hooks/atCommandProcessor.ts';
 import {
   handleError,
   handleToolError,
   handleCancellationError,
   handleMaxTurnsExceededError,
-} from './utils/errors.js';
+} from './utils/errors.ts';
 import {
   normalizePartList,
   extractPartsFromUserMessage,
   buildSystemMessage,
   createTaskToolProgressHandler,
   computeUsageFromMetrics,
-} from './utils/nonInteractiveHelpers.js';
+} from './utils/nonInteractiveHelpers.ts';
 
 /**
  * Provides optional overrides for `runNonInteractive` execution.

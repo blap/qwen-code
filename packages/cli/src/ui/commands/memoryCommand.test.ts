@@ -6,11 +6,10 @@
 
 import type { Mock } from 'vitest';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { memoryCommand } from './memoryCommand.js';
-import type { SlashCommand, type CommandContext } from './types.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import { MessageType } from '../types.js';
-import type { LoadedSettings } from '../../config/settings.js';
+import { memoryCommand } from './memoryCommand.ts';
+import type { SlashCommand, CommandContext } from './types.ts';
+import { createMockCommandContext } from '../../../test-utils/mockCommandContext.ts';
+import { MessageType } from '../types.ts';
 import {
   getErrorMessage,
   loadServerHierarchicalMemory,
@@ -236,7 +235,11 @@ describe('memoryCommand', () => {
             merged: {
               memoryDiscoveryMaxDirs: 1000,
             },
-          } as LoadedSettings,
+            system: {},
+            systemDefaults: {},
+            user: {},
+            workspace: {},
+          },
         },
       });
       mockLoadServerHierarchicalMemory.mockClear();

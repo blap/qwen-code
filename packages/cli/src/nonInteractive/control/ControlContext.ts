@@ -15,8 +15,8 @@
 
 import type { Config, MCPServerConfig } from '@qwen-code/qwen-code-core';
 import type { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import type { StreamJsonOutputAdapter } from '../io/StreamJsonOutputAdapter.js';
-import type { PermissionMode } from '../types.js';
+import type { StreamJsonOutputAdapter } from '../io/StreamJsonOutputAdapter.ts';
+import type { PermissionMode } from '../types.ts';
 
 /**
  * Control Context interface

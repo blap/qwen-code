@@ -5,11 +5,11 @@
  */
 
 import { useEffect, useRef } from 'react';
-import { StreamingState } from '../types.js';
+import { StreamingState } from '../types.ts';
 import {
   notifyTerminalAttention,
   AttentionNotificationReason,
-} from '../../utils/attentionNotification.js';
+} from '../../utils/attentionNotification.ts';
 
 export const LONG_TASK_NOTIFICATION_THRESHOLD_SECONDS = 20;
 

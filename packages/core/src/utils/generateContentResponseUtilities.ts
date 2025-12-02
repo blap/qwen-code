@@ -9,7 +9,7 @@ import type {
   Part,
   FunctionCall,
 } from '@google/genai';
-import { getResponseText } from './partUtils.js';
+import { getResponseText } from './partUtils.ts';
 
 export function getResponseTextFromParts(parts: Part[]): string | undefined {
   if (!parts) {

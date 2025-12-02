@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { ImageMetadata } from './types.js';
-import { isSupportedImageMimeType } from './supportedImageFormats.js';
+import type { ImageMetadata } from './types.ts';
+import { isSupportedImageMimeType } from './supportedImageFormats.ts';
 
 /**
  * Image tokenizer for calculating image tokens based on dimensions

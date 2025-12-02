@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { SubagentStatistics } from './subagent-statistics.js';
+import { SubagentStatistics } from './subagent-statistics.ts';
 
 describe('SubagentStatistics', () => {
   let stats: SubagentStatistics;
@@ -100,7 +100,7 @@ describe('SubagentStatistics', () => {
       expect(result).toContain('📋 Task Completed: Test task');
       expect(result).toContain('🔧 Tool Usage: 1 calls, 100.0% success');
       expect(result).toContain('⏱️ Duration: 5.0s | 🔁 Rounds: 2');
-      expect(result).toContain('🔢 Tokens: 1,500 (in 1000, out 500)');
+      expect(result).toMatch(/🔢 Tokens: 1[,.]500 \(in 1000, out 500\)/);
     });
 
     it('should handle zero tool calls', () => {

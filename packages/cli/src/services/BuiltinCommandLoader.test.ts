@@ -48,11 +48,11 @@ vi.mock('../ui/commands/permissionsCommand.js', async () => {
 });
 
 import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
-import { BuiltinCommandLoader } from './BuiltinCommandLoader.js';
+import { BuiltinCommandLoader } from './BuiltinCommandLoader.ts';
 import type { Config } from '@qwen-code/qwen-code-core';
-import { CommandKind } from '../ui/commands/types.js';
+import { CommandKind } from '../ui/commands/types.ts';
 
-import { restoreCommand } from '../ui/commands/restoreCommand.js';
+import { restoreCommand } from '../ui/commands/restoreCommand.ts';
 
 vi.mock('../ui/commands/authCommand.js', () => ({ authCommand: {} }));
 vi.mock('../ui/commands/bugCommand.js', () => ({ bugCommand: {} }));

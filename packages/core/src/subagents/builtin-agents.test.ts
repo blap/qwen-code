@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { BuiltinAgentRegistry } from './builtin-agents.js';
+import { BuiltinAgentRegistry } from './builtin-agents.ts';
 
 describe('BuiltinAgentRegistry', () => {
   describe('getBuiltinAgents', () => {

@@ -6,15 +6,15 @@
 
 import { renderHook } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { StreamingState } from '../types.js';
+import { StreamingState } from '../types.ts';
 import {
   AttentionNotificationReason,
   notifyTerminalAttention,
-} from '../../utils/attentionNotification.js';
+} from '../../utils/attentionNotification.ts';
 import {
   LONG_TASK_NOTIFICATION_THRESHOLD_SECONDS,
   useAttentionNotifications,
-} from './useAttentionNotifications.js';
+} from './useAttentionNotifications.ts';
 
 vi.mock('../../utils/attentionNotification.js', () => ({
   notifyTerminalAttention: vi.fn(),

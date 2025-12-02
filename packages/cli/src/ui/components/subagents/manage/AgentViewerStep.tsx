@@ -5,10 +5,10 @@
  */
 
 import { Box, Text } from 'ink';
-import { theme } from '../../../semantic-colors.js';
-import { shouldShowColor, getColorForDisplay } from '../utils.js';
+import { theme } from '../../../semantic-colors.ts';
+import { shouldShowColor, getColorForDisplay } from '../utils.ts';
 import { type SubagentConfig } from '@qwen-code/qwen-code-core';
-import { t } from '../../../../i18n/index.js';
+import { t } from '../../../../i18n/index.ts';
 
 interface AgentViewerStepProps {
   selectedAgent: SubagentConfig | null;

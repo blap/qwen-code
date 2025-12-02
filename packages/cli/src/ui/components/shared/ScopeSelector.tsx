@@ -6,10 +6,10 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import type { SettingScope } from '../../../config/settings.js';
-import { getScopeItems } from '../../../utils/dialogScopeUtils.js';
-import { RadioButtonSelect } from './RadioButtonSelect.js';
-import { t } from '../../../i18n/index.js';
+import type { SettingScope } from '../../../config/settings.ts';
+import { getScopeItems } from '../../../utils/dialogScopeUtils.ts';
+import { RadioButtonSelect } from './RadioButtonSelect.tsx';
+import { t } from '../../../i18n/index.ts';
 
 interface ScopeSelectorProps {
   /** Callback function when a scope is selected */

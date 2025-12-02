@@ -11,7 +11,7 @@ import {
   useRef,
   useTransition,
 } from 'react';
-import type { ConsoleMessageItem } from '../types.js';
+import type { ConsoleMessageItem } from '../types.ts';
 
 export interface UseConsoleMessagesReturn {
   consoleMessages: ConsoleMessageItem[];

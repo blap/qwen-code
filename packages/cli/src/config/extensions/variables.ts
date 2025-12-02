@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { type VariableSchema, VARIABLE_SCHEMA } from './variableSchema.js';
+import { type VariableSchema, VARIABLE_SCHEMA } from './variableSchema.ts';
 
 export type JsonObject = { [key: string]: JsonValue };
 export type JsonArray = JsonValue[];

@@ -9,8 +9,8 @@ import {
   parseBooleanEnvFlag,
   parseTelemetryTargetValue,
   resolveTelemetrySettings,
-} from './config.js';
-import { TelemetryTarget } from './index.js';
+} from './config.ts';
+import { TelemetryTarget } from './index.ts';
 
 describe('telemetry/config helpers', () => {
   describe('parseBooleanEnvFlag', () => {

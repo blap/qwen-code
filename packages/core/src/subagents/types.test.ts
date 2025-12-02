@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { SubagentError, SubagentErrorCode } from './types.js';
+import { SubagentError, SubagentErrorCode } from './types.ts';
 
 describe('SubagentError', () => {
   it('should create error with message and code', () => {

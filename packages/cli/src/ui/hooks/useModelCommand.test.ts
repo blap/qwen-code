@@ -6,7 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useModelCommand } from './useModelCommand.js';
+import { useModelCommand } from './useModelCommand.ts';
 
 describe('useModelCommand', () => {
   it('should initialize with the model dialog closed', () => {

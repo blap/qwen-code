@@ -5,9 +5,9 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { ExitPlanModeTool, type ExitPlanModeParams } from './exitPlanMode.js';
-import { ApprovalMode, type Config } from '../config/config.js';
-import { ToolConfirmationOutcome } from './tools.js';
+import { ExitPlanModeTool, type ExitPlanModeParams } from './exitPlanMode.ts';
+import { ApprovalMode, type Config } from '../config/config.ts';
+import { ToolConfirmationOutcome } from './tools.ts';
 
 describe('ExitPlanModeTool', () => {
   let tool: ExitPlanModeTool;
@@ -156,12 +156,19 @@ describe('ExitPlanModeTool', () => {
       const invocation = tool.build(params);
       const confirmation = await invocation.shouldConfirmExecute(signal);
 
-      if (confirmation) {
-        expect(confirmation.type).toBe('plan');
-        if (confirmation.type === 'plan') {
-          expect(confirmation.plan).toBe(params.plan);
-        }
+      // The test setup should result in a confirmation
+      expect(confirmation).toBeDefined();
+      expect(confirmation).not.toBeNull();
+      expect(confirmation).not.toBe(false);
+      expect(confirmation).toMatchObject({ type: 'plan', plan: params.plan });
 
+      // Now we can safely access properties since we've verified confirmation exists
+      if (
+        confirmation &&
+        typeof confirmation === 'object' &&
+        'type' in confirmation &&
+        confirmation.type === 'plan'
+      ) {
         await confirmation.onConfirm(ToolConfirmationOutcome.ProceedAlways);
       }
 

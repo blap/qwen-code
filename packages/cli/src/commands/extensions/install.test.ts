@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, vi, type MockInstance } from 'vitest';
-import { handleInstall, installCommand } from './install.js';
+import { handleInstall, installCommand } from './install.ts';
 import yargs from 'yargs';
 
 const mockInstallExtension = vi.hoisted(() => vi.fn());

@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { extractInjections } from './injectionParser.js';
+import { extractInjections } from './injectionParser.ts';
 
 describe('extractInjections', () => {
   const SHELL_TRIGGER = '!{';

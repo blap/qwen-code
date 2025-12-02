@@ -14,15 +14,15 @@ import {
   type MockInstance,
   afterEach,
 } from 'vitest';
-import { handleFallback } from './handler.js';
-import type { Config } from '../config/config.js';
-import { AuthType } from '../core/contentGenerator.js';
+import { handleFallback } from './handler.ts';
+import type { Config } from '../config/config.ts';
+import { AuthType } from '../core/contentGenerator.ts';
 import {
   DEFAULT_GEMINI_FLASH_MODEL,
   DEFAULT_GEMINI_MODEL,
-} from '../config/models.js';
-import { logFlashFallback } from '../telemetry/index.js';
-import type { FallbackModelHandler } from './types.js';
+} from '../config/models.ts';
+import { logFlashFallback } from '../telemetry/index.ts';
+import type { FallbackModelHandler } from './types.ts';
 
 // Mock the telemetry logger and event class
 vi.mock('../telemetry/index.js', () => ({

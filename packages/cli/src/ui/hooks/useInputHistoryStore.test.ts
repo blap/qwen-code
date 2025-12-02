@@ -6,7 +6,7 @@
 
 import { act, renderHook } from '@testing-library/react';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { useInputHistoryStore } from './useInputHistoryStore.js';
+import { useInputHistoryStore } from './useInputHistoryStore.ts';
 
 describe('useInputHistoryStore', () => {
   beforeEach(() => {

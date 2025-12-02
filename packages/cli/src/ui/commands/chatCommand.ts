@@ -12,14 +12,14 @@ import type {
   SlashCommand,
   MessageActionReturn,
   SlashCommandActionReturn,
-} from './types.js';
-import { CommandKind } from './types.js';
+} from './types.ts';
+import { CommandKind } from './types.ts';
 import { decodeTagName } from '@qwen-code/qwen-code-core';
 import path from 'node:path';
-import type { HistoryItemWithoutId } from '../types.js';
-import { MessageType } from '../types.js';
+import type { HistoryItemWithoutId } from '../types.ts';
+import { MessageType } from '../types.ts';
 import type { Content } from '@google/genai';
-import { t } from '../../i18n/index.js';
+import { t } from '../../i18n/index.ts';
 
 interface ChatDetail {
   name: string;

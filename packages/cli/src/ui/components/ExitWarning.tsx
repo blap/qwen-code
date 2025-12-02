@@ -6,8 +6,8 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { useUIState } from '../contexts/UIStateContext.js';
-import { theme } from '../semantic-colors.js';
+import { useUIState } from '../contexts/UIStateContext.tsx';
+import { theme } from '../semantic-colors.ts';
 
 export const ExitWarning: React.FC = () => {
   const uiState = useUIState();

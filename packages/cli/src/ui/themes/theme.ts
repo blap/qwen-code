@@ -5,8 +5,8 @@
  */
 
 import type { CSSProperties } from 'react';
-import type { SemanticColors } from './semantic-tokens.js';
-import { resolveColor } from './color-utils.js';
+import type { SemanticColors } from './semantic-tokens.ts';
+import { resolveColor } from './color-utils.ts';
 
 export type ThemeType = 'light' | 'dark' | 'ansi' | 'custom';
 

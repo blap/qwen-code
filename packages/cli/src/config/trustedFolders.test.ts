@@ -25,8 +25,8 @@ import {
   TrustLevel,
   isWorkspaceTrusted,
   resetTrustedFoldersForTesting,
-} from './trustedFolders.js';
-import type { Settings } from './settings.js';
+} from './trustedFolders.ts';
+import type { Settings } from './settings.ts';
 
 vi.mock('os', async (importOriginal) => {
   const actualOs = await importOriginal<typeof osActual>();

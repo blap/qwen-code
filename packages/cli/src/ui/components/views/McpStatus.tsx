@@ -8,13 +8,13 @@ import type { MCPServerConfig } from '@qwen-code/qwen-code-core';
 import { MCPServerStatus } from '@qwen-code/qwen-code-core';
 import { Box, Text } from 'ink';
 import type React from 'react';
-import { theme } from '../../semantic-colors.js';
+import { theme } from '../../semantic-colors.ts';
 import type {
   HistoryItemMcpStatus,
   JsonMcpPrompt,
   JsonMcpTool,
-} from '../../types.js';
-import { t } from '../../../i18n/index.js';
+} from '../../types.ts';
+import { t } from '../../../i18n/index.ts';
 
 interface McpStatusProps {
   servers: Record<string, MCPServerConfig>;

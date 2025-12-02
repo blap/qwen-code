@@ -9,7 +9,7 @@ import {
   countOccurrences,
   maybeAugmentOldStringForDeletion,
   normalizeEditStrings,
-} from './editHelper.js';
+} from './editHelper.ts';
 
 describe('normalizeEditStrings', () => {
   const file = `const one = 1;

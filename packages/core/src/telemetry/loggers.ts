@@ -38,7 +38,7 @@ import {
   EVENT_MALFORMED_JSON_RESPONSE,
   EVENT_INVALID_CHUNK,
   EVENT_AUTH,
-} from './constants.js';
+} from './constants.ts';
 import {
   recordApiErrorMetrics,
   recordApiResponseMetrics,
@@ -51,9 +51,9 @@ import {
   recordSubagentExecutionMetrics,
   recordTokenUsageMetrics,
   recordToolCallMetrics,
-} from './metrics.js';
-import { QwenLogger } from './qwen-logger/qwen-logger.js';
-import { isTelemetrySdkInitialized } from './sdk.js';
+} from './metrics.ts';
+import { QwenLogger } from './qwen-logger/qwen-logger.ts';
+import { isTelemetrySdkInitialized } from './sdk.ts';
 import type {
   ApiErrorEvent,
   ApiCancelEvent,
@@ -85,9 +85,9 @@ import type {
   MalformedJsonResponseEvent,
   InvalidChunkEvent,
   AuthEvent,
-} from './types.js';
-import type { UiEvent } from './uiTelemetry.js';
-import { uiTelemetryService } from './uiTelemetry.js';
+} from './types.ts';
+import type { UiEvent } from './uiTelemetry.ts';
+import { uiTelemetryService } from './uiTelemetry.ts';
 
 const shouldLogUserPrompts = (config: Config): boolean =>
   config.getTelemetryLogPromptsEnabled();

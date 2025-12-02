@@ -173,9 +173,8 @@ export async function createContentGenerator(
     }
 
     // Import OpenAIContentGenerator dynamically to avoid circular dependencies
-    const { createOpenAIContentGenerator } = await import(
-      './openaiContentGenerator/index.js'
-    );
+    const { createOpenAIContentGenerator } =
+      await import('./openaiContentGenerator/index.js');
 
     // Always use OpenAIContentGenerator, logging is controlled by enableOpenAILogging flag
     return createOpenAIContentGenerator(config, gcConfig);
@@ -183,12 +182,10 @@ export async function createContentGenerator(
 
   if (config.authType === AuthType.QWEN_OAUTH) {
     // Import required classes dynamically
-    const { getQwenOAuthClient: getQwenOauthClient } = await import(
-      '../qwen/qwenOAuth2.js'
-    );
-    const { QwenContentGenerator } = await import(
-      '../qwen/qwenContentGenerator.js'
-    );
+    const { getQwenOAuthClient: getQwenOauthClient } =
+      await import('../qwen/qwenOAuth2.js');
+    const { QwenContentGenerator } =
+      await import('../qwen/qwenContentGenerator.js');
 
     try {
       // Get the Qwen OAuth client (now includes integrated token management)

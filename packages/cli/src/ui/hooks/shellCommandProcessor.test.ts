@@ -34,7 +34,7 @@ vi.mock('../utils/textUtils.js');
 import {
   useShellCommandProcessor,
   OUTPUT_UPDATE_INTERVAL_MS,
-} from './shellCommandProcessor.js';
+} from './shellCommandProcessor.ts';
 import {
   type Config,
   type GeminiClient,
@@ -45,7 +45,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import * as crypto from 'node:crypto';
-import { ToolCallStatus } from '../types.js';
+import { ToolCallStatus } from '../types.ts';
 
 describe('useShellCommandProcessor', () => {
   let addItemToHistoryMock: Mock;

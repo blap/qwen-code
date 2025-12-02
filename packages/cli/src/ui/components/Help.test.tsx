@@ -8,9 +8,9 @@
 
 import { render } from 'ink-testing-library';
 import { describe, it, expect } from 'vitest';
-import { Help } from './Help.js';
-import type { SlashCommand } from '../commands/types.js';
-import { CommandKind } from '../commands/types.js';
+import { Help } from './Help.tsx';
+import type { SlashCommand } from '../commands/types.ts';
+import { CommandKind } from '../commands/types.ts';
 
 const mockCommands: readonly SlashCommand[] = [
   {

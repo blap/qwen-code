@@ -7,8 +7,8 @@
 import type React from 'react';
 import { render } from 'ink-testing-library';
 import { describe, it, expect, vi } from 'vitest';
-import { ContextSummaryDisplay } from './ContextSummaryDisplay.js';
-import * as useTerminalSize from '../hooks/useTerminalSize.js';
+import { ContextSummaryDisplay } from './ContextSummaryDisplay.tsx';
+import * as useTerminalSize from '../hooks/useTerminalSize.ts';
 
 vi.mock('../hooks/useTerminalSize.js', () => ({
   useTerminalSize: vi.fn(),
@@ -32,7 +32,7 @@ describe('<ContextSummaryDisplay />', () => {
     showToolDescriptions: false,
     ideContext: {
       workspaceState: {
-        openFiles: [{ path: '/a/b/c' }],
+        openFiles: [{ path: '/a/b/c', timestamp: Date.now() }],
       },
     },
   };
@@ -75,6 +75,7 @@ describe('<ContextSummaryDisplay />', () => {
     const props = {
       ...baseProps,
       geminiMdFileCount: 0,
+      contextFileNames: [],
       mcpServers: {},
     };
     const { lastFrame } = renderWithWidth(60, props);

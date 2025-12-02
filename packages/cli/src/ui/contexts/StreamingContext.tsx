@@ -5,7 +5,7 @@
  */
 
 import React, { createContext } from 'react';
-import type { StreamingState } from '../types.js';
+import type { StreamingState } from '../types.ts';
 
 export const StreamingContext = createContext<StreamingState | undefined>(
   undefined,

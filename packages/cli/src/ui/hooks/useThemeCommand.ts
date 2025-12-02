@@ -5,11 +5,11 @@
  */
 
 import { useState, useCallback } from 'react';
-import { themeManager } from '../themes/theme-manager.js';
-import type { LoadedSettings, SettingScope } from '../../config/settings.js'; // Import LoadedSettings, AppSettings, MergedSetting
-import { type HistoryItem, MessageType } from '../types.js';
+import { themeManager } from '../themes/theme-manager.ts';
+import type { LoadedSettings, SettingScope } from '../../config/settings.ts'; // Import LoadedSettings, AppSettings, MergedSetting
+import { type HistoryItem, MessageType } from '../types.ts';
 import process from 'node:process';
-import { t } from '../../i18n/index.js';
+import { t } from '../../i18n/index.ts';
 
 interface UseThemeCommandReturn {
   isThemeDialogOpen: boolean;

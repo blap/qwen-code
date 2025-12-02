@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { CommandContext } from '../commands/types.js';
-import type { ExtensionUpdateAction } from '../state/extensions.js';
+import type { CommandContext } from '../commands/types.ts';
+import type { ExtensionUpdateAction } from '../state/extensions.ts';
 
 /**
  * Creates a UI context object with no-op functions.

@@ -5,12 +5,12 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import type { CaGenerateContentResponse } from './converter.js';
+import type { CaGenerateContentResponse } from './converter.ts';
 import {
   toGenerateContentRequest,
   fromGenerateContentResponse,
   toContents,
-} from './converter.js';
+} from './converter.ts';
 import type {
   ContentListUnion,
   GenerateContentParameters,

@@ -5,7 +5,7 @@
  */
 
 import util from 'node:util';
-import type { ConsoleMessageItem } from '../types.js';
+import type { ConsoleMessageItem } from '../types.ts';
 
 interface ConsolePatcherParams {
   onNewMessage?: (message: Omit<ConsoleMessageItem, 'id'>) => void;

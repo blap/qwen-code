@@ -6,18 +6,18 @@
 
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { useSlashCommandProcessor } from './slashCommandProcessor.js';
+import { useSlashCommandProcessor } from './slashCommandProcessor.ts';
 import type {
   CommandContext,
   ConfirmShellCommandsActionReturn,
   SlashCommand,
-} from '../commands/types.js';
-import { CommandKind } from '../commands/types.js';
-import type { LoadedSettings } from '../../config/settings.js';
-import { MessageType } from '../types.js';
-import { BuiltinCommandLoader } from '../../services/BuiltinCommandLoader.js';
-import { FileCommandLoader } from '../../services/FileCommandLoader.js';
-import { McpPromptLoader } from '../../services/McpPromptLoader.js';
+} from '../commands/types.ts';
+import { CommandKind } from '../commands/types.ts';
+import type { LoadedSettings } from '../../config/settings.ts';
+import { MessageType } from '../types.ts';
+import { BuiltinCommandLoader } from '../../services/BuiltinCommandLoader.ts';
+import { FileCommandLoader } from '../../services/FileCommandLoader.ts';
+import { McpPromptLoader } from '../../services/McpPromptLoader.ts';
 import {
   type GeminiClient,
   SlashCommandStatus,

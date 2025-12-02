@@ -12,7 +12,7 @@ import type {
   TextBuffer,
   TextBufferState,
   TextBufferAction,
-} from './text-buffer.js';
+} from './text-buffer.ts';
 import {
   useTextBuffer,
   offsetToLogicalPos,
@@ -21,8 +21,8 @@ import {
   findWordEndInLine,
   findNextWordStartInLine,
   isWordCharStrict,
-} from './text-buffer.js';
-import { cpLen } from '../../utils/textUtils.js';
+} from './text-buffer.ts';
+import { cpLen } from '../../utils/textUtils.ts';
 
 const initialState: TextBufferState = {
   lines: [''],

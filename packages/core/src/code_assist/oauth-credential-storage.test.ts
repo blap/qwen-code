@@ -6,8 +6,8 @@
 
 import { type Credentials } from 'google-auth-library';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { OAuthCredentialStorage } from './oauth-credential-storage.js';
-import type { OAuthCredentials } from '../mcp/token-storage/types.js';
+import { OAuthCredentialStorage } from './oauth-credential-storage.ts';
+import type { OAuthCredentials } from '../mcp/token-storage/types.ts';
 
 import * as path from 'node:path';
 import * as os from 'node:os';

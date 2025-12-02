@@ -5,7 +5,7 @@
  */
 
 import { useState, useCallback } from 'react';
-import { QuitChoice } from '../components/QuitConfirmationDialog.js';
+import { QuitChoice } from '../components/QuitConfirmationDialog.tsx';
 
 export const useQuitConfirmation = () => {
   const [isQuitConfirmationOpen, setIsQuitConfirmationOpen] = useState(false);

@@ -6,9 +6,9 @@
 
 import React from 'react';
 import { renderHook, act, waitFor } from '@testing-library/react';
-import type { Key } from './useKeypress.js';
-import { useKeypress } from './useKeypress.js';
-import { KeypressProvider } from '../contexts/KeypressContext.js';
+import type { Key } from './useKeypress.ts';
+import { useKeypress } from './useKeypress.ts';
+import { KeypressProvider } from '../contexts/KeypressContext.tsx';
 import { useStdin } from 'ink';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';

@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { TextTokenizer } from './textTokenizer.js';
+import { TextTokenizer } from './textTokenizer.ts';
 
 // Mock tiktoken at the top level with hoisted functions
 const mockEncode = vi.hoisted(() => vi.fn());
@@ -315,13 +315,13 @@ describe('TextTokenizer', () => {
     it('should handle very short text', async () => {
       const result = await tokenizer.calculateTokens('a');
 
-      if (mockGetEncoding.mock.calls.length > 0) {
-        // If tiktoken was called, use its result
-        expect(mockEncode).toHaveBeenCalledWith('a');
-      } else {
-        // If tiktoken failed, should use fallback: Math.ceil(1/4) = 1
-        expect(result).toBe(1);
-      }
+      // Verify expected behavior based on whether tiktoken was used or fallback was used
+      const tiktokenUsed = mockGetEncoding.mock.calls.length > 0;
+      const expectedCondition = tiktokenUsed
+        ? mockEncode.mock.calls.some((call) => call[0] === 'a')
+        : result === 1;
+
+      expect(expectedCondition).toBe(true);
     });
 
     it('should handle text with only whitespace', async () => {

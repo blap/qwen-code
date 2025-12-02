@@ -4,36 +4,36 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.js';
-import { ToolNames, ToolDisplayNames } from './tool-names.js';
+import { BaseDeclarativeTool, BaseToolInvocation, Kind } from './tools.ts';
+import { ToolNames, ToolDisplayNames } from './tool-names.ts';
 import type {
   ToolResult,
   ToolResultDisplay,
   TaskResultDisplay,
-} from './tools.js';
-import { ToolConfirmationOutcome } from './tools.js';
+} from './tools.ts';
+import { ToolConfirmationOutcome } from './tools.ts';
 import type {
   ToolCallConfirmationDetails,
   ToolConfirmationPayload,
-} from './tools.js';
+} from './tools.ts';
 import type { Config } from '../config/config.js';
-import type { SubagentManager } from '../subagents/subagent-manager.js';
+import type { SubagentManager } from '../subagents/subagent-manager.ts';
 import {
   type SubagentConfig,
   SubagentTerminateMode,
-} from '../subagents/types.js';
-import { ContextState } from '../subagents/subagent.js';
+} from '../subagents/types.ts';
+import { ContextState } from '../subagents/subagent.ts';
 import {
   SubAgentEventEmitter,
   SubAgentEventType,
-} from '../subagents/subagent-events.js';
+} from '../subagents/subagent-events.ts';
 import type {
   SubAgentToolCallEvent,
   SubAgentToolResultEvent,
   SubAgentFinishEvent,
   SubAgentErrorEvent,
   SubAgentApprovalRequestEvent,
-} from '../subagents/subagent-events.js';
+} from '../subagents/subagent-events.ts';
 
 export interface TaskParams {
   description: string;

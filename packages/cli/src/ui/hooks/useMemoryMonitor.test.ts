@@ -10,9 +10,9 @@ import {
   useMemoryMonitor,
   MEMORY_CHECK_INTERVAL,
   MEMORY_WARNING_THRESHOLD,
-} from './useMemoryMonitor.js';
+} from './useMemoryMonitor.ts';
 import process from 'node:process';
-import { MessageType } from '../types.js';
+import { MessageType } from '../types.ts';
 
 describe('useMemoryMonitor', () => {
   const memoryUsageSpy = vi.spyOn(process, 'memoryUsage');

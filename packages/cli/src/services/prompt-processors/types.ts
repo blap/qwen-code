@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { CommandContext } from '../../ui/commands/types.js';
+import type { CommandContext } from '../../ui/commands/types.ts';
 import type { PartUnion } from '@google/genai';
 
 /**

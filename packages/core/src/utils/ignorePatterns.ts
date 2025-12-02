@@ -6,7 +6,7 @@
 
 import path from 'node:path';
 import type { Config } from '../config/config.js';
-import { getCurrentGeminiMdFilename } from '../tools/memoryTool.js';
+import { getCurrentGeminiMdFilename } from '../tools/memoryTool.ts';
 
 /**
  * Common ignore patterns used across multiple tools for basic exclusions.

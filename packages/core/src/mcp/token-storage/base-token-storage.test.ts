@@ -5,8 +5,8 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { BaseTokenStorage } from './base-token-storage.js';
-import type { OAuthCredentials, OAuthToken } from './types.js';
+import { BaseTokenStorage } from './base-token-storage.ts';
+import type { OAuthCredentials, OAuthToken } from './types.ts';
 
 class TestTokenStorage extends BaseTokenStorage {
   private storage = new Map<string, OAuthCredentials>();

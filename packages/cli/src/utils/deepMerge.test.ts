@@ -5,8 +5,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { customDeepMerge } from './deepMerge.js';
-import { MergeStrategy } from '../config/settingsSchema.js';
+import { customDeepMerge } from './deepMerge.ts';
+import { MergeStrategy } from '../config/settingsSchema.ts';
 
 describe('customDeepMerge', () => {
   it('should merge simple objects', () => {

@@ -5,16 +5,16 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { HistoryItemDisplay } from './HistoryItemDisplay.js';
-import { type HistoryItem, ToolCallStatus } from '../types.js';
-import { MessageType } from '../types.js';
-import { SessionStatsProvider } from '../contexts/SessionContext.js';
+import { HistoryItemDisplay } from './HistoryItemDisplay.tsx';
+import { type HistoryItem, ToolCallStatus } from '../types.ts';
+import { MessageType } from '../types.ts';
+import { SessionStatsProvider } from '../contexts/SessionContext.tsx';
 import type {
   Config,
   ToolExecuteConfirmationDetails,
 } from '@qwen-code/qwen-code-core';
-import { ToolGroupMessage } from './messages/ToolGroupMessage.js';
-import { renderWithProviders } from '../../test-utils/render.js';
+import { ToolGroupMessage } from './messages/ToolGroupMessage.tsx';
+import { renderWithProviders } from '../../test-utils/render.tsx';
 
 // Mock child components
 vi.mock('./messages/ToolGroupMessage.js', () => ({

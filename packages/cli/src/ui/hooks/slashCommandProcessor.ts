@@ -7,7 +7,7 @@
 import { useCallback, useMemo, useEffect, useState } from 'react';
 import { type PartListUnion } from '@google/genai';
 import process from 'node:process';
-import type { UseHistoryManagerReturn } from './useHistoryManager.js';
+import type { UseHistoryManagerReturn } from './useHistoryManager.ts';
 import type { Config } from '@qwen-code/qwen-code-core';
 import {
   GitService,
@@ -19,27 +19,27 @@ import {
   Storage,
   IdeClient,
 } from '@qwen-code/qwen-code-core';
-import { useSessionStats } from '../contexts/SessionContext.js';
-import { formatDuration } from '../utils/formatters.js';
+import { useSessionStats } from '../contexts/SessionContext.tsx';
+import { formatDuration } from '../utils/formatters.ts';
 import type {
   Message,
   HistoryItemWithoutId,
   SlashCommandProcessorResult,
   HistoryItem,
   ConfirmationRequest,
-} from '../types.js';
-import { MessageType } from '../types.js';
-import type { LoadedSettings } from '../../config/settings.js';
-import { type CommandContext, type SlashCommand } from '../commands/types.js';
-import { CommandService } from '../../services/CommandService.js';
-import { BuiltinCommandLoader } from '../../services/BuiltinCommandLoader.js';
-import { FileCommandLoader } from '../../services/FileCommandLoader.js';
-import { McpPromptLoader } from '../../services/McpPromptLoader.js';
-import { parseSlashCommand } from '../../utils/commands.js';
+} from '../types.ts';
+import { MessageType } from '../types.ts';
+import type { LoadedSettings } from '../../config/settings.ts';
+import { type CommandContext, type SlashCommand } from '../commands/types.ts';
+import { CommandService } from '../../services/CommandService.ts';
+import { BuiltinCommandLoader } from '../../services/BuiltinCommandLoader.ts';
+import { FileCommandLoader } from '../../services/FileCommandLoader.ts';
+import { McpPromptLoader } from '../../services/McpPromptLoader.ts';
+import { parseSlashCommand } from '../../utils/commands.ts';
 import {
   type ExtensionUpdateAction,
   type ExtensionUpdateStatus,
-} from '../state/extensions.js';
+} from '../state/extensions.ts';
 
 interface SlashCommandProcessorActions {
   openAuthDialog: () => void;
@@ -413,7 +413,7 @@ export const useSlashCommandProcessor = (
                   config?.getGeminiClient()?.setHistory(result.clientHistory);
                   config?.getGeminiClient()?.stripThoughtsFromHistory();
                   fullCommandContext.ui.clear();
-                  result.history.forEach((item, index) => {
+                  result.history.forEach((item: HistoryItemWithoutId, index: number) => {
                     fullCommandContext.ui.addItem(item, index);
                   });
                   return { type: 'handled' };
@@ -578,7 +578,7 @@ export const useSlashCommandProcessor = (
             return { type: 'handled' };
           } else if (commandToExecute.subCommands) {
             const helpText = `Command '/${commandToExecute.name}' requires a subcommand. Available:\n${commandToExecute.subCommands
-              .map((sc) => `  - ${sc.name}: ${sc.description || ''}`)
+              .map((sc: SlashCommand) => `  - ${sc.name}: ${sc.description || ''}`)
               .join('\n')}`;
             addMessage({
               type: MessageType.INFO,

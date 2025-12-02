@@ -21,8 +21,8 @@ import type { Part } from '@google/genai';
 import type {
   CLIUserMessage,
   PermissionMode,
-} from '../nonInteractive/types.js';
-import type { JsonOutputAdapterInterface } from '../nonInteractive/io/BaseJsonOutputAdapter.js';
+} from '../nonInteractive/types.ts';
+import type { JsonOutputAdapterInterface } from '../nonInteractive/io/BaseJsonOutputAdapter.ts';
 import {
   normalizePartList,
   extractPartsFromUserMessage,
@@ -32,7 +32,7 @@ import {
   createTaskToolProgressHandler,
   functionResponsePartsToString,
   toolResultContent,
-} from './nonInteractiveHelpers.js';
+} from './nonInteractiveHelpers.ts';
 
 // Mock dependencies
 vi.mock('../services/CommandService.js', () => ({

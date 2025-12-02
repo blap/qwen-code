@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { GitIgnoreParser } from './gitIgnoreParser.js';
+import { GitIgnoreParser } from './gitIgnoreParser.ts';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import * as os from 'node:os';

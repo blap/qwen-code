@@ -4,42 +4,43 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+  // TypeScript provides type checking
 import { Box, Text } from 'ink';
-import { IdeIntegrationNudge } from '../IdeIntegrationNudge.js';
-import { LoopDetectionConfirmation } from './LoopDetectionConfirmation.js';
-import { FolderTrustDialog } from './FolderTrustDialog.js';
-import { ShellConfirmationDialog } from './ShellConfirmationDialog.js';
-import { ConsentPrompt } from './ConsentPrompt.js';
-import { ThemeDialog } from './ThemeDialog.js';
-import { SettingsDialog } from './SettingsDialog.js';
-import { QwenOAuthProgress } from './QwenOAuthProgress.js';
-import { AuthDialog } from '../auth/AuthDialog.js';
-import { OpenAIKeyPrompt } from './OpenAIKeyPrompt.js';
-import { EditorSettingsDialog } from './EditorSettingsDialog.js';
-import { WorkspaceMigrationDialog } from './WorkspaceMigrationDialog.js';
-import { ProQuotaDialog } from './ProQuotaDialog.js';
-import { PermissionsModifyTrustDialog } from './PermissionsModifyTrustDialog.js';
-import { ModelDialog } from './ModelDialog.js';
-import { ApprovalModeDialog } from './ApprovalModeDialog.js';
-import { theme } from '../semantic-colors.js';
-import { useUIState } from '../contexts/UIStateContext.js';
-import { useUIActions } from '../contexts/UIActionsContext.js';
-import { useConfig } from '../contexts/ConfigContext.js';
-import { useSettings } from '../contexts/SettingsContext.js';
-import { SettingScope } from '../../config/settings.js';
-import { AuthState } from '../types.js';
+import { IdeIntegrationNudge } from '../IdeIntegrationNudge.tsx';
+import { LoopDetectionConfirmation } from './LoopDetectionConfirmation.tsx';
+import { FolderTrustDialog } from './FolderTrustDialog.tsx';
+import { ShellConfirmationDialog } from './ShellConfirmationDialog.tsx';
+import { ConsentPrompt } from './ConsentPrompt.tsx';
+import { ThemeDialog } from './ThemeDialog.tsx';
+import { SettingsDialog } from './SettingsDialog.tsx';
+import { QwenOAuthProgress } from './QwenOAuthProgress.tsx';
+import { AuthDialog } from '../auth/AuthDialog.tsx';
+import { OpenAIKeyPrompt } from './OpenAIKeyPrompt.tsx';
+import { EditorSettingsDialog } from './EditorSettingsDialog.tsx';
+import { WorkspaceMigrationDialog } from './WorkspaceMigrationDialog.tsx';
+import { ProQuotaDialog } from './ProQuotaDialog.tsx';
+import { PermissionsModifyTrustDialog } from './PermissionsModifyTrustDialog.tsx';
+import { ModelDialog } from './ModelDialog.tsx';
+import { ApprovalModeDialog } from './ApprovalModeDialog.tsx';
+import { theme } from '../semantic-colors.ts';
+import { useUIState } from '../contexts/UIStateContext.tsx';
+import { useUIActions } from '../contexts/UIActionsContext.tsx';
+import { useConfig } from '../contexts/ConfigContext.tsx';
+import { useSettings } from '../contexts/SettingsContext.tsx';
+import { SettingScope } from '../../config/settings.ts';
+import { AuthState } from '../types.ts';
 import { AuthType } from '@qwen-code/qwen-code-core';
 import process from 'node:process';
-import { type UseHistoryManagerReturn } from '../hooks/useHistoryManager.js';
-import { IdeTrustChangeDialog } from './IdeTrustChangeDialog.js';
-import { WelcomeBackDialog } from './WelcomeBackDialog.js';
-import { ModelSwitchDialog } from './ModelSwitchDialog.js';
-import { AgentCreationWizard } from './subagents/create/AgentCreationWizard.js';
-import { AgentsManagerDialog } from './subagents/manage/AgentsManagerDialog.js';
+import { type UseHistoryManagerReturn } from '../hooks/useHistoryManager.ts';
+import { IdeTrustChangeDialog } from './IdeTrustChangeDialog.tsx';
+import { WelcomeBackDialog } from './WelcomeBackDialog.tsx';
+import { ModelSwitchDialog } from './ModelSwitchDialog.tsx';
+import { AgentCreationWizard } from './subagents/create/AgentCreationWizard.tsx';
+import { AgentsManagerDialog } from './subagents/manage/AgentsManagerDialog.tsx';
 import {
   QuitConfirmationDialog,
   QuitChoice,
-} from './QuitConfirmationDialog.js';
+} from './QuitConfirmationDialog.tsx';
 
 interface DialogManagerProps {
   addItem: UseHistoryManagerReturn['addItem'];

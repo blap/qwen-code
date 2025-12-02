@@ -12,16 +12,16 @@ import {
   type ToolCallConfirmationDetails,
   type ToolInfoConfirmationDetails,
   ToolConfirmationOutcome,
-} from '../tools.js';
-import { ToolErrorType } from '../tool-error.js';
+} from '../tools.ts';
+import { ToolErrorType } from '../tool-error.ts';
 
 import type { Config } from '../../config/config.js';
 import { ApprovalMode } from '../../config/config.js';
-import { getErrorMessage } from '../../utils/errors.js';
-import { buildContentWithSources } from './utils.js';
-import { TavilyProvider } from './providers/tavily-provider.js';
-import { GoogleProvider } from './providers/google-provider.js';
-import { DashScopeProvider } from './providers/dashscope-provider.js';
+import { getErrorMessage } from '../../utils/errors.ts';
+import { buildContentWithSources } from './utils.ts';
+import { TavilyProvider } from './providers/tavily-provider.ts';
+import { GoogleProvider } from './providers/google-provider.ts';
+import { DashScopeProvider } from './providers/dashscope-provider.ts';
 import type {
   WebSearchToolParams,
   WebSearchToolResult,

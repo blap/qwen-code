@@ -6,8 +6,8 @@
 
 import React from 'react';
 import { Text, Box } from 'ink';
-import { theme } from '../semantic-colors.js';
-import { RenderInline, getPlainTextLength } from './InlineMarkdownRenderer.js';
+import { theme } from '../semantic-colors.ts';
+import { RenderInline, getPlainTextLength } from './InlineMarkdownRenderer.tsx';
 
 interface TableRendererProps {
   headers: string[];

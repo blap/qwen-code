@@ -6,14 +6,14 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
+import { theme } from '../semantic-colors.ts';
 import {
   type IdeContext,
   type MCPServerConfig,
 } from '@qwen-code/qwen-code-core';
-import { useTerminalSize } from '../hooks/useTerminalSize.js';
-import { isNarrowWidth } from '../utils/isNarrowWidth.js';
-import { t } from '../../i18n/index.js';
+import { useTerminalSize } from '../hooks/useTerminalSize.ts';
+import { isNarrowWidth } from '../utils/isNarrowWidth.ts';
+import { t } from '../../i18n/index.ts';
 
 interface ContextSummaryDisplayProps {
   geminiMdFileCount: number;

@@ -6,10 +6,10 @@
 
 import { render } from 'ink-testing-library';
 import { vi } from 'vitest';
-import { useUIState } from '../../contexts/UIStateContext.js';
-import { ExtensionUpdateState } from '../../state/extensions.js';
-import { ExtensionsList } from './ExtensionsList.js';
-import { createMockCommandContext } from '../../../test-utils/mockCommandContext.js';
+import { useUIState } from '../../contexts/UIStateContext.tsx';
+import { ExtensionUpdateState } from '../../state/extensions.ts';
+import { ExtensionsList } from './ExtensionsList.tsx';
+import { createMockCommandContext } from '../../../test-utils/mockCommandContext.ts';
 
 vi.mock('../../contexts/UIStateContext.js');
 

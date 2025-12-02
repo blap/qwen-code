@@ -6,9 +6,9 @@
 
 import { render } from 'ink-testing-library';
 import { describe, it, expect, vi } from 'vitest';
-import { McpStatus } from './McpStatus.js';
+import { McpStatus } from './McpStatus.tsx';
 import { MCPServerStatus } from '@qwen-code/qwen-code-core';
-import { MessageType } from '../../types.js';
+import { MessageType } from '../../types.ts';
 
 describe('McpStatus', () => {
   const baseProps = {

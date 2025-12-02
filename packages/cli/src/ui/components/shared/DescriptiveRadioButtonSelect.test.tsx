@@ -5,12 +5,12 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderWithProviders } from '../../../test-utils/render.js';
+import { renderWithProviders } from '../../../test-utils/render.tsx';
 import {
   DescriptiveRadioButtonSelect,
   type DescriptiveRadioSelectItem,
   type DescriptiveRadioButtonSelectProps,
-} from './DescriptiveRadioButtonSelect.js';
+} from './DescriptiveRadioButtonSelect.tsx';
 
 vi.mock('./BaseSelectionList.js', async (importOriginal) => {
   const actual =

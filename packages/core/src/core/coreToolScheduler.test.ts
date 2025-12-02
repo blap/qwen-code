@@ -14,7 +14,7 @@ import type {
   ToolResult,
   ToolResultDisplay,
   ToolRegistry,
-} from '../index.js';
+} from '../index.ts';
 import {
   ApprovalMode,
   BaseDeclarativeTool,
@@ -23,19 +23,23 @@ import {
   ToolConfirmationOutcome,
   DEFAULT_TRUNCATE_TOOL_OUTPUT_LINES,
   DEFAULT_TRUNCATE_TOOL_OUTPUT_THRESHOLD,
-} from '../index.js';
-import type { ToolCall, WaitingToolCall } from './coreToolScheduler.js';
+} from '../index.ts';
+import type {
+  ToolCall,
+  WaitingToolCall,
+  ErroredToolCall,
+} from './coreToolScheduler.ts';
 import {
   CoreToolScheduler,
   convertToFunctionResponse,
   truncateAndSaveToFile,
-} from './coreToolScheduler.js';
+} from './coreToolScheduler.ts';
 import type { Part, PartListUnion } from '@google/genai';
 import {
   MockModifiableTool,
   MockTool,
   MOCK_TOOL_SHOULD_CONFIRM_EXECUTE,
-} from '../test-utils/mock-tool.js';
+} from '../test-utils/mock-tool.ts';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 
@@ -543,14 +547,13 @@ describe('CoreToolScheduler', () => {
       const completedCall = completedCalls[0];
       expect(completedCall.status).toBe('error');
 
-      if (completedCall.status === 'error') {
-        const errorMessage = completedCall.response.error?.message;
-        expect(errorMessage).toBe(
-          'Qwen Code requires permission to use write_file, but that permission was declined.',
-        );
-        // Should NOT contain "not found in registry"
-        expect(errorMessage).not.toContain('not found in registry');
-      }
+      const errorMessage = (completedCall as ErroredToolCall).response.error
+        ?.message;
+      expect(errorMessage).toBe(
+        'Qwen Code requires permission to use write_file, but that permission was declined.',
+      );
+      // Should NOT contain "not found in registry"
+      expect(errorMessage).not.toContain('not found in registry');
     });
 
     it('should return "not found" message for truly missing tools (not excluded)', async () => {
@@ -629,13 +632,12 @@ describe('CoreToolScheduler', () => {
       const completedCall = completedCalls[0];
       expect(completedCall.status).toBe('error');
 
-      if (completedCall.status === 'error') {
-        const errorMessage = completedCall.response.error?.message;
-        // Should contain "not found in registry"
-        expect(errorMessage).toContain('not found in registry');
-        // Should NOT contain permission message
-        expect(errorMessage).not.toContain('requires permission');
-      }
+      const errorMessage = (completedCall as ErroredToolCall).response.error
+        ?.message;
+      // Should contain "not found in registry"
+      expect(errorMessage).toContain('not found in registry');
+      // Should NOT contain permission message
+      expect(errorMessage).not.toContain('requires permission');
     });
   });
 });
@@ -1167,9 +1169,10 @@ describe('CoreToolScheduler YOLO mode', () => {
     expect(completedCalls).toHaveLength(1);
     const completedCall = completedCalls[0];
     expect(completedCall.status).toBe('success');
-    if (completedCall.status === 'success') {
-      expect(completedCall.response.resultDisplay).toBe('Tool executed');
-    }
+    expect(
+      (completedCall as import('./coreToolScheduler.js').SuccessfulToolCall)
+        .response.resultDisplay,
+    ).toBe('Tool executed');
   });
 });
 
@@ -1540,9 +1543,10 @@ describe('CoreToolScheduler request queueing', () => {
     expect(completedCalls).toHaveLength(1);
     const completedCall = completedCalls[0];
     expect(completedCall.status).toBe('success');
-    if (completedCall.status === 'success') {
-      expect(completedCall.response.resultDisplay).toBe('Tool executed');
-    }
+    expect(
+      (completedCall as import('./coreToolScheduler.js').SuccessfulToolCall)
+        .response.resultDisplay,
+    ).toBe('Tool executed');
   });
 
   it('should handle two synchronous calls to schedule', async () => {

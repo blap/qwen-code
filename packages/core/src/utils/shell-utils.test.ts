@@ -13,8 +13,8 @@ import {
   isCommandAllowed,
   isCommandNeedsPermission,
   stripShellWrapper,
-} from './shell-utils.js';
-import type { Config } from '../config/config.js';
+} from './shell-utils.ts';
+import type { Config } from '../config/config.ts';
 
 const mockPlatform = vi.hoisted(() => vi.fn());
 const mockHomedir = vi.hoisted(() => vi.fn());

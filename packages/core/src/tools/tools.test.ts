@@ -5,9 +5,9 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import type { ToolInvocation, ToolResult } from './tools.js';
-import { DeclarativeTool, hasCycleInSchema, Kind } from './tools.js';
-import { ToolErrorType } from './tool-error.js';
+import type { ToolInvocation, ToolResult } from './tools.ts';
+import { DeclarativeTool, hasCycleInSchema, Kind } from './tools.ts';
+import { ToolErrorType } from './tool-error.ts';
 
 class TestToolInvocation implements ToolInvocation<object, ToolResult> {
   constructor(

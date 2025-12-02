@@ -14,7 +14,7 @@ import {
   type MockInstance,
 } from 'vitest';
 import { EventEmitter } from 'node:events';
-import { RELAUNCH_EXIT_CODE } from './processUtils.js';
+import { RELAUNCH_EXIT_CODE } from './processUtils.ts';
 import type { ChildProcess } from 'node:child_process';
 import { spawn } from 'node:child_process';
 
@@ -29,7 +29,7 @@ vi.mock('node:child_process', async (importOriginal) => {
 const mockedSpawn = vi.mocked(spawn);
 
 // Import the functions initially
-import { relaunchAppInChildProcess, relaunchOnExitCode } from './relaunch.js';
+import { relaunchAppInChildProcess, relaunchOnExitCode } from './relaunch.ts';
 
 describe('relaunchOnExitCode', () => {
   let processExitSpy: MockInstance;

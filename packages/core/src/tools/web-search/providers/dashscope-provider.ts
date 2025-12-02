@@ -7,13 +7,13 @@
 import { promises as fs } from 'node:fs';
 import * as os from 'os';
 import * as path from 'path';
-import { BaseWebSearchProvider } from '../base-provider.js';
+import { BaseWebSearchProvider } from '../base-provider.ts';
 import type {
   WebSearchResult,
   WebSearchResultItem,
   DashScopeProviderConfig,
-} from '../types.js';
-import type { QwenCredentials } from '../../../qwen/qwenOAuth2.js';
+} from '../types.ts';
+import type { QwenCredentials } from '../../../qwen/qwenOAuth2.ts';
 
 interface DashScopeSearchItem {
   _id: string;

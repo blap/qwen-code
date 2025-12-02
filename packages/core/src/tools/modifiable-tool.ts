@@ -4,25 +4,26 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { EditorType } from '../utils/editor.js';
-import { openDiff } from '../utils/editor.js';
+import type { EditorType } from '../utils/editor.ts';
+import { openDiff } from '../utils/editor.ts';
 import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs';
 import * as Diff from 'diff';
-import { DEFAULT_DIFF_OPTIONS } from './diffOptions.js';
-import { isNodeError } from '../utils/errors.js';
+import { DEFAULT_DIFF_OPTIONS } from './diffOptions.ts';
+import { isNodeError } from '../utils/errors.ts';
 import type {
   AnyDeclarativeTool,
   DeclarativeTool,
   ToolResult,
-} from './tools.js';
+} from './tools.ts';
 
 /**
  * A declarative tool that supports a modify operation.
  */
-export interface ModifiableDeclarativeTool<TParams extends object>
-  extends DeclarativeTool<TParams, ToolResult> {
+export interface ModifiableDeclarativeTool<
+  TParams extends object,
+> extends DeclarativeTool<TParams, ToolResult> {
   getModifyContext(abortSignal: AbortSignal): ModifyContext<TParams>;
 }
 

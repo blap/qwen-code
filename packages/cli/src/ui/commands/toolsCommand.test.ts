@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { describe, it, expect } from 'vitest';
-import { toolsCommand } from './toolsCommand.js';
-import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import { MessageType } from '../types.js';
-import type { Tool } from '@qwen-code/qwen-code-core';
+import { describe, it, expect, type MockInstance } from 'vitest';
+import { toolsCommand } from './toolsCommand.ts';
+import { createMockCommandContext } from '../../../test-utils/mockCommandContext.ts';
+import { MessageType } from '../types.ts';
+import type { Tool } from '../types.ts';
 
 // Mock tools for testing
 const mockTools = [
@@ -82,7 +82,7 @@ describe('toolsCommand', () => {
     if (!toolsCommand.action) throw new Error('Action not defined');
     await toolsCommand.action(mockContext, '');
 
-    const [message] = (mockContext.ui.addItem as vi.Mock).mock.calls[0];
+    const [message] = (mockContext.ui.addItem as MockInstance<(item: unknown, width: number) => void>).mock.calls[0];
     expect(message.type).toBe(MessageType.TOOLS_LIST);
     expect(message.showDescriptions).toBe(false);
     expect(message.tools).toHaveLength(2);
@@ -102,7 +102,7 @@ describe('toolsCommand', () => {
     if (!toolsCommand.action) throw new Error('Action not defined');
     await toolsCommand.action(mockContext, 'desc');
 
-    const [message] = (mockContext.ui.addItem as vi.Mock).mock.calls[0];
+    const [message] = (mockContext.ui.addItem as MockInstance<(item: unknown, width: number) => void>).mock.calls[0];
     expect(message.type).toBe(MessageType.TOOLS_LIST);
     expect(message.showDescriptions).toBe(true);
     expect(message.tools).toHaveLength(2);

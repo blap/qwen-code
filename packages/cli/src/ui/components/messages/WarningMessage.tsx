@@ -6,8 +6,8 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { Colors } from '../../colors.js';
-import { RenderInline } from '../../utils/InlineMarkdownRenderer.js';
+import { Colors } from '../../colors.ts';
+import { RenderInline } from '../../utils/InlineMarkdownRenderer.tsx';
 
 interface WarningMessageProps {
   text: string;

@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { renderWithProviders } from '../../test-utils/render.js';
+import { renderWithProviders } from '../../test-utils/render.tsx';
 import { describe, it, expect, vi } from 'vitest';
-import { ShellConfirmationDialog } from './ShellConfirmationDialog.js';
+import { ShellConfirmationDialog } from './ShellConfirmationDialog.tsx';
 
 describe('ShellConfirmationDialog', () => {
   const onConfirm = vi.fn();

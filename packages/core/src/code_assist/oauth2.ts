@@ -19,12 +19,12 @@ import readline from 'node:readline';
 import url from 'node:url';
 import open from 'open';
 import type { Config } from '../config/config.js';
-import { Storage } from '../config/storage.js';
-import { AuthType } from '../core/contentGenerator.js';
-import { FatalAuthenticationError, getErrorMessage } from '../utils/errors.js';
-import { UserAccountManager } from '../utils/userAccountManager.js';
-import { OAuthCredentialStorage } from './oauth-credential-storage.js';
-import { FORCE_ENCRYPTED_FILE_ENV_VAR } from '../mcp/token-storage/index.js';
+import { Storage } from '../config/storage.ts';
+import { AuthType } from '../core/contentGenerator.ts';
+import { FatalAuthenticationError, getErrorMessage } from '../utils/errors.ts';
+import { UserAccountManager } from '../utils/userAccountManager.ts';
+import { OAuthCredentialStorage } from './oauth-credential-storage.ts';
+import { FORCE_ENCRYPTED_FILE_ENV_VAR } from '../mcp/token-storage/index.ts';
 
 const userAccountManager = new UserAccountManager();
 
@@ -508,9 +508,8 @@ export async function clearCachedCredentialFile() {
      * TODO: We do not depend on code_assist, we'll have to build an independent auth-cleaning procedure.
      */
     try {
-      const { SharedTokenManager } = await import(
-        '../qwen/sharedTokenManager.js'
-      );
+      const { SharedTokenManager } =
+        await import('../qwen/sharedTokenManager.js');
       const { clearQwenCredentials } = await import('../qwen/qwenOAuth2.js');
 
       const sharedManager = SharedTokenManager.getInstance();

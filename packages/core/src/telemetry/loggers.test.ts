@@ -7,13 +7,13 @@
 import { logs } from '@opentelemetry/api-logs';
 import { SemanticAttributes } from '@opentelemetry/semantic-conventions';
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
-import type { Config } from '../config/config.js';
+import type { Config } from '../config/config.ts';
 import type {
   AnyToolInvocation,
   CompletedToolCall,
   ContentGeneratorConfig,
   ErroredToolCall,
-} from '../index.js';
+} from '../index.ts';
 import {
   AuthType,
   EditTool,
@@ -21,8 +21,8 @@ import {
   ToolConfirmationOutcome,
   ToolErrorType,
   ToolRegistry,
-} from '../index.js';
-import { OutputFormat } from '../output/types.js';
+} from '../index.ts';
+import { OutputFormat } from '../output/types.ts';
 import {
   EVENT_API_REQUEST,
   EVENT_API_RESPONSE,
@@ -37,7 +37,7 @@ import {
   EVENT_EXTENSION_DISABLE,
   EVENT_EXTENSION_INSTALL,
   EVENT_EXTENSION_UNINSTALL,
-} from './constants.js';
+} from './constants.ts';
 import {
   logApiRequest,
   logApiResponse,
@@ -54,11 +54,11 @@ import {
   logExtensionDisable,
   logExtensionInstallEvent,
   logExtensionUninstall,
-} from './loggers.js';
-import * as metrics from './metrics.js';
-import { QwenLogger } from './qwen-logger/qwen-logger.js';
-import * as sdk from './sdk.js';
-import { ToolCallDecision } from './tool-call-decision.js';
+} from './loggers.ts';
+import * as metrics from './metrics.ts';
+import { QwenLogger } from './qwen-logger/qwen-logger.ts';
+import * as sdk from './sdk.ts';
+import { ToolCallDecision } from './tool-call-decision.ts';
 import {
   ApiRequestEvent,
   ApiResponseEvent,
@@ -75,16 +75,16 @@ import {
   ExtensionDisableEvent,
   ExtensionInstallEvent,
   ExtensionUninstallEvent,
-} from './types.js';
-import { FileOperation } from './metrics.js';
+} from './types.ts';
+import { FileOperation } from './metrics.ts';
 import type {
   CallableTool,
   GenerateContentResponseUsageMetadata,
 } from '@google/genai';
-import { DiscoveredMCPTool } from '../tools/mcp-tool.js';
-import * as uiTelemetry from './uiTelemetry.js';
-import { UserAccountManager } from '../utils/userAccountManager.js';
-import { makeFakeConfig } from '../test-utils/config.js';
+import { DiscoveredMCPTool } from '../tools/mcp-tool.ts';
+import * as uiTelemetry from './uiTelemetry.ts';
+import { UserAccountManager } from '../utils/userAccountManager.ts';
+import { makeFakeConfig } from '../test-utils/config.ts';
 
 describe('loggers', () => {
   const mockLogger = {

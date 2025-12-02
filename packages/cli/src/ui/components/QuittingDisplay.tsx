@@ -5,9 +5,9 @@
  */
 
 import { Box } from 'ink';
-import { useUIState } from '../contexts/UIStateContext.js';
-import { HistoryItemDisplay } from './HistoryItemDisplay.js';
-import { useTerminalSize } from '../hooks/useTerminalSize.js';
+import { useUIState } from '../contexts/UIStateContext.tsx';
+import { HistoryItemDisplay } from './HistoryItemDisplay.tsx';
+import { useTerminalSize } from '../hooks/useTerminalSize.ts';
 
 export const QuittingDisplay = () => {
   const uiState = useUIState();

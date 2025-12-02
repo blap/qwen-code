@@ -6,16 +6,16 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
-import { formatDuration } from '../utils/formatters.js';
+import { theme } from '../semantic-colors.ts';
+import { formatDuration } from '../utils/formatters.ts';
 import {
   calculateAverageLatency,
   calculateCacheHitRate,
   calculateErrorRate,
-} from '../utils/computeStats.js';
-import type { ModelMetrics } from '../contexts/SessionContext.js';
-import { useSessionStats } from '../contexts/SessionContext.js';
-import { t } from '../../i18n/index.js';
+} from '../utils/computeStats.ts';
+import type { ModelMetrics } from '../contexts/SessionContext.tsx';
+import { useSessionStats } from '../contexts/SessionContext.tsx';
+import { t } from '../../i18n/index.ts';
 
 const METRIC_COL_WIDTH = 28;
 const MODEL_COL_WIDTH = 22;

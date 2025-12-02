@@ -5,8 +5,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { parseSlashCommand } from './commands.js';
-import { CommandKind, type SlashCommand } from '../ui/commands/types.js';
+import { parseSlashCommand } from './commands.ts';
+import { CommandKind, type SlashCommand } from '../ui/commands/types.ts';
 
 // Mock command structure for testing
 const mockCommands: readonly SlashCommand[] = [

@@ -6,19 +6,19 @@
 
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { Box, Text } from 'ink';
-import { AgentSelectionStep } from './AgentSelectionStep.js';
-import { ActionSelectionStep } from './ActionSelectionStep.js';
-import { AgentViewerStep } from './AgentViewerStep.js';
-import { EditOptionsStep } from './AgentEditStep.js';
-import { AgentDeleteStep } from './AgentDeleteStep.js';
-import { ToolSelector } from '../create/ToolSelector.js';
-import { ColorSelector } from '../create/ColorSelector.js';
-import { MANAGEMENT_STEPS } from '../types.js';
-import { theme } from '../../../semantic-colors.js';
-import { getColorForDisplay, shouldShowColor } from '../utils.js';
+import { AgentSelectionStep } from './AgentSelectionStep.tsx';
+import { ActionSelectionStep } from './ActionSelectionStep.tsx';
+import { AgentViewerStep } from './AgentViewerStep.tsx';
+import { EditOptionsStep } from './AgentEditStep.tsx';
+import { AgentDeleteStep } from './AgentDeleteStep.tsx';
+import { ToolSelector } from '../create/ToolSelector.tsx';
+import { ColorSelector } from '../create/ColorSelector.tsx';
+import { MANAGEMENT_STEPS } from '../types.ts';
+import { theme } from '../../../semantic-colors.ts';
+import { getColorForDisplay, shouldShowColor } from '../utils.ts';
 import type { SubagentConfig, Config } from '@qwen-code/qwen-code-core';
-import { useKeypress } from '../../../hooks/useKeypress.js';
-import { t } from '../../../../i18n/index.js';
+import { useKeypress } from '../../../hooks/useKeypress.ts';
+import { t } from '../../../../i18n/index.ts';
 
 interface AgentsManagerDialogProps {
   onClose: () => void;

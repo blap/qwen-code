@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { getProgrammingLanguage } from './telemetry-utils.js';
+import { getProgrammingLanguage } from './telemetry-utils.ts';
 
 describe('getProgrammingLanguage', () => {
   it('should return the programming language when file_path is present', () => {

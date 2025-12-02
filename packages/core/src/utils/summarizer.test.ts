@@ -7,7 +7,7 @@
 import type { Mock } from 'vitest';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { GeminiClient } from '../core/client.js';
-import { Config } from '../config/config.js';
+import { Config, type ConfigParameters } from '../config/config.js';
 import {
   summarizeToolOutput,
   llmSummarizer,
@@ -21,23 +21,21 @@ vi.mock('../config/config.js');
 
 describe('summarizers', () => {
   let mockGeminiClient: GeminiClient;
-  let MockConfig: Mock;
+  let MockConfig: Mock & { new (params: ConfigParameters): Config };
   const abortSignal = new AbortController().signal;
 
   beforeEach(() => {
-    MockConfig = vi.mocked(Config);
-    const mockConfigInstance = new MockConfig(
-      'test-api-key',
-      'gemini-pro',
-      false,
-      '.',
-      false,
-      undefined,
-      false,
-      undefined,
-      undefined,
-      undefined,
-    );
+    MockConfig = vi.mocked(Config, true) as unknown as Mock & {
+      new (params: ConfigParameters): Config;
+    };
+    const mockConfigInstance = new MockConfig({
+      sessionId: 'test-session',
+      debugMode: false,
+      targetDir: '.',
+      cwd: '.',
+      interactive: false,
+      trustedFolder: true,
+    } as ConfigParameters);
 
     mockGeminiClient = new GeminiClient(mockConfigInstance);
     (mockGeminiClient.generateContent as Mock) = vi.fn();

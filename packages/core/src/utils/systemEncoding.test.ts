@@ -21,7 +21,7 @@ import {
   windowsCodePageToEncoding,
   detectEncodingFromBuffer,
   resetEncodingCache,
-} from './systemEncoding.js';
+} from './systemEncoding.ts';
 
 describe('Shell Command Processor - Encoding Functions', () => {
   let consoleWarnSpy: ReturnType<typeof vi.spyOn>;

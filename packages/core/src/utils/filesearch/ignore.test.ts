@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, afterEach } from 'vitest';
-import { Ignore, loadIgnoreRules } from './ignore.js';
+import { Ignore, loadIgnoreRules } from './ignore.ts';
 import { createTmpDir, cleanupTmpDir } from '@qwen-code/qwen-code-test-utils';
 
 describe('Ignore', () => {

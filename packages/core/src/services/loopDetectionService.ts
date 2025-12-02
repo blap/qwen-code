@@ -6,23 +6,23 @@
 
 import type { Content } from '@google/genai';
 import { createHash } from 'node:crypto';
-import type { ServerGeminiStreamEvent } from '../core/turn.js';
-import { GeminiEventType } from '../core/turn.js';
+import type { ServerGeminiStreamEvent } from '../core/turn.ts';
+import { GeminiEventType } from '../core/turn.ts';
 import {
   logLoopDetected,
   logLoopDetectionDisabled,
-} from '../telemetry/loggers.js';
+} from '../telemetry/loggers.ts';
 import {
   LoopDetectedEvent,
   LoopDetectionDisabledEvent,
   LoopType,
-} from '../telemetry/types.js';
+} from '../telemetry/types.ts';
 import type { Config } from '../config/config.js';
 import {
   isFunctionCall,
   isFunctionResponse,
-} from '../utils/messageInspectors.js';
-import { DEFAULT_QWEN_MODEL } from '../config/models.js';
+} from '../utils/messageInspectors.ts';
+import { DEFAULT_QWEN_MODEL } from '../config/models.ts';
 
 const TOOL_CALL_LOOP_THRESHOLD = 5;
 const CONTENT_LOOP_THRESHOLD = 10;

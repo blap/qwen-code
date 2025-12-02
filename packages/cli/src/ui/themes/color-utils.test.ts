@@ -10,7 +10,7 @@ import {
   resolveColor,
   CSS_NAME_TO_HEX_MAP,
   INK_SUPPORTED_NAMES,
-} from './color-utils.js';
+} from './color-utils.ts';
 
 describe('Color Utils', () => {
   describe('isValidColor', () => {

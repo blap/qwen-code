@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { MessageActionReturn, SlashCommand } from './types.js';
-import { CommandKind } from './types.js';
-import { terminalSetup } from '../utils/terminalSetup.js';
-import { t } from '../../i18n/index.js';
+import type { MessageActionReturn, SlashCommand } from './types.ts';
+import { CommandKind } from './types.ts';
+import { terminalSetup } from '../utils/terminalSetup.ts';
+import { t } from '../../i18n/index.ts';
 
 /**
  * Command to configure terminal keybindings for multiline input support.

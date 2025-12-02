@@ -5,12 +5,12 @@
  */
 
 import { Box, Text } from 'ink';
-import type { CompressionProps } from '../../types.js';
+import type { CompressionProps } from '../../types.ts';
 import Spinner from 'ink-spinner';
-import { theme } from '../../semantic-colors.js';
-import { SCREEN_READER_MODEL_PREFIX } from '../../textConstants.js';
+import { theme } from '../../semantic-colors.ts';
+import { SCREEN_READER_MODEL_PREFIX } from '../../textConstants.ts';
 import { CompressionStatus } from '@qwen-code/qwen-code-core';
-import { t } from '../../../i18n/index.js';
+import { t } from '../../../i18n/index.ts';
 
 export interface CompressionDisplayProps {
   compression: CompressionProps;

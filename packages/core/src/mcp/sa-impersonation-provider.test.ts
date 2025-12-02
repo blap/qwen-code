@@ -5,8 +5,8 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { ServiceAccountImpersonationProvider } from './sa-impersonation-provider.js';
-import type { MCPServerConfig } from '../config/config.js';
+import { ServiceAccountImpersonationProvider } from './sa-impersonation-provider.ts';
+import type { MCPServerConfig } from '../config/config.ts';
 
 const mockRequest = vi.fn();
 const mockGetClient = vi.fn(() => ({

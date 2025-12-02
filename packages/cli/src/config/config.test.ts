@@ -14,18 +14,12 @@ import {
   DEFAULT_QWEN_MODEL,
   OutputFormat,
 } from '@qwen-code/qwen-code-core';
-import { loadCliConfig, parseArguments, type CliArgs } from './config.js';
-import type { Settings } from './settings.js';
-import { ExtensionStorage, type Extension } from './extension.js';
+import { loadCliConfig, parseArguments, type CliArgs } from './config.ts';
+import type { Settings } from './settings.ts';
+import { ExtensionStorage, type Extension } from './extension.ts';
 import * as ServerConfig from '@qwen-code/qwen-code-core';
-import { isWorkspaceTrusted } from './trustedFolders.js';
-import { ExtensionEnablementManager } from './extensions/extensionEnablement.js';
-
-vi.mock('./trustedFolders.js', () => ({
-  isWorkspaceTrusted: vi
-    .fn()
-    .mockReturnValue({ isTrusted: true, source: 'file' }), // Default to trusted
-}));
+import { isWorkspaceTrusted } from './trustedFolders.ts';
+import { ExtensionEnablementManager } from './extensions/extensionEnablement.ts';
 
 vi.mock('fs', async (importOriginal) => {
   const actualFs = await importOriginal<typeof import('fs')>();
@@ -1233,19 +1227,19 @@ describe('Hierarchical Memory Loading (config.ts) - Placeholder Suite', () => {
   //    readability, and content based on paths derived from the mocked os.homedir().
   // 3. Spies on console functions (for logger output) are correctly set up if needed.
   // Example of a previously failing test structure:
-  it.skip('should correctly use mocked homedir for global path', async () => {
-    const MOCK_GEMINI_DIR_LOCAL = path.join('/mock/home/user', '.qwen');
-    const MOCK_GLOBAL_PATH_LOCAL = path.join(MOCK_GEMINI_DIR_LOCAL, 'QWEN.md');
-    mockFs({
-      [MOCK_GLOBAL_PATH_LOCAL]: { type: 'file', content: 'GlobalContentOnly' },
-    });
-    const memory = await loadHierarchicalGeminiMemory('/some/other/cwd', false);
-    expect(memory).toBe('GlobalContentOnly');
-    expect(vi.mocked(os.homedir)).toHaveBeenCalled();
-    expect(fsPromises.readFile).toHaveBeenCalledWith(
-      MOCK_GLOBAL_PATH_LOCAL,
-      'utf-8',
-    );
+  it.todo('should correctly use mocked homedir for global path', async () => {
+    // const MOCK_GEMINI_DIR_LOCAL = path.join('/mock/home/user', '.qwen');
+    // const MOCK_GLOBAL_PATH_LOCAL = path.join(MOCK_GEMINI_DIR_LOCAL, 'QWEN.md');
+    // mockFs({
+    //   [MOCK_GLOBAL_PATH_LOCAL]: { type: 'file', content: 'GlobalContentOnly' },
+    // });
+    // const memory = await loadHierarchicalGeminiMemory('/some/other/cwd', false);
+    // expect(memory).toBe('GlobalContentOnly');
+    // expect(vi.mocked(os.homedir)).toHaveBeenCalled();
+    // expect(fsPromises.readFile).toHaveBeenCalledWith(
+    //   MOCK_GLOBAL_PATH_LOCAL,
+    //   'utf-8',
+    // );
   });
 });
 
@@ -1538,7 +1532,7 @@ describe('Approval mode tool exclusion logic', () => {
 
   beforeEach(() => {
     process.stdin.isTTY = false; // Ensure non-interactive mode
-    vi.mocked(isWorkspaceTrusted).mockReturnValue(true);
+    vi.mocked(isWorkspaceTrusted).mockReturnValue({ isTrusted: true, source: 'file' });
   });
 
   afterEach(() => {
@@ -2122,7 +2116,7 @@ describe('loadCliConfig extensions', () => {
 });
 
 describe('loadCliConfig model selection', () => {
-  it.skip('selects a model from settings.json if provided', async () => {
+  it.todo('selects a model from settings.json if provided', async () => {
     process.argv = ['node', 'script.js'];
     const argv = await parseArguments({} as Settings);
     const config = await loadCliConfig(
@@ -2143,7 +2137,7 @@ describe('loadCliConfig model selection', () => {
     expect(config.getModel()).toBe('qwen3-coder-plus');
   });
 
-  it.skip('uses the default gemini model if nothing is set', async () => {
+  it.todo('uses the default gemini model if nothing is set', async () => {
     process.argv = ['node', 'script.js']; // No model set.
     const argv = await parseArguments({} as Settings);
     const config = await loadCliConfig(
@@ -2636,7 +2630,7 @@ describe('loadCliConfig tool exclusions', () => {
     vi.mocked(os.homedir).mockReturnValue('/mock/home/user');
     vi.stubEnv('GEMINI_API_KEY', 'test-api-key');
     process.stdin.isTTY = true;
-    vi.mocked(isWorkspaceTrusted).mockReturnValue(true);
+    vi.mocked(isWorkspaceTrusted).mockReturnValue({ isTrusted: true, source: 'file' });
   });
 
   afterEach(() => {
@@ -2879,7 +2873,7 @@ describe('loadCliConfig approval mode', () => {
     vi.mocked(os.homedir).mockReturnValue('/mock/home/user');
     vi.stubEnv('GEMINI_API_KEY', 'test-api-key');
     process.argv = ['node', 'script.js']; // Reset argv for each test
-    vi.mocked(isWorkspaceTrusted).mockReturnValue(true);
+    vi.mocked(isWorkspaceTrusted).mockReturnValue({ isTrusted: true, source: 'file' });
   });
 
   afterEach(() => {
@@ -3003,7 +2997,7 @@ describe('loadCliConfig approval mode', () => {
   it('should use approval mode from settings when CLI flags are not provided', async () => {
     process.argv = ['node', 'script.js'];
     const argv = await parseArguments({} as Settings);
-    const settings: Settings = { tools: { approvalMode: 'plan' } };
+    const settings: Settings = { tools: { approvalMode: 'plan' as const } };
     const config = await loadCliConfig(
       settings,
       [],
@@ -3020,7 +3014,7 @@ describe('loadCliConfig approval mode', () => {
   it('should normalize approval mode values from settings', async () => {
     process.argv = ['node', 'script.js'];
     const argv = await parseArguments({} as Settings);
-    const settings: Settings = { tools: { approvalMode: 'AutoEdit' } };
+    const settings: Settings = { tools: { approvalMode: 'AutoEdit' as const } };
     const config = await loadCliConfig(
       settings,
       [],
@@ -3037,7 +3031,7 @@ describe('loadCliConfig approval mode', () => {
   it('should throw when approval mode in settings is invalid', async () => {
     process.argv = ['node', 'script.js'];
     const argv = await parseArguments({} as Settings);
-    const settings: Settings = { tools: { approvalMode: 'invalid_mode' } };
+    const settings: Settings = { tools: { approvalMode: 'invalid_mode' as const } };
     await expect(
       loadCliConfig(
         settings,
@@ -3198,7 +3192,7 @@ describe('loadCliConfig fileFiltering', () => {
   });
 
   const testCases: Array<{
-    property: keyof NonNullable<Settings['fileFiltering']>;
+    property: keyof NonNullable<Settings['context']['fileFiltering']>;
     getter: (config: ServerConfig.Config) => boolean;
     value: boolean;
   }> = [
@@ -3411,10 +3405,10 @@ describe('Telemetry configuration via environment variables', () => {
   });
 
   it('should prioritize GEMINI_TELEMETRY_TARGET over settings', async () => {
-    vi.stubEnv('GEMINI_TELEMETRY_TARGET', 'gcp');
+    vi.stubEnv('GEMINI_TELEMETRY_TARGET', ServerConfig.TelemetryTarget.GCP);
     process.argv = ['node', 'script.js'];
     const argv = await parseArguments({} as Settings);
-    const settings: Settings = { telemetry: { target: 'local' } };
+    const settings: Settings = { telemetry: { target: ServerConfig.TelemetryTarget.LOCAL } };
     const config = await loadCliConfig(
       settings,
       [],
@@ -3425,7 +3419,7 @@ describe('Telemetry configuration via environment variables', () => {
       'test-session',
       argv,
     );
-    expect(config.getTelemetryTarget()).toBe('gcp');
+    expect(config.getTelemetryTarget()).toBe(ServerConfig.TelemetryTarget.GCP);
   });
 
   it('should throw when GEMINI_TELEMETRY_TARGET is invalid', async () => {
@@ -3567,7 +3561,7 @@ describe('Telemetry configuration via environment variables', () => {
     vi.stubEnv('GEMINI_TELEMETRY_TARGET', undefined);
     process.argv = ['node', 'script.js'];
     const argv = await parseArguments({} as Settings);
-    const settings: Settings = { telemetry: { target: 'local' } };
+    const settings: Settings = { telemetry: { target: ServerConfig.TelemetryTarget.LOCAL } };
     const config = await loadCliConfig(
       settings,
       [],
@@ -3578,7 +3572,7 @@ describe('Telemetry configuration via environment variables', () => {
       'test-session',
       argv,
     );
-    expect(config.getTelemetryTarget()).toBe('local');
+    expect(config.getTelemetryTarget()).toBe(ServerConfig.TelemetryTarget.LOCAL);
   });
 
   it("should treat GEMINI_TELEMETRY_ENABLED='1' as true", async () => {

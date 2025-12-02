@@ -5,7 +5,7 @@
  */
 
 import { test, expect } from 'vitest';
-import { ResultCache } from './result-cache.js';
+import { ResultCache } from './result-cache.ts';
 
 test('ResultCache basic usage', async () => {
   const files = [

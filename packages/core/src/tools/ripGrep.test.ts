@@ -13,16 +13,16 @@ import {
   vi,
   type Mock,
 } from 'vitest';
-import type { RipGrepToolParams } from './ripGrep.js';
-import { RipGrepTool } from './ripGrep.js';
+import type { RipGrepToolParams } from './ripGrep.ts';
+import { RipGrepTool } from './ripGrep.ts';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import os, { EOL } from 'node:os';
-import type { Config } from '../config/config.js';
-import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.js';
+import type { Config } from '../config/config.ts';
+import { createMockWorkspaceContext } from '../test-utils/mockWorkspaceContext.ts';
 import { spawn } from 'node:child_process';
-import { runRipgrep } from '../utils/ripgrepUtils.js';
-import { DEFAULT_FILE_FILTERING_OPTIONS } from '../config/constants.js';
+import { runRipgrep } from '../utils/ripgrepUtils.ts';
+import { DEFAULT_FILE_FILTERING_OPTIONS } from '../config/constants.ts';
 
 // Mock ripgrepUtils
 vi.mock('../utils/ripgrepUtils.js', () => ({

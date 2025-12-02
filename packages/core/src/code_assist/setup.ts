@@ -9,9 +9,9 @@ import type {
   GeminiUserTier,
   LoadCodeAssistResponse,
   OnboardUserRequest,
-} from './types.js';
-import { UserTierId } from './types.js';
-import { CodeAssistServer } from './server.js';
+} from './types.ts';
+import { UserTierId } from './types.ts';
+import { CodeAssistServer } from './server.ts';
 import type { OAuth2Client } from 'google-auth-library';
 
 export class ProjectIdRequiredError extends Error {

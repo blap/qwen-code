@@ -13,7 +13,7 @@ import type {
   LongRunningOperationResponse,
   OnboardUserRequest,
   SetCodeAssistGlobalUserSettingRequest,
-} from './types.js';
+} from './types.ts';
 import type {
   CountTokensParameters,
   CountTokensResponse,
@@ -23,18 +23,18 @@ import type {
   GenerateContentResponse,
 } from '@google/genai';
 import * as readline from 'node:readline';
-import type { ContentGenerator } from '../core/contentGenerator.js';
-import { UserTierId } from './types.js';
+import type { ContentGenerator } from '../core/contentGenerator.ts';
+import { UserTierId } from './types.ts';
 import type {
   CaCountTokenResponse,
   CaGenerateContentResponse,
-} from './converter.js';
+} from './converter.ts';
 import {
   fromCountTokenResponse,
   fromGenerateContentResponse,
   toCountTokenRequest,
   toGenerateContentRequest,
-} from './converter.js';
+} from './converter.ts';
 
 /** HTTP options to be used in each of the requests. */
 export interface HttpOptions {

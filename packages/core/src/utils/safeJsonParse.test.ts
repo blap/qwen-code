@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { safeJsonParse } from './safeJsonParse.js';
+import { safeJsonParse } from './safeJsonParse.ts';
 
 describe('safeJsonParse', () => {
   beforeEach(() => {

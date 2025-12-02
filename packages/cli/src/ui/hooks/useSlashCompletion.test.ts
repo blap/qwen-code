@@ -8,11 +8,11 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
-import { useSlashCompletion } from './useSlashCompletion.js';
-import type { CommandContext, SlashCommand } from '../commands/types.js';
-import { CommandKind } from '../commands/types.js';
+import { useSlashCompletion } from './useSlashCompletion.ts';
+import type { CommandContext, SlashCommand } from '../commands/types.ts';
+import { CommandKind } from '../commands/types.ts';
 import { useState } from 'react';
-import type { Suggestion } from '../components/SuggestionsDisplay.js';
+import type { Suggestion } from '../components/SuggestionsDisplay.tsx';
 
 // Test utility type and helper function for creating test SlashCommands
 type TestSlashCommand = Omit<SlashCommand, 'kind'> &

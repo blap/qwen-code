@@ -5,7 +5,7 @@
  */
 
 import type { Config } from '../config/config.js';
-import type { DiscoveredMCPPrompt } from '../tools/mcp-client.js';
+import type { DiscoveredMCPPrompt } from '../tools/mcp-client.ts';
 
 export function getMCPServerPrompts(
   config: Config,

@@ -16,28 +16,28 @@ import type {
   ToolInvocation,
   ToolLocation,
   ToolResult,
-} from './tools.js';
+} from './tools.ts';
 import {
   BaseDeclarativeTool,
   BaseToolInvocation,
   Kind,
   ToolConfirmationOutcome,
-} from './tools.js';
-import { ToolErrorType } from './tool-error.js';
-import { makeRelative, shortenPath } from '../utils/paths.js';
-import { getErrorMessage, isNodeError } from '../utils/errors.js';
-import { DEFAULT_DIFF_OPTIONS, getDiffStat } from './diffOptions.js';
-import { ToolNames, ToolDisplayNames } from './tool-names.js';
+} from './tools.ts';
+import { ToolErrorType } from './tool-error.ts';
+import { makeRelative, shortenPath } from '../utils/paths.ts';
+import { getErrorMessage, isNodeError } from '../utils/errors.ts';
+import { DEFAULT_DIFF_OPTIONS, getDiffStat } from './diffOptions.ts';
+import { ToolNames, ToolDisplayNames } from './tool-names.ts';
 import type {
   ModifiableDeclarativeTool,
   ModifyContext,
-} from './modifiable-tool.js';
-import { IdeClient } from '../ide/ide-client.js';
-import { logFileOperation } from '../telemetry/loggers.js';
-import { FileOperationEvent } from '../telemetry/types.js';
-import { FileOperation } from '../telemetry/metrics.js';
-import { getSpecificMimeType } from '../utils/fileUtils.js';
-import { getLanguageFromFilePath } from '../utils/language-detection.js';
+} from './modifiable-tool.ts';
+import { IdeClient } from '../ide/ide-client.ts';
+import { logFileOperation } from '../telemetry/loggers.ts';
+import { FileOperationEvent } from '../telemetry/types.ts';
+import { FileOperation } from '../telemetry/metrics.ts';
+import { getSpecificMimeType } from '../utils/fileUtils.ts';
+import { getLanguageFromFilePath } from '../utils/language-detection.ts';
 
 /**
  * Parameters for the WriteFile tool

@@ -5,7 +5,7 @@
  */
 
 import { AuthType, DEFAULT_QWEN_MODEL } from '@qwen-code/qwen-code-core';
-import { t } from '../../i18n/index.js';
+import { t } from '../../i18n/index.ts';
 
 export type AvailableModel = {
   id: string;

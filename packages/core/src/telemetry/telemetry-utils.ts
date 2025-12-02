@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { getLanguageFromFilePath } from '../utils/language-detection.js';
+import { getLanguageFromFilePath } from '../utils/language-detection.ts';
 
 export function getProgrammingLanguage(
   args: Record<string, unknown>,

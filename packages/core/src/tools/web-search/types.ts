@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { ToolResult } from '../tools.js';
+import type { ToolResult } from '../tools.ts';
 
 /**
  * Common interface for all web search providers.

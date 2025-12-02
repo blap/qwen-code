@@ -6,20 +6,19 @@
 
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import type { Mock } from 'vitest';
-import { mockControl } from '../__mocks__/fs/promises.js';
-import { ReadManyFilesTool } from './read-many-files.js';
-import { FileDiscoveryService } from '../services/fileDiscoveryService.js';
+import { ReadManyFilesTool } from './read-many-files.ts';
+import { FileDiscoveryService } from '../services/fileDiscoveryService.ts';
 import path from 'node:path';
 import fs from 'node:fs'; // Actual fs for setup
 import os from 'node:os';
-import type { Config } from '../config/config.js';
-import { WorkspaceContext } from '../utils/workspaceContext.js';
-import { StandardFileSystemService } from '../services/fileSystemService.js';
-import { ToolErrorType } from './tool-error.js';
+import type { Config } from '../config/config.ts';
+import { WorkspaceContext } from '../utils/workspaceContext.ts';
+import { StandardFileSystemService } from '../services/fileSystemService.ts';
+import { ToolErrorType } from './tool-error.ts';
 import {
   COMMON_IGNORE_PATTERNS,
   DEFAULT_FILE_EXCLUDES,
-} from '../utils/ignorePatterns.js';
+} from '../utils/ignorePatterns.ts';
 import * as glob from 'glob';
 
 vi.mock('glob', { spy: true });
@@ -62,6 +61,9 @@ describe('ReadManyFilesTool', () => {
   let mockReadFileFn: Mock;
 
   beforeEach(async () => {
+    // Create a mock function for readFile
+    mockReadFileFn = vi.fn();
+
     tempRootDir = fs.realpathSync(
       fs.mkdtempSync(path.join(os.tmpdir(), 'read-many-files-root-')),
     );
@@ -93,7 +95,6 @@ describe('ReadManyFilesTool', () => {
     } as Partial<Config> as Config;
     tool = new ReadManyFilesTool(mockConfig);
 
-    mockReadFileFn = mockControl.mockReadFile;
     mockReadFileFn.mockReset();
 
     mockReadFileFn.mockImplementation(

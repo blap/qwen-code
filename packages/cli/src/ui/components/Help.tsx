@@ -6,9 +6,9 @@
 
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
-import { type SlashCommand, CommandKind } from '../commands/types.js';
-import { t } from '../../i18n/index.js';
+import { theme } from '../semantic-colors.ts';
+import { type SlashCommand, CommandKind } from '../commands/types.ts';
+import { t } from '../../i18n/index.ts';
 
 interface Help {
   commands: readonly SlashCommand[];

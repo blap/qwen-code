@@ -8,9 +8,9 @@ import {
   type CommandContext,
   type SlashCommand,
   CommandKind,
-} from './types.js';
-import { MessageType, type HistoryItemToolsList } from '../types.js';
-import { t } from '../../i18n/index.js';
+} from './types.ts';
+import { MessageType, type HistoryItemToolsList } from '../types.ts';
+import { t } from '../../i18n/index.ts';
 
 export const toolsCommand: SlashCommand = {
   name: 'tools',

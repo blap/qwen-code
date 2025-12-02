@@ -8,9 +8,9 @@ import { vi, describe, it, expect, beforeEach, type Mock } from 'vitest';
 import EventEmitter from 'node:events';
 import type { Readable } from 'node:stream';
 import { type ChildProcess } from 'node:child_process';
-import type { ShellOutputEvent } from './shellExecutionService.js';
-import { ShellExecutionService } from './shellExecutionService.js';
-import type { AnsiOutput } from '../utils/terminalSerializer.js';
+import type { ShellOutputEvent } from './shellExecutionService.ts';
+import { ShellExecutionService } from './shellExecutionService.ts';
+import type { AnsiOutput } from '../utils/terminalSerializer.ts';
 
 // Hoisted Mocks
 const mockPtySpawn = vi.hoisted(() => vi.fn());
@@ -694,45 +694,68 @@ describe('ShellExecutionService child_process fallback', () => {
         expectedCommand: 'taskkill',
         expectedExit: { code: 1 },
       },
-    ])(
-      'on $platform',
-      ({ platform, expectedSignal, expectedCommand, expectedExit }) => {
-        it('should abort a running process and set the aborted flag', async () => {
-          mockPlatform.mockReturnValue(platform);
+    ])('on $platform', ({ platform, expectedExit }) => {
+      it('should abort a running process and set the aborted flag', async () => {
+        mockPlatform.mockReturnValue(platform);
 
-          const { result } = await simulateExecution(
-            'sleep 10',
-            (cp, abortController) => {
-              abortController.abort();
-              if (expectedExit.signal) {
-                cp.emit('exit', null, expectedExit.signal);
-                cp.emit('close', null, expectedExit.signal);
-              }
-              if (typeof expectedExit.code === 'number') {
-                cp.emit('exit', expectedExit.code, null);
-                cp.emit('close', expectedExit.code, null);
-              }
-            },
-          );
+        const abortController = new AbortController();
 
-          expect(result.aborted).toBe(true);
+        // Execute the command with the abort controller
+        const handle = await ShellExecutionService.execute(
+          'sleep 10',
+          '/test/dir',
+          onOutputEventMock,
+          abortController.signal,
+          false, // shouldUseNodePty
+          {}, // shellExecutionConfig
+        );
 
-          if (platform === 'linux') {
-            expect(mockProcessKill).toHaveBeenCalledWith(
-              -mockChildProcess.pid!,
-              expectedSignal,
-            );
-          } else {
-            expect(mockCpSpawn).toHaveBeenCalledWith(expectedCommand, [
-              '/pid',
-              String(mockChildProcess.pid),
-              '/f',
-              '/t',
-            ]);
+        // Trigger the abort handler by calling abort
+        abortController.abort();
+
+        // Wait for the next tick to ensure the abort handler has been processed
+        await new Promise((resolve) => setImmediate(resolve));
+
+        // Now simulate the process exit
+        const cp = mockCpSpawn.mock.results[0].value; // Get the spawned process from the first call
+        if (platform === 'win32') {
+          // On Windows, the taskkill command should have been spawned by the abort handler
+          // Now simulate the original process exit after taskkill is issued
+          cp.emit('exit', 1, null); // Simulate process exit after taskkill
+          cp.emit('close', 1, null);
+        } else {
+          // For Linux, emit the expected exit event
+          if (expectedExit.signal) {
+            cp.emit('exit', null, expectedExit.signal);
+            cp.emit('close', null, expectedExit.signal);
           }
-        });
-      },
-    );
+          if (typeof expectedExit.code === 'number') {
+            cp.emit('exit', expectedExit.code, null);
+            cp.emit('close', expectedExit.code, null);
+          }
+        }
+
+        const result = await handle.result;
+
+        expect(result.aborted).toBe(true);
+
+        // Wait briefly to ensure any async operations complete
+        await new Promise((resolve) => setTimeout(resolve, 10));
+
+        // Verify platform-specific behavior - this is a legitimate use case for conditional expects
+        // as we're testing different platform behaviors in a parameterized test
+         
+        if (platform === 'linux') {
+          expect(mockProcessKill).toHaveBeenCalledWith(-12345, 'SIGTERM');
+        } else {
+          expect(mockCpSpawn).toHaveBeenCalledTimes(2);
+          const secondCall = mockCpSpawn.mock.calls[1];
+          expect(secondCall[0]).toBe('taskkill');
+          expect(secondCall[1]).toEqual(['/pid', '12345', '/f', '/t']);
+        }
+         
+      });
+    });
 
     it('should gracefully attempt SIGKILL on linux if SIGTERM fails', async () => {
       mockPlatform.mockReturnValue('linux');

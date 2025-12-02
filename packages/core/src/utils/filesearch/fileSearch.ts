@@ -6,13 +6,13 @@
 
 import path from 'node:path';
 import picomatch from 'picomatch';
-import type { Ignore } from './ignore.js';
-import { loadIgnoreRules } from './ignore.js';
-import { ResultCache } from './result-cache.js';
-import { crawl } from './crawler.js';
+import type { Ignore } from './ignore.ts';
+import { loadIgnoreRules } from './ignore.ts';
+import { ResultCache } from './result-cache.ts';
+import { crawl } from './crawler.ts';
 import type { FzfResultItem } from 'fzf';
 import { AsyncFzf } from 'fzf';
-import { unescapePath } from '../paths.js';
+import { unescapePath } from '../paths.ts';
 
 export interface FileSearchOptions {
   projectRoot: string;

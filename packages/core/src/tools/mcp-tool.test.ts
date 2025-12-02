@@ -7,12 +7,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Mocked } from 'vitest';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { safeJsonStringify } from '../utils/safeJsonStringify.js';
-import { DiscoveredMCPTool, generateValidName } from './mcp-tool.js'; // Added getStringifiedResultForDisplay
-import type { ToolResult } from './tools.js';
-import { ToolConfirmationOutcome } from './tools.js'; // Added ToolConfirmationOutcome
+import { safeJsonStringify } from '../utils/safeJsonStringify.ts';
+import { DiscoveredMCPTool, generateValidName } from './mcp-tool.ts'; // Added getStringifiedResultForDisplay
+import type { ToolResult } from './tools.ts';
+import { ToolConfirmationOutcome } from './tools.ts'; // Added ToolConfirmationOutcome
 import type { CallableTool, Part } from '@google/genai';
-import { ToolErrorType } from './tool-error.js';
+import { ToolErrorType } from './tool-error.ts';
 
 // Mock @google/genai mcpToTool and CallableTool
 // We only need to mock the parts of CallableTool that DiscoveredMCPTool uses.
@@ -716,11 +716,13 @@ describe('DiscoveredMCPTool', () => {
 
         const invocation = tool.build(params);
 
+        let caughtError: unknown;
         try {
           await invocation.execute(controller.signal);
         } catch (error) {
-          expect(error).toBe(expectedError);
+          caughtError = error;
         }
+        expect(caughtError).toBe(expectedError);
 
         // Verify cleanup by aborting after error
         controller.abort();
@@ -770,20 +772,20 @@ describe('DiscoveredMCPTool', () => {
         new AbortController().signal,
       );
       expect(confirmation).not.toBe(false);
-      if (confirmation && confirmation.type === 'mcp') {
-        // Type guard for ToolMcpConfirmationDetails
-        expect(confirmation.type).toBe('mcp');
-        expect(confirmation.serverName).toBe(serverName);
-        expect(confirmation.toolName).toBe(serverToolName);
-      } else if (confirmation) {
-        // Handle other possible confirmation types if necessary, or strengthen test if only MCP is expected
-        throw new Error(
-          'Confirmation was not of expected type MCP or was false',
-        );
-      } else {
-        throw new Error(
-          'Confirmation details not in expected format or was false',
-        );
+      expect(confirmation).toBeDefined();
+      expect(confirmation).toMatchObject({
+        type: 'mcp',
+        serverName,
+        toolName: serverToolName,
+      });
+
+      if (
+        confirmation &&
+        typeof confirmation === 'object' &&
+        'type' in confirmation &&
+        confirmation.type === 'mcp'
+      ) {
+        // Additional validation if needed
       }
     });
 
@@ -793,21 +795,18 @@ describe('DiscoveredMCPTool', () => {
         new AbortController().signal,
       );
       expect(confirmation).not.toBe(false);
-      if (
-        confirmation &&
-        typeof confirmation === 'object' &&
-        'onConfirm' in confirmation &&
-        typeof confirmation.onConfirm === 'function'
-      ) {
-        await confirmation.onConfirm(
-          ToolConfirmationOutcome.ProceedAlwaysServer,
-        );
-        expect(invocation.constructor.allowlist.has(serverName)).toBe(true);
-      } else {
-        throw new Error(
-          'Confirmation details or onConfirm not in expected format',
-        );
-      }
+      expect(confirmation).toBeDefined();
+
+      // Verify confirmation has the expected structure
+      expect(confirmation).toBeTypeOf('object');
+      expect(confirmation).toHaveProperty('onConfirm');
+      expect(confirmation!.onConfirm).toBeTypeOf('function');
+
+      // Now safely call onConfirm and check the result
+      await confirmation!.onConfirm(
+        ToolConfirmationOutcome.ProceedAlwaysServer,
+      );
+      expect(invocation.constructor.allowlist.has(serverName)).toBe(true);
     });
 
     it('should add tool to allowlist on ProceedAlwaysTool', async () => {
@@ -817,21 +816,16 @@ describe('DiscoveredMCPTool', () => {
         new AbortController().signal,
       );
       expect(confirmation).not.toBe(false);
-      if (
-        confirmation &&
-        typeof confirmation === 'object' &&
-        'onConfirm' in confirmation &&
-        typeof confirmation.onConfirm === 'function'
-      ) {
-        await confirmation.onConfirm(ToolConfirmationOutcome.ProceedAlwaysTool);
-        expect(invocation.constructor.allowlist.has(toolAllowlistKey)).toBe(
-          true,
-        );
-      } else {
-        throw new Error(
-          'Confirmation details or onConfirm not in expected format',
-        );
-      }
+      expect(confirmation).toBeDefined();
+
+      // Verify confirmation has the expected structure
+      expect(confirmation).toBeTypeOf('object');
+      expect(confirmation).toHaveProperty('onConfirm');
+      expect(confirmation!.onConfirm).toBeTypeOf('function');
+
+      // Now safely call onConfirm and check the result
+      await confirmation!.onConfirm(ToolConfirmationOutcome.ProceedAlwaysTool);
+      expect(invocation.constructor.allowlist.has(toolAllowlistKey)).toBe(true);
     });
 
     it('should handle Cancel confirmation outcome', async () => {
@@ -840,25 +834,19 @@ describe('DiscoveredMCPTool', () => {
         new AbortController().signal,
       );
       expect(confirmation).not.toBe(false);
-      if (
-        confirmation &&
-        typeof confirmation === 'object' &&
-        'onConfirm' in confirmation &&
-        typeof confirmation.onConfirm === 'function'
-      ) {
-        // Cancel should not add anything to allowlist
-        await confirmation.onConfirm(ToolConfirmationOutcome.Cancel);
-        expect(invocation.constructor.allowlist.has(serverName)).toBe(false);
-        expect(
-          invocation.constructor.allowlist.has(
-            `${serverName}.${serverToolName}`,
-          ),
-        ).toBe(false);
-      } else {
-        throw new Error(
-          'Confirmation details or onConfirm not in expected format',
-        );
-      }
+      expect(confirmation).toBeDefined();
+
+      // Verify confirmation has the expected structure
+      expect(confirmation).toBeTypeOf('object');
+      expect(confirmation).toHaveProperty('onConfirm');
+      expect(confirmation!.onConfirm).toBeTypeOf('function');
+
+      // Cancel should not add anything to allowlist
+      await confirmation!.onConfirm(ToolConfirmationOutcome.Cancel);
+      expect(invocation.constructor.allowlist.has(serverName)).toBe(false);
+      expect(
+        invocation.constructor.allowlist.has(`${serverName}.${serverToolName}`),
+      ).toBe(false);
     });
 
     it('should handle ProceedOnce confirmation outcome', async () => {
@@ -867,25 +855,19 @@ describe('DiscoveredMCPTool', () => {
         new AbortController().signal,
       );
       expect(confirmation).not.toBe(false);
-      if (
-        confirmation &&
-        typeof confirmation === 'object' &&
-        'onConfirm' in confirmation &&
-        typeof confirmation.onConfirm === 'function'
-      ) {
-        // ProceedOnce should not add anything to allowlist
-        await confirmation.onConfirm(ToolConfirmationOutcome.ProceedOnce);
-        expect(invocation.constructor.allowlist.has(serverName)).toBe(false);
-        expect(
-          invocation.constructor.allowlist.has(
-            `${serverName}.${serverToolName}`,
-          ),
-        ).toBe(false);
-      } else {
-        throw new Error(
-          'Confirmation details or onConfirm not in expected format',
-        );
-      }
+      expect(confirmation).toBeDefined();
+
+      // Verify confirmation has the expected structure
+      expect(confirmation).toBeTypeOf('object');
+      expect(confirmation).toHaveProperty('onConfirm');
+      expect(confirmation!.onConfirm).toBeTypeOf('function');
+
+      // ProceedOnce should not add anything to allowlist
+      await confirmation!.onConfirm(ToolConfirmationOutcome.ProceedOnce);
+      expect(invocation.constructor.allowlist.has(serverName)).toBe(false);
+      expect(
+        invocation.constructor.allowlist.has(`${serverName}.${serverToolName}`),
+      ).toBe(false);
     });
   });
 

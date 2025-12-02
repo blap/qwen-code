@@ -7,7 +7,7 @@
 import * as fs from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import * as path from 'node:path';
-import { Storage } from '../config/storage.js';
+import { Storage } from '../config/storage.ts';
 
 export class InstallationManager {
   private getInstallationIdPath(): string {

@@ -11,10 +11,10 @@ import {
   logIdeConnection,
   type Config,
 } from '@qwen-code/qwen-code-core';
-import { type LoadedSettings, SettingScope } from '../config/settings.js';
-import { performInitialAuth } from './auth.js';
-import { validateTheme } from './theme.js';
-import { initializeI18n } from '../i18n/index.js';
+import { type LoadedSettings, SettingScope } from '../config/settings.ts';
+import { performInitialAuth } from './auth.ts';
+import { validateTheme } from './theme.ts';
+import { initializeI18n } from '../i18n/index.ts';
 
 export interface InitializationResult {
   authError: string | null;

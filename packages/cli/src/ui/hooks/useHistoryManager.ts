@@ -5,7 +5,7 @@
  */
 
 import { useState, useRef, useCallback } from 'react';
-import type { HistoryItem } from '../types.js';
+import type { HistoryItem } from '../types.ts';
 
 // Type for the updater function passed to updateHistoryItem
 type HistoryItemUpdater = (

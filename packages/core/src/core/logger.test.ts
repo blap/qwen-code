@@ -13,14 +13,14 @@ import {
   afterEach,
   afterAll,
 } from 'vitest';
-import type { LogEntry } from './logger.js';
+import type { LogEntry } from './logger.ts';
 import {
   Logger,
   MessageSenderType,
   encodeTagName,
   decodeTagName,
-} from './logger.js';
-import { Storage } from '../config/storage.js';
+} from './logger.ts';
+import { Storage } from '../config/storage.ts';
 import { promises as fs, existsSync } from 'node:fs';
 import path from 'node:path';
 import type { Content } from '@google/genai';

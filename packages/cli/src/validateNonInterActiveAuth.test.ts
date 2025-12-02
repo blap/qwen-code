@@ -5,14 +5,14 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { validateNonInteractiveAuth } from './validateNonInterActiveAuth.js';
+import { validateNonInteractiveAuth } from './validateNonInterActiveAuth.ts';
 import { AuthType, OutputFormat } from '@qwen-code/qwen-code-core';
 import type { Config } from '@qwen-code/qwen-code-core';
-import * as auth from './config/auth.js';
-import { type LoadedSettings } from './config/settings.js';
-import * as JsonOutputAdapterModule from './nonInteractive/io/JsonOutputAdapter.js';
-import * as StreamJsonOutputAdapterModule from './nonInteractive/io/StreamJsonOutputAdapter.js';
-import * as cleanupModule from './utils/cleanup.js';
+import * as auth from './config/auth.ts';
+import { type LoadedSettings } from './config/settings.ts';
+import * as JsonOutputAdapterModule from './nonInteractive/io/JsonOutputAdapter.ts';
+import * as StreamJsonOutputAdapterModule from './nonInteractive/io/StreamJsonOutputAdapter.ts';
+import * as cleanupModule from './utils/cleanup.ts';
 
 describe('validateNonInterActiveAuth', () => {
   let originalEnvGeminiApiKey: string | undefined;
@@ -91,17 +91,14 @@ describe('validateNonInterActiveAuth', () => {
         .fn()
         .mockReturnValue({ authType: undefined }),
     } as unknown as Config;
-    try {
-      await validateNonInteractiveAuth(
+    await expect(
+      validateNonInteractiveAuth(
         undefined,
         undefined,
         nonInteractiveConfig,
         mockSettings,
-      );
-      expect.fail('Should have exited');
-    } catch (e) {
-      expect((e as Error).message).toContain('process.exit(1) called');
-    }
+      ),
+    ).rejects.toThrow('process.exit(1) called');
     expect(consoleErrorSpy).toHaveBeenCalledWith(
       expect.stringContaining('Please set an Auth method'),
     );
@@ -153,17 +150,14 @@ describe('validateNonInterActiveAuth', () => {
         .fn()
         .mockReturnValue({ authType: undefined }),
     } as unknown as Config;
-    try {
-      await validateNonInteractiveAuth(
+    await expect(
+      validateNonInteractiveAuth(
         AuthType.USE_GEMINI,
         undefined,
         nonInteractiveConfig,
         mockSettings,
-      );
-      expect.fail('Should have exited');
-    } catch (e) {
-      expect((e as Error).message).toContain('process.exit(1) called');
-    }
+      ),
+    ).rejects.toThrow('process.exit(1) called');
     expect(consoleErrorSpy).toHaveBeenCalledWith('Auth error!');
     expect(processExitSpy).toHaveBeenCalledWith(1);
   });
@@ -220,17 +214,14 @@ describe('validateNonInterActiveAuth', () => {
         .fn()
         .mockReturnValue({ authType: undefined }),
     } as unknown as Config;
-    try {
-      await validateNonInteractiveAuth(
+    await expect(
+      validateNonInteractiveAuth(
         AuthType.USE_OPENAI,
         undefined,
         nonInteractiveConfig,
         mockSettings,
-      );
-      expect.fail('Should have exited');
-    } catch (e) {
-      expect((e as Error).message).toContain('process.exit(1) called');
-    }
+      ),
+    ).rejects.toThrow('process.exit(1) called');
     expect(consoleErrorSpy).toHaveBeenCalledWith(
       'The configured auth type is qwen-oauth, but the current auth type is openai. Please re-authenticate with the correct type.',
     );
@@ -264,17 +255,14 @@ describe('validateNonInterActiveAuth', () => {
           .mockReturnValue({ authType: undefined }),
       } as unknown as Config;
 
-      try {
-        await validateNonInteractiveAuth(
+      await expect(
+        validateNonInteractiveAuth(
           undefined,
           undefined,
           nonInteractiveConfig,
           mockSettings,
-        );
-        expect.fail('Should have exited');
-      } catch (e) {
-        expect((e as Error).message).toContain('process.exit(1) called');
-      }
+        ),
+      ).rejects.toThrow('process.exit(1) called');
 
       expect(emitResultMock).toHaveBeenCalledWith({
         isError: true,
@@ -303,17 +291,14 @@ describe('validateNonInterActiveAuth', () => {
           .mockReturnValue({ authType: undefined }),
       } as unknown as Config;
 
-      try {
-        await validateNonInteractiveAuth(
+      await expect(
+        validateNonInteractiveAuth(
           undefined,
           undefined,
           nonInteractiveConfig,
           mockSettings,
-        );
-        expect.fail('Should have exited');
-      } catch (e) {
-        expect((e as Error).message).toContain('process.exit(1) called');
-      }
+        ),
+      ).rejects.toThrow('process.exit(1) called');
 
       expect(emitResultMock).toHaveBeenCalledWith({
         isError: true,
@@ -342,17 +327,14 @@ describe('validateNonInterActiveAuth', () => {
           .mockReturnValue({ authType: undefined }),
       } as unknown as Config;
 
-      try {
-        await validateNonInteractiveAuth(
+      await expect(
+        validateNonInteractiveAuth(
           AuthType.USE_OPENAI,
           undefined,
           nonInteractiveConfig,
           mockSettings,
-        );
-        expect.fail('Should have exited');
-      } catch (e) {
-        expect((e as Error).message).toContain('process.exit(1) called');
-      }
+        ),
+      ).rejects.toThrow('process.exit(1) called');
 
       expect(emitResultMock).toHaveBeenCalledWith({
         isError: true,
@@ -399,17 +381,14 @@ describe('validateNonInterActiveAuth', () => {
           .mockReturnValue({ authType: undefined }),
       } as unknown as Config;
 
-      try {
-        await validateNonInteractiveAuth(
+      await expect(
+        validateNonInteractiveAuth(
           undefined,
           undefined,
           nonInteractiveConfig,
           mockSettings,
-        );
-        expect.fail('Should have exited');
-      } catch (e) {
-        expect((e as Error).message).toContain('process.exit(1) called');
-      }
+        ),
+      ).rejects.toThrow('process.exit(1) called');
 
       expect(emitResultMock).toHaveBeenCalledWith({
         isError: true,
@@ -439,17 +418,14 @@ describe('validateNonInterActiveAuth', () => {
           .mockReturnValue({ authType: undefined }),
       } as unknown as Config;
 
-      try {
-        await validateNonInteractiveAuth(
+      await expect(
+        validateNonInteractiveAuth(
           undefined,
           undefined,
           nonInteractiveConfig,
           mockSettings,
-        );
-        expect.fail('Should have exited');
-      } catch (e) {
-        expect((e as Error).message).toContain('process.exit(1) called');
-      }
+        ),
+      ).rejects.toThrow('process.exit(1) called');
 
       expect(emitResultMock).toHaveBeenCalledWith({
         isError: true,
@@ -479,17 +455,14 @@ describe('validateNonInterActiveAuth', () => {
           .mockReturnValue({ authType: undefined }),
       } as unknown as Config;
 
-      try {
-        await validateNonInteractiveAuth(
+      await expect(
+        validateNonInteractiveAuth(
           AuthType.USE_OPENAI,
           undefined,
           nonInteractiveConfig,
           mockSettings,
-        );
-        expect.fail('Should have exited');
-      } catch (e) {
-        expect((e as Error).message).toContain('process.exit(1) called');
-      }
+        ),
+      ).rejects.toThrow('process.exit(1) called');
 
       expect(emitResultMock).toHaveBeenCalledWith({
         isError: true,

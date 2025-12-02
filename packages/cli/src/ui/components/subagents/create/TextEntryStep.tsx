@@ -6,12 +6,14 @@
 
 import { useCallback } from 'react';
 import { Box, Text } from 'ink';
-import type { WizardStepProps } from '../types.js';
-import { theme } from '../../../semantic-colors.js';
-import { TextInput } from '../../shared/TextInput.js';
+import type { WizardStepProps } from '../types.ts';
+import { theme } from '../../../semantic-colors.ts';
+import { TextInput } from '../../shared/TextInput.tsx';
 
-interface TextEntryStepProps
-  extends Pick<WizardStepProps, 'dispatch' | 'onNext' | 'state'> {
+interface TextEntryStepProps extends Pick<
+  WizardStepProps,
+  'dispatch' | 'onNext' | 'state'
+> {
   description: string;
   placeholder?: string;
   /**

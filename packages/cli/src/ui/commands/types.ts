@@ -11,14 +11,14 @@ import type {
   HistoryItemWithoutId,
   HistoryItem,
   ConfirmationRequest,
-} from '../types.js';
-import type { LoadedSettings } from '../../config/settings.js';
-import type { UseHistoryManagerReturn } from '../hooks/useHistoryManager.js';
-import type { SessionStatsState } from '../contexts/SessionContext.js';
+} from '../types.ts';
+import type { LoadedSettings } from '../../config/settings.ts';
+import type { UseHistoryManagerReturn } from '../hooks/useHistoryManager.ts';
+import type { SessionStatsState } from '../contexts/SessionContext.tsx';
 import type {
   ExtensionUpdateAction,
   ExtensionUpdateStatus,
-} from '../state/extensions.js';
+} from '../state/extensions.ts';
 
 // Grouped dependencies for clarity and easier mocking
 export interface CommandContext {

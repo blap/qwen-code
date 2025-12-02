@@ -8,12 +8,12 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type {
   ServerGeminiToolCallRequestEvent,
   ServerGeminiErrorEvent,
-} from './turn.js';
-import { Turn, GeminiEventType } from './turn.js';
+} from './turn.ts';
+import { Turn, GeminiEventType } from './turn.ts';
 import type { GenerateContentResponse, Part, Content } from '@google/genai';
-import { reportError } from '../utils/errorReporting.js';
-import type { GeminiChat } from './geminiChat.js';
-import { StreamEventType } from './geminiChat.js';
+import { reportError } from '../utils/errorReporting.ts';
+import type { GeminiChat } from './geminiChat.ts';
+import { StreamEventType } from './geminiChat.ts';
 
 const mockSendMessageStream = vi.fn();
 const mockGetHistory = vi.fn();

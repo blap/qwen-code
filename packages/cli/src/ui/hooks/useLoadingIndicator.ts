@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { StreamingState } from '../types.js';
-import { useTimer } from './useTimer.js';
-import { usePhraseCycler } from './usePhraseCycler.js';
+import { StreamingState } from '../types.ts';
+import { useTimer } from './useTimer.ts';
+import { usePhraseCycler } from './usePhraseCycler.ts';
 import { useState, useEffect, useRef } from 'react'; // Added useRef
 
 export const useLoadingIndicator = (

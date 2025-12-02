@@ -34,9 +34,9 @@ import {
   MODIFIER_SHIFT_BIT,
   MODIFIER_ALT_BIT,
   MODIFIER_CTRL_BIT,
-} from '../utils/platformConstants.js';
+} from '../utils/platformConstants.ts';
 
-import { FOCUS_IN, FOCUS_OUT } from '../hooks/useFocus.js';
+import { FOCUS_IN, FOCUS_OUT } from '../hooks/useFocus.ts';
 
 const ESC = '\u001B';
 export const PASTE_MODE_PREFIX = `${ESC}[200~`;

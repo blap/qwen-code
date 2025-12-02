@@ -4,14 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import {
   notifyTerminalAttention,
   AttentionNotificationReason,
-} from './attentionNotification.js';
+} from './attentionNotification.ts';
 
 describe('notifyTerminalAttention', () => {
-  let stream: { write: ReturnType<typeof vi.fn>; isTTY: boolean };
+  let stream: Pick<NodeJS.WriteStream, 'write' | 'isTTY'>;
 
   beforeEach(() => {
     stream = { write: vi.fn().mockReturnValue(true), isTTY: true };
@@ -61,7 +61,7 @@ describe('notifyTerminalAttention', () => {
     ];
 
     reasons.forEach((reason) => {
-      stream.write.mockClear();
+      (stream.write as Mock).mockClear();
 
       const result = notifyTerminalAttention(reason, { stream });
 

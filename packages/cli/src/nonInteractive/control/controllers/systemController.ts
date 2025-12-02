@@ -13,12 +13,12 @@
  * - set_model: Switch model (placeholder)
  */
 
-import { BaseController } from './baseController.js';
+import { BaseController } from './baseController.ts';
 import type {
   ControlRequestPayload,
   CLIControlInitializeRequest,
   CLIControlSetModelRequest,
-} from '../../types.js';
+} from '../../types.ts';
 
 export class SystemController extends BaseController {
   /**

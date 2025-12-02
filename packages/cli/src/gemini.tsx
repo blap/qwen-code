@@ -110,7 +110,7 @@ function getNodeMemoryArgs(isDebugMode: boolean): string[] {
 
 import { ExtensionEnablementManager } from './config/extensions/extensionEnablement.js';
 import { loadSandboxConfig } from './config/sandboxConfig.js';
-import { runZedIntegration } from './zed-integration/zedIntegration.js';
+import { runZedIntegration } from './zed-integration/zedIntegration.js'; // eslint-disable-line import/no-internal-modules
 
 export function setupUnhandledRejectionHandler() {
   let unhandledRejectionOccurred = false;

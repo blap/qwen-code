@@ -7,14 +7,14 @@
 import type { ThoughtSummary } from '@qwen-code/qwen-code-core';
 import type React from 'react';
 import { Box, Text } from 'ink';
-import { theme } from '../semantic-colors.js';
-import { useStreamingContext } from '../contexts/StreamingContext.js';
-import { StreamingState } from '../types.js';
-import { GeminiRespondingSpinner } from './GeminiRespondingSpinner.js';
-import { formatDuration } from '../utils/formatters.js';
-import { useTerminalSize } from '../hooks/useTerminalSize.js';
-import { isNarrowWidth } from '../utils/isNarrowWidth.js';
-import { t } from '../../i18n/index.js';
+import { theme } from '../semantic-colors.ts';
+import { useStreamingContext } from '../contexts/StreamingContext.tsx';
+import { StreamingState } from '../types.ts';
+import { GeminiRespondingSpinner } from './GeminiRespondingSpinner.tsx';
+import { formatDuration } from '../utils/formatters.ts';
+import { useTerminalSize } from '../hooks/useTerminalSize.ts';
+import { isNarrowWidth } from '../utils/isNarrowWidth.ts';
+import { t } from '../../i18n/index.ts';
 
 interface LoadingIndicatorProps {
   currentLoadingPhrase?: string;

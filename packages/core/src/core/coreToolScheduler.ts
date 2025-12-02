@@ -16,7 +16,7 @@ import type {
   ToolConfirmationPayload,
   AnyDeclarativeTool,
   AnyToolInvocation,
-} from '../index.js';
+} from '../index.ts';
 import {
   ToolConfirmationOutcome,
   ApprovalMode,
@@ -27,21 +27,21 @@ import {
   ShellTool,
   logToolOutputTruncated,
   ToolOutputTruncatedEvent,
-} from '../index.js';
+} from '../index.ts';
 import type { Part, PartListUnion } from '@google/genai';
-import { getResponseTextFromParts } from '../utils/generateContentResponseUtilities.js';
-import type { ModifyContext } from '../tools/modifiable-tool.js';
+import { getResponseTextFromParts } from '../utils/generateContentResponseUtilities.ts';
+import type { ModifyContext } from '../tools/modifiable-tool.ts';
 import {
   isModifiableDeclarativeTool,
   modifyWithEditor,
-} from '../tools/modifiable-tool.js';
+} from '../tools/modifiable-tool.ts';
 import * as Diff from 'diff';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-import { doesToolInvocationMatch } from '../utils/tool-utils.js';
+import { doesToolInvocationMatch } from '../utils/tool-utils.ts';
 import levenshtein from 'fast-levenshtein';
-import { getPlanModeSystemReminder } from './prompts.js';
-import { ShellToolInvocation } from '../tools/shell.js';
+import { getPlanModeSystemReminder } from './prompts.ts';
+import { ShellToolInvocation } from '../tools/shell.ts';
 
 export type ValidatingToolCall = {
   status: 'validating';

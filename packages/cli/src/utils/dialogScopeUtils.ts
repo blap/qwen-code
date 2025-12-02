@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { LoadedSettings } from '../config/settings.js';
-import { SettingScope } from '../config/settings.js';
-import { settingExistsInScope } from './settingsUtils.js';
+import type { LoadedSettings } from '../config/settings.ts';
+import { SettingScope } from '../config/settings.ts';
+import { settingExistsInScope } from './settingsUtils.ts';
 
 /**
  * Shared scope labels for dialog components that need to display setting scopes

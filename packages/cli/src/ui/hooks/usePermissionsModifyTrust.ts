@@ -10,12 +10,12 @@ import {
   loadTrustedFolders,
   TrustLevel,
   isWorkspaceTrusted,
-} from '../../config/trustedFolders.js';
-import { useSettings } from '../contexts/SettingsContext.js';
+} from '../../config/trustedFolders.ts';
+import { useSettings } from '../contexts/SettingsContext.tsx';
 
-import { MessageType } from '../types.js';
-import { type UseHistoryManagerReturn } from './useHistoryManager.js';
-import type { LoadedSettings } from '../../config/settings.js';
+import { MessageType } from '../types.ts';
+import { type UseHistoryManagerReturn } from './useHistoryManager.ts';
+import type { LoadedSettings } from '../../config/settings.ts';
 
 interface TrustState {
   currentTrustLevel: TrustLevel | undefined;

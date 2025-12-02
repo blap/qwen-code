@@ -5,8 +5,8 @@
  */
 
 import { vi } from 'vitest';
-import { RELAUNCH_EXIT_CODE, relaunchApp } from './processUtils.js';
-import * as cleanup from './cleanup.js';
+import { RELAUNCH_EXIT_CODE, relaunchApp } from './processUtils.ts';
+import * as cleanup from './cleanup.ts';
 
 describe('processUtils', () => {
   const processExit = vi

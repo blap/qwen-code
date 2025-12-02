@@ -8,7 +8,7 @@ import type React from 'react';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import type { Mock } from 'vitest';
 import { vi } from 'vitest';
-import type { Key } from './KeypressContext.js';
+import type { Key } from './KeypressContext.tsx';
 import {
   KeypressProvider,
   useKeypressContext,
@@ -17,7 +17,7 @@ import {
   // SS3_END,
   SINGLE_QUOTE,
   DOUBLE_QUOTE,
-} from './KeypressContext.js';
+} from './KeypressContext.tsx';
 import { useStdin } from 'ink';
 import { EventEmitter } from 'node:events';
 
@@ -1260,7 +1260,8 @@ describe('KeypressContext - Kitty Protocol', () => {
         expect.stringContaining('\x1b[27u'),
       );
       const parsedCall = consoleLogSpy.mock.calls.find(
-        (args) =>
+        (args: unknown[]) =>
+          Array.isArray(args) &&
           typeof args[0] === 'string' &&
           args[0].includes('[DEBUG] Kitty sequence parsed successfully'),
       );

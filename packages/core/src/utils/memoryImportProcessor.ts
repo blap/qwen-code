@@ -6,7 +6,7 @@
 
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-import { isSubpath } from './paths.js';
+import { isSubpath } from './paths.ts';
 import { marked, type Token } from 'marked';
 
 // Simple console logger for import processing

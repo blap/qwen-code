@@ -5,24 +5,24 @@
  */
 
 import type { PartListUnion } from '@google/genai';
-import { parseSlashCommand } from './utils/commands.js';
+import { parseSlashCommand } from './utils/commands.ts';
 import {
   FatalInputError,
   Logger,
   uiTelemetryService,
   type Config,
 } from '@qwen-code/qwen-code-core';
-import { CommandService } from './services/CommandService.js';
-import { BuiltinCommandLoader } from './services/BuiltinCommandLoader.js';
-import { FileCommandLoader } from './services/FileCommandLoader.js';
+import { CommandService } from './services/CommandService.ts';
+import { BuiltinCommandLoader } from './services/BuiltinCommandLoader.ts';
+import { FileCommandLoader } from './services/FileCommandLoader.ts';
 import {
   CommandKind,
   type CommandContext,
   type SlashCommand,
-} from './ui/commands/types.js';
-import { createNonInteractiveUI } from './ui/noninteractive/nonInteractiveUi.js';
-import type { LoadedSettings } from './config/settings.js';
-import type { SessionStatsState } from './ui/contexts/SessionContext.js';
+} from './ui/commands/types.ts';
+import { createNonInteractiveUI } from './ui/noninteractive/nonInteractiveUi.ts';
+import type { LoadedSettings } from './config/settings.ts';
+import type { SessionStatsState } from './ui/contexts/SessionContext.tsx';
 
 /**
  * Filters commands based on the allowed built-in command names.

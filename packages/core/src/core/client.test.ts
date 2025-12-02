@@ -19,29 +19,29 @@ import {
   isThinkingDefault,
   isThinkingSupported,
   GeminiClient,
-} from './client.js';
-import { findCompressSplitPoint } from '../services/chatCompressionService.js';
+} from './client.ts';
+import { findCompressSplitPoint } from '../services/chatCompressionService.ts';
 import {
   AuthType,
   type ContentGenerator,
   type ContentGeneratorConfig,
-} from './contentGenerator.js';
-import { type GeminiChat } from './geminiChat.js';
-import type { Config } from '../config/config.js';
-import { ApprovalMode } from '../config/config.js';
+} from './contentGenerator.ts';
+import { type GeminiChat } from './geminiChat.ts';
+import type { Config } from '../config/config.ts';
+import { ApprovalMode } from '../config/config.ts';
 import {
   CompressionStatus,
   GeminiEventType,
   Turn,
   type ChatCompressionInfo,
-} from './turn.js';
-import { getCoreSystemPrompt } from './prompts.js';
-import { DEFAULT_GEMINI_FLASH_MODEL } from '../config/models.js';
-import { FileDiscoveryService } from '../services/fileDiscoveryService.js';
-import { setSimulate429 } from '../utils/testUtils.js';
-import { tokenLimit } from './tokenLimits.js';
-import { ideContextStore } from '../ide/ideContext.js';
-import { uiTelemetryService } from '../telemetry/uiTelemetry.js';
+} from './turn.ts';
+import { getCoreSystemPrompt } from './prompts.ts';
+import { DEFAULT_GEMINI_FLASH_MODEL } from '../config/models.ts';
+import { FileDiscoveryService } from '../services/fileDiscoveryService.ts';
+import { setSimulate429 } from '../utils/testUtils.ts';
+import { tokenLimit } from './tokenLimits.ts';
+import { ideContextStore } from '../ide/ideContext.ts';
+import { uiTelemetryService } from '../telemetry/uiTelemetry.ts';
 
 // Mock fs module to prevent actual file system operations during tests
 const mockFileSystem = new Map<string, string>();
@@ -1339,9 +1339,8 @@ ${JSON.stringify(
 
     it('should stop infinite loop after MAX_TURNS when nextSpeaker always returns model', async () => {
       // Get the mocked checkNextSpeaker function and configure it to trigger infinite loop
-      const { checkNextSpeaker } = await import(
-        '../utils/nextSpeakerChecker.js'
-      );
+      const { checkNextSpeaker } =
+        await import('../utils/nextSpeakerChecker.js');
       const mockCheckNextSpeaker = vi.mocked(checkNextSpeaker);
       mockCheckNextSpeaker.mockResolvedValue({
         next_speaker: 'model',
@@ -1420,9 +1419,9 @@ ${JSON.stringify(
         console.log(
           `checkNextSpeaker called ${callCount} times - infinite loop protection worked`,
         );
-        // If called multiple times, we expect it to be stopped before MAX_TURNS
-        expect(callCount).toBeLessThanOrEqual(100); // Should not exceed MAX_TURNS
       }
+      // Always check that call count does not exceed MAX_TURNS
+      expect(callCount).toBeLessThanOrEqual(100); // Should not exceed MAX_TURNS
 
       // The stream should produce events and eventually terminate
       expect(eventCount).toBeGreaterThanOrEqual(1);
@@ -1482,9 +1481,8 @@ ${JSON.stringify(
       // someone tries to bypass it by calling with a very large turns value
 
       // Get the mocked checkNextSpeaker function and configure it to trigger infinite loop
-      const { checkNextSpeaker } = await import(
-        '../utils/nextSpeakerChecker.js'
-      );
+      const { checkNextSpeaker } =
+        await import('../utils/nextSpeakerChecker.js');
       const mockCheckNextSpeaker = vi.mocked(checkNextSpeaker);
       mockCheckNextSpeaker.mockResolvedValue({
         next_speaker: 'model',
@@ -1723,24 +1721,20 @@ ${JSON.stringify(
           }
 
           const mockChat = client['chat'] as unknown as {
-            addHistory: (typeof vi)['fn'];
+            addHistory: Mock;
           };
 
-          if (shouldSendContext) {
-            expect(mockChat.addHistory).toHaveBeenCalledWith(
-              expect.objectContaining({
-                parts: expect.arrayContaining([
-                  expect.objectContaining({
-                    text: expect.stringContaining(
-                      "Here is a summary of changes in the user's editor context",
-                    ),
-                  }),
-                ]),
-              }),
-            );
-          } else {
-            expect(mockChat.addHistory).not.toHaveBeenCalled();
-          }
+          const addHistoryCalls = mockChat.addHistory.mock.calls;
+          // Verify the expected behavior based on shouldSendContext parameter
+          // When shouldSendContext is true, expect specific context calls; when false, expect no calls
+          const expectedCondition = shouldSendContext
+            ? addHistoryCalls.length > 0 &&
+              JSON.stringify(addHistoryCalls[0][0]).includes(
+                "Here is a summary of changes in the user's editor context",
+              )
+            : addHistoryCalls.length === 0;
+
+          expect(expectedCondition).toBe(true);
         },
       );
 
@@ -2157,9 +2151,8 @@ ${JSON.stringify(
 
     it('should not call checkNextSpeaker when turn.run() yields an error', async () => {
       // Arrange
-      const { checkNextSpeaker } = await import(
-        '../utils/nextSpeakerChecker.js'
-      );
+      const { checkNextSpeaker } =
+        await import('../utils/nextSpeakerChecker.js');
       const mockCheckNextSpeaker = vi.mocked(checkNextSpeaker);
 
       const mockStream = (async function* () {
@@ -2192,9 +2185,8 @@ ${JSON.stringify(
 
     it('should not call checkNextSpeaker when turn.run() yields a value then an error', async () => {
       // Arrange
-      const { checkNextSpeaker } = await import(
-        '../utils/nextSpeakerChecker.js'
-      );
+      const { checkNextSpeaker } =
+        await import('../utils/nextSpeakerChecker.js');
       const mockCheckNextSpeaker = vi.mocked(checkNextSpeaker);
 
       const mockStream = (async function* () {

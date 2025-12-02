@@ -6,10 +6,10 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type OpenAI from 'openai';
-import { OpenRouterOpenAICompatibleProvider } from './openrouter.js';
-import { DefaultOpenAICompatibleProvider } from './default.js';
-import type { Config } from '../../../config/config.js';
-import type { ContentGeneratorConfig } from '../../contentGenerator.js';
+import { OpenRouterOpenAICompatibleProvider } from './openrouter.ts';
+import { DefaultOpenAICompatibleProvider } from './default.ts';
+import type { Config } from '../../../config/config.ts';
+import type { ContentGeneratorConfig } from '../../contentGenerator.ts';
 
 describe('OpenRouterOpenAICompatibleProvider', () => {
   let provider: OpenRouterOpenAICompatibleProvider;

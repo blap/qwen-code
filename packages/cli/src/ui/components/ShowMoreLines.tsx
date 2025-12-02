@@ -5,10 +5,10 @@
  */
 
 import { Box, Text } from 'ink';
-import { useOverflowState } from '../contexts/OverflowContext.js';
-import { useStreamingContext } from '../contexts/StreamingContext.js';
-import { StreamingState } from '../types.js';
-import { theme } from '../semantic-colors.js';
+import { useOverflowState } from '../contexts/OverflowContext.tsx';
+import { useStreamingContext } from '../contexts/StreamingContext.tsx';
+import { StreamingState } from '../types.ts';
+import { theme } from '../semantic-colors.ts';
 
 interface ShowMoreLinesProps {
   constrainHeight: boolean;
